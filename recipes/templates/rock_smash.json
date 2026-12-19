@@ -1,0 +1,78 @@
+{
+ "event": "rock_smash",
+ "description": "Stone crack with rubble.",
+ "layers": [
+  {
+   "role": "crack",
+   "query": [
+    "craft stone",
+    "earth impact",
+    "earth hit"
+   ],
+   "max": 0.8,
+   "fade": 0.25,
+   "rms": -18,
+   "pitch_jitter": 1.0,
+   "dur": [
+    0.2,
+    5
+   ],
+   "kind": "impact",
+   "avoid": [
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ]
+  },
+  {
+   "role": "rubble",
+   "query": [
+    "explosion stone debris",
+    "brick stone drop impact",
+    "stone rock small drop impact"
+   ],
+   "max": 1.0,
+   "fade": 0.4,
+   "delay": 0.1,
+   "db": -6,
+   "delay_jitter": 0.03,
+   "dur": [
+    0.2,
+    5
+   ],
+   "kind": "foley",
+   "avoid": [
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ]
+  }
+ ],
+ "tail": {
+  "time": 0.7
+ }
+}

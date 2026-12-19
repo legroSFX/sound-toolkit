@@ -1,0 +1,46 @@
+{
+ "event": "magic_projectile",
+ "description": "Generic spell projectile: whoosh with an energetic zap.",
+ "layers": [
+  {
+   "role": "whoosh",
+   "query": [
+    "magic whoosh",
+    "magic swooshes",
+    "dark magic whoosh short"
+   ],
+   "max": 0.8,
+   "fade": 0.2,
+   "rms": -18,
+   "pitch_jitter": 1.0,
+   "dur": [
+    0.2,
+    5
+   ],
+   "kind": "whoosh",
+   "sync": "peak",
+   "avoid": [
+    "drone"
+   ]
+  },
+  {
+   "role": "zap",
+   "query": [
+    "nature zap",
+    "lightning zap",
+    "ice magic zap out"
+   ],
+   "max": 0.6,
+   "fade": 0.1,
+   "delay": 0.05,
+   "db": -6,
+   "dur": [
+    0.2,
+    4
+   ]
+  }
+ ],
+ "tail": {
+  "time": 0.7
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "event": "heal_cast",
+ "description": "Warm holy shimmer with a soft whoosh.",
+ "layers": [
+  {
+   "role": "heal",
+   "query": [
+    "holy heal",
+    "heal spell",
+    "priest heal",
+    "druid heal renew"
+   ],
+   "max": 1.6,
+   "fade": 0.6,
+   "rms": -20,
+   "pitch_jitter": 0.7,
+   "dur": [
+    0.8,
+    12
+   ],
+   "kind": "tonal"
+  },
+  {
+   "role": "whoosh",
+   "query": [
+    "holy whoosh",
+    "holy light impact"
+   ],
+   "max": 0.9,
+   "fade": 0.4,
+   "delay": 0.1,
+   "db": -6,
+   "dur": [
+    0.3,
+    6
+   ],
+   "kind": "whoosh",
+   "sync": "peak",
+   "avoid": [
+    "drone"
+   ]
+  }
+ ],
+ "tail": {
+  "time": 1.2
+ }
+}

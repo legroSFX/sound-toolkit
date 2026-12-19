@@ -1,0 +1,48 @@
+{
+ "event": "lightning_zap",
+ "description": "Electric spell release with a crack.",
+ "layers": [
+  {
+   "role": "whoosh",
+   "query": [
+    "electric lightning spell whoosh",
+    "lightning zap",
+    "lightning skill whoosh"
+   ],
+   "max": 0.7,
+   "fade": 0.1,
+   "rms": -18,
+   "pitch_jitter": 1.0,
+   "dur": [
+    0.3,
+    6
+   ],
+   "kind": "whoosh",
+   "sync": "peak",
+   "avoid": [
+    "drone"
+   ]
+  },
+  {
+   "role": "crack",
+   "query": [
+    "lightning zap hit",
+    "electric lightning spell impact",
+    "nature zap"
+   ],
+   "max": 0.8,
+   "fade": 0.3,
+   "delay": 0.25,
+   "db": -1,
+   "delay_jitter": 0.02,
+   "dur": [
+    0.3,
+    6
+   ],
+   "kind": "impact"
+  }
+ ],
+ "tail": {
+  "time": 0.8
+ }
+}

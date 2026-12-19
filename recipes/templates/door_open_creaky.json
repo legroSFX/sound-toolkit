@@ -1,0 +1,83 @@
+{
+ "event": "door_open_creaky",
+ "description": "Handle click then creaking swing.",
+ "layers": [
+  {
+   "role": "handle",
+   "query": [
+    "door handle movement",
+    "old metallic door handle movement",
+    "wooden house door handle movement"
+   ],
+   "max": 0.6,
+   "fade": 0.1,
+   "rms": -19,
+   "dur": [
+    0.1,
+    3
+   ],
+   "kind": "foley",
+   "avoid": [
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ]
+  },
+  {
+   "role": "swing",
+   "query": [
+    "door creak",
+    "door squeaks scary",
+    "door close"
+   ],
+   "max": 1.4,
+   "fade": 0.4,
+   "delay": 0.3,
+   "db": -3,
+   "delay_jitter": 0.04,
+   "dur": [
+    0.1,
+    4
+   ],
+   "kind": "whoosh",
+   "sync": "peak",
+   "avoid": [
+    "holy",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin",
+    "electric",
+    "poison",
+    "earth",
+    "nature",
+    "frost",
+    "fire",
+    "ice",
+    "posion",
+    "lightning",
+    "dark",
+    "water",
+    "slime",
+    "tonal",
+    "riser",
+    "drone"
+   ]
+  }
+ ],
+ "tail": {
+  "time": 0.4
+ }
+}

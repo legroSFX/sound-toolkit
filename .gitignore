@@ -1,0 +1,12 @@
+.work/
+out/
+__pycache__/
+*.pyc
+.soundbank/
+soundbank.config.json
+
+# no audio in this repository
+examples/godot-test/audio/
+examples/godot-test/.godot/
+*.wav
+*.ogg

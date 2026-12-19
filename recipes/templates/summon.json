@@ -1,0 +1,70 @@
+{
+ "event": "summon",
+ "description": "Dark summoning: warlock call, low boom, whoosh.",
+ "layers": [
+  {
+   "role": "call",
+   "query": [
+    "shadow warlock summon dark",
+    "dark magic cast",
+    "dark magic"
+   ],
+   "max": 1.6,
+   "fade": 0.6,
+   "rms": -19,
+   "dur": [
+    0.5,
+    10
+   ]
+  },
+  {
+   "role": "boom",
+   "query": [
+    "cinematic boom hit",
+    "sub impact",
+    "explosion deep long"
+   ],
+   "max": 1.5,
+   "fade": 0.7,
+   "delay": 0.7,
+   "db": -5,
+   "delay_jitter": 0.04,
+   "avoid": [
+    "glass",
+    "metal",
+    "water",
+    "sci",
+    "stone",
+    "earth"
+   ],
+   "dur": [
+    0.5,
+    8
+   ],
+   "kind": "body"
+  },
+  {
+   "role": "whoosh",
+   "query": [
+    "dark magic whoosh short",
+    "dark magic whoosh long"
+   ],
+   "max": 1.0,
+   "fade": 0.4,
+   "delay": 0.1,
+   "db": -6,
+   "dur": [
+    0.3,
+    6
+   ],
+   "kind": "whoosh",
+   "sync": "peak",
+   "avoid": [
+    "drone"
+   ]
+  }
+ ],
+ "tail": {
+  "time": 1.4
+ }
+}

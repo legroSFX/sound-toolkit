@@ -1,0 +1,41 @@
+{
+ "event": "buff_apply",
+ "description": "Power-up aura: rising buff over a protective light.",
+ "layers": [
+  {
+   "role": "buff",
+   "query": [
+    "buff",
+    "wild buff",
+    "power up"
+   ],
+   "max": 1.4,
+   "fade": 0.5,
+   "rms": -19,
+   "pitch_jitter": 0.7,
+   "dur": [
+    0.8,
+    8
+   ]
+  },
+  {
+   "role": "light",
+   "query": [
+    "holy protective light",
+    "holy surge of light impact"
+   ],
+   "max": 1.0,
+   "fade": 0.4,
+   "delay": 0.15,
+   "db": -6,
+   "dur": [
+    0.5,
+    6
+   ],
+   "kind": "tonal"
+  }
+ ],
+ "tail": {
+  "time": 1.0
+ }
+}

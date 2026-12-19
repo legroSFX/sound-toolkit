@@ -1,0 +1,114 @@
+{
+ "event": "explosion_big",
+ "description": "Boom, debris and a low sub tail.",
+ "layers": [
+  {
+   "role": "boom",
+   "query": [
+    "explosion deep long",
+    "explosion",
+    "earth explosion"
+   ],
+   "max": 2.2,
+   "fade": 1.0,
+   "rms": -16,
+   "pitch_jitter": 0.7,
+   "avoid": [
+    "glass",
+    "metal",
+    "water",
+    "sci",
+    "stone",
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ],
+   "dur": [
+    0.8,
+    10
+   ],
+   "kind": "body"
+  },
+  {
+   "role": "debris",
+   "query": [
+    "explosion stone debris",
+    "explosion debris",
+    "crate box break smash"
+   ],
+   "max": 1.5,
+   "fade": 0.6,
+   "delay": 0.25,
+   "db": -6,
+   "delay_jitter": 0.05,
+   "dur": [
+    0.3,
+    6
+   ],
+   "kind": "foley",
+   "avoid": [
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ]
+  },
+  {
+   "role": "sub",
+   "query": [
+    "sub impact",
+    "cinematic boom hit"
+   ],
+   "max": 2.0,
+   "fade": 1.0,
+   "db": -7,
+   "dur": [
+    0.5,
+    8
+   ],
+   "kind": "body",
+   "avoid": [
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ]
+  }
+ ],
+ "tail": {
+  "time": 1.6
+ }
+}

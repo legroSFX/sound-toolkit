@@ -1,0 +1,15 @@
+{
+  "name": "fireball_cast",
+  "note": "Example only: ids depend on your registered packs. Fire whoosh + magic cast layer; the cast intro exists only once, so 3 variations are composed.",
+  "variations": [
+    {"layers": [
+      {"sound": "cooking_game_sound_pack__fire_magic_whoosh_fast", "pick": 0, "max": 0.6, "fade": 0.15, "rms": -17},
+      {"sound": "fire_magic_skill_spell__fireball_cast_intro", "pick": 0, "delay": 0.0, "max": 1.0, "fade": 0.3, "db": -3}]},
+    {"layers": [
+      {"sound": "cooking_game_sound_pack__fire_magic_whoosh_fast", "pick": 3, "max": 0.6, "fade": 0.15, "rms": -17, "pitch": 1.0},
+      {"sound": "fire_magic_skill_spell__fire_magic_cast_loop", "pick": 0, "delay": 0.05, "max": 0.9, "fade": 0.3, "db": -5}]},
+    {"layers": [
+      {"sound": "cooking_game_sound_pack__fire_magic_whoosh", "pick": 6, "max": 0.6, "fade": 0.15, "rms": -17, "pitch": -1.0},
+      {"sound": "fire_magic_skill_spell__magic_fire_cast_loop", "pick": 0, "delay": 0.05, "max": 0.9, "fade": 0.3, "db": -5}]}
+  ]
+}

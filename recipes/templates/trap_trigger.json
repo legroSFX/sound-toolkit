@@ -1,0 +1,120 @@
+{
+ "event": "trap_trigger",
+ "description": "Pressure click, metal snap and a mechanical hit.",
+ "layers": [
+  {
+   "role": "click",
+   "query": [
+    "trap placed interaction",
+    "trap tower",
+    "ui click"
+   ],
+   "max": 0.4,
+   "fade": 0.1,
+   "rms": -19,
+   "dur": [
+    0.1,
+    3
+   ],
+   "kind": "impact",
+   "avoid": [
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ]
+  },
+  {
+   "role": "snap",
+   "query": [
+    "metal impact",
+    "weapon metal hit impact"
+   ],
+   "max": 0.5,
+   "fade": 0.1,
+   "delay": 0.12,
+   "db": -2,
+   "avoid": [
+    "gore",
+    "beast",
+    "bloody",
+    "bone",
+    "backgammon",
+    "drop",
+    "board_game",
+    "blood",
+    "spill",
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ],
+   "dur": [
+    0.1,
+    3
+   ],
+   "kind": "impact"
+  },
+  {
+   "role": "hit",
+   "query": [
+    "trap flamethrower blow",
+    "explosion metal"
+   ],
+   "max": 0.8,
+   "fade": 0.3,
+   "delay": 0.14,
+   "db": -6,
+   "dur": [
+    0.1,
+    4
+   ],
+   "kind": "impact",
+   "avoid": [
+    "blood",
+    "gore",
+    "spill",
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ]
+  }
+ ],
+ "tail": {
+  "time": 0.5
+ }
+}

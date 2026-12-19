@@ -1,0 +1,126 @@
+{
+ "event": "heavy_weapon_hit",
+ "description": "Hammer or mace: slow swing, heavy impact, sub thud.",
+ "layers": [
+  {
+   "role": "swing",
+   "query": [
+    "combat weapon swing double",
+    "weapon swing",
+    "combat whoosh"
+   ],
+   "max": 0.5,
+   "fade": 0.1,
+   "rms": -20,
+   "avoid": [
+    "fire",
+    "ice",
+    "water",
+    "dark",
+    "magic",
+    "dragon",
+    "ui_",
+    "lightning",
+    "slime",
+    "cooking",
+    "tower",
+    "retro",
+    "riser",
+    "frost",
+    "nature",
+    "wind",
+    "holy",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin",
+    "electric",
+    "poison",
+    "earth",
+    "posion",
+    "tonal",
+    "drone"
+   ],
+   "dur": [
+    0.1,
+    2.5
+   ],
+   "kind": "whoosh",
+   "sync": "peak"
+  },
+  {
+   "role": "impact",
+   "query": [
+    "weapon hammer",
+    "weapon mace",
+    "hammer hit"
+   ],
+   "max": 0.7,
+   "fade": 0.1,
+   "delay": 0.35,
+   "delay_jitter": 0.02,
+   "avoid": [
+    "hammering",
+    "blood",
+    "gore",
+    "spill",
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ],
+   "dur": [
+    0.1,
+    2.5
+   ],
+   "kind": "impact"
+  },
+  {
+   "role": "low",
+   "query": [
+    "sub impact",
+    "cinematic boom hit"
+   ],
+   "max": 0.9,
+   "fade": 0.4,
+   "delay": 0.36,
+   "db": -9,
+   "dur": [
+    0.1,
+    8
+   ],
+   "kind": "body",
+   "avoid": [
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ]
+  }
+ ],
+ "tail": {
+  "time": 0.7
+ }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "frostbolt_cast",
+  "note": "Example only. The frost cast loop exists once, so 3 variations are composed with different layers and pitch.",
+  "variations": [
+    {"layers": [{"sound": "ice_magic_spell_skill__ice_cold_frost_cast_loop", "pick": 0, "max": 0.9, "fade": 0.3, "rms": -19},
+                {"sound": "ice_magic_spell_skill__ice_frozen_cast_loop", "pick": 0, "delay": 0.05, "max": 0.8, "fade": 0.3, "db": -5}]},
+    {"layers": [{"sound": "ice_magic_spell_skill__ice_cold_frost_cast_loop", "pick": 0, "max": 0.9, "fade": 0.3, "rms": -19, "pitch": 2},
+                {"sound": "ice_magic_spell_skill__ice_frozen_cast_loop", "pick": 1, "delay": 0.08, "max": 0.8, "fade": 0.3, "db": -5}]},
+    {"layers": [{"sound": "ice_magic_spell_skill__ice_cast_loop_high_intensity", "pick": 0, "max": 0.9, "fade": 0.3, "rms": -19},
+                {"sound": "ice_magic_spell_skill__ice_frozen_cast_loop", "pick": 2, "delay": 0.0, "max": 0.8, "fade": 0.3, "db": -6}]}
+  ]
+}

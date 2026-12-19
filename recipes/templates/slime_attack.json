@@ -1,0 +1,75 @@
+{
+ "event": "slime_attack",
+ "description": "Wet slime slap with a squelch tail.",
+ "layers": [
+  {
+   "role": "slap",
+   "query": [
+    "slime impact hard",
+    "slime hit",
+    "indie slime"
+   ],
+   "max": 0.6,
+   "fade": 0.15,
+   "rms": -18,
+   "pitch_jitter": 1.0,
+   "dur": [
+    0.1,
+    3
+   ],
+   "kind": "impact",
+   "avoid": [
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ]
+  },
+  {
+   "role": "squelch",
+   "query": [
+    "slime movement",
+    "slime breath"
+   ],
+   "max": 0.6,
+   "fade": 0.2,
+   "delay": 0.08,
+   "db": -6,
+   "delay_jitter": 0.03,
+   "dur": [
+    0.1,
+    3
+   ],
+   "kind": "foley",
+   "avoid": [
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ]
+  }
+ ],
+ "tail": {
+  "time": 0.35
+ }
+}

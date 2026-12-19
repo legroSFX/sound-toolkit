@@ -1,0 +1,76 @@
+{
+ "event": "item_pickup",
+ "description": "Quick item grab: pickup plus cloth rustle.",
+ "layers": [
+  {
+   "role": "pickup",
+   "query": [
+    "pick up",
+    "pick up plants",
+    "gathering"
+   ],
+   "max": 0.7,
+   "fade": 0.15,
+   "rms": -18,
+   "pitch_jitter": 1.0,
+   "dur": [
+    0.1,
+    2.5
+   ],
+   "kind": "foley",
+   "avoid": [
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ]
+  },
+  {
+   "role": "cloth",
+   "query": [
+    "cloth movement",
+    "cloth drop movement"
+   ],
+   "max": 0.35,
+   "fade": 0.1,
+   "db": -9,
+   "avoid": [
+    "footsteps",
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ],
+   "dur": [
+    0.1,
+    2.0
+   ],
+   "kind": "foley"
+  }
+ ],
+ "tail": {
+  "time": 0.3
+ }
+}

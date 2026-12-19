@@ -1,0 +1,124 @@
+{
+ "event": "shield_block",
+ "description": "Blade or arrow stopped by a shield.",
+ "layers": [
+  {
+   "role": "block",
+   "query": [
+    "weapon shield hit block",
+    "shield block"
+   ],
+   "max": 0.6,
+   "fade": 0.1,
+   "rms": -17,
+   "avoid": [
+    "lightning",
+    "blood",
+    "gore",
+    "spill",
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ],
+   "dur": [
+    0.1,
+    2.5
+   ],
+   "kind": "impact"
+  },
+  {
+   "role": "metal",
+   "query": [
+    "metal impact",
+    "weapon metal hit impact"
+   ],
+   "max": 0.5,
+   "fade": 0.1,
+   "delay": 0.01,
+   "db": -7,
+   "avoid": [
+    "gore",
+    "beast",
+    "bloody",
+    "bone",
+    "backgammon",
+    "drop",
+    "board_game",
+    "blood",
+    "spill",
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ],
+   "dur": [
+    0.1,
+    3
+   ],
+   "kind": "impact"
+  },
+  {
+   "role": "wood",
+   "query": [
+    "wood hit",
+    "axe hit wood"
+   ],
+   "max": 0.4,
+   "fade": 0.1,
+   "delay": 0.015,
+   "db": -10,
+   "avoid": [
+    "backgammon",
+    "board",
+    "blood",
+    "gore",
+    "spill",
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ],
+   "dur": [
+    0.1,
+    2.5
+   ],
+   "kind": "impact"
+  }
+ ],
+ "tail": {
+  "time": 0.5
+ }
+}

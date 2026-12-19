@@ -1,0 +1,10 @@
+{
+  "name": "footstep",
+  "note": "Example only. Long library takes trimmed to one short step so repeated steps do not smear into a rustle.",
+  "peak_db": -8,
+  "variations": [
+    {"layers": [{"sound": "footsteps__footsteps_concrete_light_shoes", "pick": 0, "max": 0.28, "fade": 0.1, "rms": -24}]},
+    {"layers": [{"sound": "footsteps__footsteps_concrete_light_shoes", "pick": 3, "max": 0.28, "fade": 0.1, "rms": -24}]},
+    {"layers": [{"sound": "footsteps__footsteps_concrete_light_shoes", "pick": 6, "max": 0.28, "fade": 0.1, "rms": -24}]}
+  ]
+}

@@ -1,0 +1,67 @@
+{
+ "event": "fireball_impact",
+ "description": "Fire burst, explosion body and embers.",
+ "layers": [
+  {
+   "role": "burst",
+   "query": [
+    "fire magic impact",
+    "magic fireball hit",
+    "magic fire burst"
+   ],
+   "max": 1.2,
+   "fade": 0.5,
+   "rms": -17,
+   "avoid": [
+    "punch"
+   ],
+   "dur": [
+    0.3,
+    6
+   ],
+   "kind": "impact"
+  },
+  {
+   "role": "boom",
+   "query": [
+    "explosion",
+    "explosion deep long"
+   ],
+   "max": 1.2,
+   "fade": 0.5,
+   "db": -4,
+   "avoid": [
+    "glass",
+    "metal",
+    "water",
+    "sci",
+    "stone",
+    "earth"
+   ],
+   "dur": [
+    0.5,
+    8
+   ],
+   "kind": "body"
+  },
+  {
+   "role": "embers",
+   "query": [
+    "fire crackle",
+    "fire sizzle crackle"
+   ],
+   "max": 1.0,
+   "fade": 0.4,
+   "delay": 0.25,
+   "db": -10,
+   "dur": [
+    0.3,
+    6
+   ],
+   "kind": "foley"
+  }
+ ],
+ "tail": {
+  "time": 1.0
+ }
+}

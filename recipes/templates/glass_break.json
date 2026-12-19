@@ -1,0 +1,74 @@
+{
+ "event": "glass_break",
+ "description": "Bottle or window shattering.",
+ "layers": [
+  {
+   "role": "smash",
+   "query": [
+    "glass bottle break smash"
+   ],
+   "max": 1.0,
+   "fade": 0.3,
+   "rms": -18,
+   "pitch_jitter": 1.0,
+   "dur": [
+    0.2,
+    4
+   ],
+   "kind": "impact",
+   "avoid": [
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ]
+  },
+  {
+   "role": "shards",
+   "query": [
+    "explosion glass",
+    "bottle glass movement"
+   ],
+   "max": 1.0,
+   "fade": 0.4,
+   "delay": 0.05,
+   "db": -6,
+   "dur": [
+    0.2,
+    5
+   ],
+   "kind": "foley",
+   "avoid": [
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ]
+  }
+ ],
+ "tail": {
+  "time": 0.6
+ }
+}

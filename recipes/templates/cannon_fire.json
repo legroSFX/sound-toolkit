@@ -1,0 +1,122 @@
+{
+ "event": "cannon_fire",
+ "description": "Cannon shot, boom body and shell whoosh.",
+ "layers": [
+  {
+   "role": "shot",
+   "query": [
+    "tower heavy cannon attack",
+    "weapon cannon attack",
+    "tower cannon explosion"
+   ],
+   "max": 1.0,
+   "fade": 0.4,
+   "rms": -16,
+   "dur": [
+    0.3,
+    6
+   ],
+   "avoid": [
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ]
+  },
+  {
+   "role": "boom",
+   "query": [
+    "explosion deep long",
+    "explosion"
+   ],
+   "max": 1.5,
+   "fade": 0.7,
+   "db": -5,
+   "avoid": [
+    "glass",
+    "metal",
+    "water",
+    "sci",
+    "stone",
+    "earth",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ],
+   "dur": [
+    0.8,
+    10
+   ],
+   "kind": "body"
+  },
+  {
+   "role": "whoosh",
+   "query": [
+    "whoosh fast",
+    "combat whoosh"
+   ],
+   "max": 0.5,
+   "fade": 0.1,
+   "delay": 0.15,
+   "db": -8,
+   "avoid": [
+    "fire",
+    "ice",
+    "water",
+    "dark",
+    "magic",
+    "dragon",
+    "ui_",
+    "lightning",
+    "slime",
+    "cooking",
+    "tower",
+    "retro",
+    "riser",
+    "frost",
+    "nature",
+    "wind",
+    "holy",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin",
+    "electric",
+    "poison",
+    "earth",
+    "posion",
+    "tonal",
+    "drone"
+   ],
+   "dur": [
+    0.1,
+    4.5
+   ],
+   "kind": "whoosh",
+   "sync": "peak"
+  }
+ ],
+ "tail": {
+  "time": 1.3
+ }
+}

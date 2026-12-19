@@ -1,0 +1,65 @@
+{
+ "event": "teleport",
+ "description": "Charge-up, whoosh and a bright pop.",
+ "layers": [
+  {
+   "role": "charge",
+   "query": [
+    "teleport space",
+    "retro teleport",
+    "teleport charge"
+   ],
+   "max": 1.2,
+   "fade": 0.4,
+   "rms": -19,
+   "pitch_jitter": 0.7,
+   "dur": [
+    0.5,
+    12
+   ]
+  },
+  {
+   "role": "whoosh",
+   "query": [
+    "magic whoosh",
+    "holy whoosh",
+    "swoosh transient"
+   ],
+   "max": 0.7,
+   "fade": 0.1,
+   "delay": 0.6,
+   "db": -3,
+   "delay_jitter": 0.03,
+   "dur": [
+    0.1,
+    5
+   ],
+   "kind": "whoosh",
+   "sync": "peak",
+   "avoid": [
+    "drone"
+   ]
+  },
+  {
+   "role": "pop",
+   "query": [
+    "ice magic zap out",
+    "holy disappear",
+    "retro power up"
+   ],
+   "max": 0.6,
+   "fade": 0.1,
+   "delay": 0.9,
+   "db": -3,
+   "delay_jitter": 0.03,
+   "dur": [
+    0.1,
+    6
+   ],
+   "kind": "tonal"
+  }
+ ],
+ "tail": {
+  "time": 1.0
+ }
+}

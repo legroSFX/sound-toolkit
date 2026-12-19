@@ -1,0 +1,40 @@
+{
+ "event": "debuff_apply",
+ "description": "Dark curse landing on a target.",
+ "layers": [
+  {
+   "role": "debuff",
+   "query": [
+    "debuff negative",
+    "dark debuff negative",
+    "paladin curse debuff negative"
+   ],
+   "max": 1.5,
+   "fade": 0.5,
+   "rms": -19,
+   "pitch_jitter": 0.7,
+   "dur": [
+    0.8,
+    8
+   ]
+  },
+  {
+   "role": "curse",
+   "query": [
+    "dark magic curse",
+    "dark power curse debuff"
+   ],
+   "max": 1.2,
+   "fade": 0.5,
+   "delay": 0.08,
+   "db": -5,
+   "dur": [
+    0.8,
+    8
+   ]
+  }
+ ],
+ "tail": {
+  "time": 1.0
+ }
+}

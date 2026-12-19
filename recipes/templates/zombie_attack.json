@@ -1,0 +1,126 @@
+{
+ "event": "zombie_attack",
+ "description": "Zombie groan, claw swipe and a flesh hit.",
+ "layers": [
+  {
+   "role": "groan",
+   "query": [
+    "creature zombie attack",
+    "zombie damage take",
+    "creature monster scream"
+   ],
+   "max": 1.0,
+   "fade": 0.3,
+   "rms": -19,
+   "pitch_jitter": 1.0,
+   "dur": [
+    0.3,
+    6
+   ],
+   "avoid": [
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ]
+  },
+  {
+   "role": "swipe",
+   "query": [
+    "combat weapon swing",
+    "combat whoosh"
+   ],
+   "max": 0.35,
+   "fade": 0.1,
+   "delay": 0.35,
+   "db": -6,
+   "avoid": [
+    "fire",
+    "ice",
+    "water",
+    "dark",
+    "magic",
+    "dragon",
+    "ui_",
+    "lightning",
+    "slime",
+    "cooking",
+    "tower",
+    "retro",
+    "riser",
+    "frost",
+    "nature",
+    "wind",
+    "holy",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin",
+    "electric",
+    "poison",
+    "earth",
+    "posion",
+    "tonal",
+    "drone"
+   ],
+   "dur": [
+    0.1,
+    2.5
+   ],
+   "kind": "whoosh",
+   "sync": "peak"
+  },
+  {
+   "role": "hit",
+   "query": [
+    "body impact blood smash",
+    "organ body part impact"
+   ],
+   "max": 0.5,
+   "fade": 0.1,
+   "delay": 0.5,
+   "db": -4,
+   "avoid": [
+    "gore_spill",
+    "blood",
+    "gore",
+    "spill",
+    "bone",
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ],
+   "dur": [
+    0.1,
+    3
+   ],
+   "kind": "impact"
+  }
+ ],
+ "tail": {
+  "time": 0.6
+ }
+}

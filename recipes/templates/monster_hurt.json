@@ -1,0 +1,81 @@
+{
+ "event": "monster_hurt",
+ "description": "Pain cry with a meaty hit.",
+ "layers": [
+  {
+   "role": "cry",
+   "query": [
+    "damage take",
+    "goblin damage take",
+    "zombie damage take",
+    "beast damage take"
+   ],
+   "max": 0.9,
+   "fade": 0.25,
+   "rms": -18,
+   "pitch_jitter": 1.0,
+   "avoid": [
+    "human",
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ],
+   "dur": [
+    0.2,
+    4
+   ]
+  },
+  {
+   "role": "hit",
+   "query": [
+    "body impact blood smash",
+    "organ body part impact"
+   ],
+   "max": 0.5,
+   "fade": 0.1,
+   "db": -6,
+   "avoid": [
+    "gore_spill",
+    "blood",
+    "gore",
+    "spill",
+    "bone",
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ],
+   "dur": [
+    0.1,
+    3
+   ],
+   "kind": "impact"
+  }
+ ],
+ "tail": {
+  "time": 0.5
+ }
+}

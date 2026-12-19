@@ -1,0 +1,41 @@
+{
+ "event": "quest_complete",
+ "description": "Victory notification plus a level-up sweetener.",
+ "layers": [
+  {
+   "role": "victory",
+   "query": [
+    "ui notification victory",
+    "quest accept",
+    "level up"
+   ],
+   "max": 2.2,
+   "fade": 0.6,
+   "rms": -18,
+   "dur": [
+    0.4,
+    6
+   ],
+   "kind": "tonal"
+  },
+  {
+   "role": "sweet",
+   "query": [
+    "level up exp gain",
+    "cute lvl up"
+   ],
+   "max": 1.2,
+   "fade": 0.5,
+   "delay": 0.1,
+   "db": -7,
+   "dur": [
+    0.4,
+    6
+   ],
+   "kind": "tonal"
+  }
+ ],
+ "tail": {
+  "time": 1.2
+ }
+}

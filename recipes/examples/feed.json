@@ -1,0 +1,15 @@
+{
+  "name": "feed",
+  "note": "Example only: sound ids depend on the packs you registered, find yours with `search`. Composite sound: a bite/eat hit followed by a drink gulp. 3 variations, each from different source takes.",
+  "variations": [
+    {"layers": [
+      {"sound": "farm_game_sound_effect__food_bite", "pick": 0, "max": 0.7, "fade": 0.15, "rms": -16},
+      {"sound": "cooking_game_sound_pack__ui_rpg_drink", "pick": 0, "delay": 0.45, "max": 0.5, "fade": 0.1, "db": 0}]},
+    {"layers": [
+      {"sound": "cooking_game_sound_pack__ui_rpg_eat", "pick": 1, "max": 0.45, "fade": 0.1, "rms": -16},
+      {"sound": "cooking_game_sound_pack__ui_rpg_drink", "pick": 1, "delay": 0.35, "max": 0.5, "fade": 0.1, "db": 0}]},
+    {"layers": [
+      {"sound": "farm_game_sound_effect__food_bite", "pick": 3, "max": 0.7, "fade": 0.15, "rms": -16},
+      {"sound": "cooking_game_sound_pack__ui_rpg_eat", "pick": 2, "delay": 0.4, "max": 0.4, "fade": 0.1, "db": -2}]}
+  ]
+}

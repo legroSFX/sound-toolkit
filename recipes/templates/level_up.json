@@ -1,0 +1,42 @@
+{
+ "event": "level_up",
+ "description": "Rising level-up jingle with a holy tail.",
+ "layers": [
+  {
+   "role": "jingle",
+   "query": [
+    "level up exp gain",
+    "player level up",
+    "cute lvl up",
+    "ui notification level up"
+   ],
+   "max": 1.6,
+   "fade": 0.5,
+   "rms": -18,
+   "dur": [
+    0.4,
+    6
+   ],
+   "kind": "tonal"
+  },
+  {
+   "role": "tail",
+   "query": [
+    "ui notification level up",
+    "holy heal"
+   ],
+   "max": 1.4,
+   "fade": 0.5,
+   "delay": 0.05,
+   "db": -8,
+   "dur": [
+    0.4,
+    6
+   ],
+   "kind": "tonal"
+  }
+ ],
+ "tail": {
+  "time": 1.0
+ }
+}

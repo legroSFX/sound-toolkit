@@ -1,0 +1,111 @@
+{
+ "event": "chest_open",
+ "description": "Lock released, lid opens, coins settle.",
+ "layers": [
+  {
+   "role": "lock",
+   "query": [
+    "door lock unlock",
+    "iron gate garden lock unlock",
+    "lock unlock"
+   ],
+   "max": 0.5,
+   "fade": 0.1,
+   "rms": -19,
+   "dur": [
+    0.1,
+    2.0
+   ],
+   "kind": "foley",
+   "avoid": [
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ]
+  },
+  {
+   "role": "lid",
+   "query": [
+    "chest open",
+    "ui rpg chest open",
+    "wooden house door handle movement"
+   ],
+   "max": 1.0,
+   "fade": 0.3,
+   "delay": 0.4,
+   "delay_jitter": 0.03,
+   "dur": [
+    0.1,
+    3
+   ],
+   "kind": "foley",
+   "avoid": [
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ]
+  },
+  {
+   "role": "coins",
+   "query": [
+    "coin gold drop movement",
+    "ui coin drop",
+    "collect coin gold"
+   ],
+   "max": 0.8,
+   "fade": 0.3,
+   "delay": 0.75,
+   "db": -7,
+   "delay_jitter": 0.03,
+   "dur": [
+    0.1,
+    3
+   ],
+   "kind": "foley",
+   "avoid": [
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ]
+  }
+ ],
+ "tail": {
+  "time": 0.6
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "event": "water_splash_big",
+ "description": "Big splash with underwater bubbles.",
+ "layers": [
+  {
+   "role": "splash",
+   "query": [
+    "water splash",
+    "water jump impact splash",
+    "bucket water splash"
+   ],
+   "max": 1.6,
+   "fade": 0.6,
+   "rms": -18,
+   "pitch_jitter": 1.0,
+   "dur": [
+    0.4,
+    6
+   ],
+   "avoid": [
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ]
+  },
+  {
+   "role": "bubbles",
+   "query": [
+    "water bubble"
+   ],
+   "max": 0.9,
+   "fade": 0.3,
+   "delay": 0.15,
+   "db": -8,
+   "dur": [
+    0.2,
+    3
+   ],
+   "kind": "foley",
+   "avoid": [
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ]
+  }
+ ],
+ "tail": {
+  "time": 0.8
+ }
+}

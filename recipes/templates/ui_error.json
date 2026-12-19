@@ -1,0 +1,73 @@
+{
+ "event": "ui_error",
+ "description": "Denied buzz with a low thud.",
+ "layers": [
+  {
+   "role": "deny",
+   "query": [
+    "denied cancel error negative",
+    "ui denied error",
+    "ui access denied"
+   ],
+   "max": 0.7,
+   "fade": 0.1,
+   "rms": -19,
+   "dur": [
+    0.1,
+    2
+   ],
+   "avoid": [
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ]
+  },
+  {
+   "role": "thud",
+   "query": [
+    "futuristic ui menu movement negative",
+    "ui menu movement"
+   ],
+   "max": 0.4,
+   "fade": 0.1,
+   "db": -6,
+   "dur": [
+    0.05,
+    2
+   ],
+   "kind": "body",
+   "avoid": [
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ]
+  }
+ ],
+ "tail": {
+  "time": 0.25
+ }
+}

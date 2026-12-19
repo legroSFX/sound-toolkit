@@ -1,0 +1,121 @@
+{
+ "event": "jump",
+ "description": "Effort grunt over a whoosh and cloth.",
+ "layers": [
+  {
+   "role": "effort",
+   "query": [
+    "jump up",
+    "human male jump up",
+    "goblin jump up"
+   ],
+   "max": 0.5,
+   "fade": 0.1,
+   "rms": -19,
+   "pitch_jitter": 1.0,
+   "dur": [
+    0.1,
+    2
+   ],
+   "avoid": [
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ]
+  },
+  {
+   "role": "whoosh",
+   "query": [
+    "whoosh short",
+    "combat whoosh",
+    "swoosh air"
+   ],
+   "max": 0.4,
+   "fade": 0.1,
+   "delay": 0.02,
+   "db": -8,
+   "avoid": [
+    "fire",
+    "ice",
+    "water",
+    "dark",
+    "magic",
+    "dragon",
+    "ui_",
+    "lightning",
+    "slime",
+    "cooking",
+    "tower",
+    "retro",
+    "riser",
+    "frost",
+    "nature",
+    "wind",
+    "holy",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin",
+    "electric",
+    "poison",
+    "earth",
+    "posion",
+    "tonal",
+    "drone"
+   ],
+   "dur": [
+    0.1,
+    4.5
+   ],
+   "kind": "whoosh",
+   "sync": "peak"
+  },
+  {
+   "role": "cloth",
+   "query": [
+    "cloth movement"
+   ],
+   "max": 0.35,
+   "fade": 0.1,
+   "db": -10,
+   "avoid": [
+    "footsteps",
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ],
+   "dur": [
+    0.1,
+    2.0
+   ],
+   "kind": "foley"
+  }
+ ],
+ "tail": {
+  "time": 0.3
+ }
+}

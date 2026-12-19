@@ -1,0 +1,136 @@
+{
+ "event": "sword_slash_hit",
+ "description": "Swing, metal strike and a body impact underneath.",
+ "layers": [
+  {
+   "role": "swing",
+   "query": [
+    "combat weapon swing",
+    "combat whoosh"
+   ],
+   "max": 0.35,
+   "fade": 0.1,
+   "rms": -20,
+   "avoid": [
+    "fire",
+    "ice",
+    "water",
+    "dark",
+    "magic",
+    "dragon",
+    "ui_",
+    "lightning",
+    "slime",
+    "cooking",
+    "tower",
+    "retro",
+    "riser",
+    "frost",
+    "nature",
+    "wind",
+    "holy",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin",
+    "electric",
+    "poison",
+    "earth",
+    "posion",
+    "tonal",
+    "drone"
+   ],
+   "dur": [
+    0.1,
+    2.0
+   ],
+   "kind": "whoosh",
+   "sync": "peak"
+  },
+  {
+   "role": "strike",
+   "query": [
+    "sword hit",
+    "weapon metal hit impact",
+    "metal impact"
+   ],
+   "max": 0.6,
+   "fade": 0.1,
+   "delay": 0.2,
+   "delay_jitter": 0.015,
+   "avoid": [
+    "gore",
+    "beast",
+    "bloody",
+    "bone",
+    "backgammon",
+    "drop",
+    "board_game",
+    "axe",
+    "blood",
+    "spill",
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ],
+   "dur": [
+    0.1,
+    2.5
+   ],
+   "kind": "impact"
+  },
+  {
+   "role": "body",
+   "query": [
+    "body impact blood smash",
+    "combat body impact"
+   ],
+   "max": 0.5,
+   "fade": 0.1,
+   "delay": 0.22,
+   "db": -8,
+   "avoid": [
+    "gore_spill",
+    "bloody",
+    "gore",
+    "bone",
+    "spill",
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ],
+   "dur": [
+    0.1,
+    2.5
+   ],
+   "kind": "impact"
+  }
+ ],
+ "tail": {
+  "time": 0.5
+ }
+}

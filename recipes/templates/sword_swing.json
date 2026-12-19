@@ -1,0 +1,90 @@
+{
+ "event": "sword_swing",
+ "description": "Fast blade swing through air with a touch of cloth.",
+ "layers": [
+  {
+   "role": "whoosh",
+   "query": [
+    "combat weapon swing",
+    "weapon swing",
+    "combat whoosh"
+   ],
+   "max": 0.45,
+   "fade": 0.1,
+   "rms": -18,
+   "pitch_jitter": 1.5,
+   "avoid": [
+    "fire",
+    "ice",
+    "water",
+    "dark",
+    "magic",
+    "dragon",
+    "ui_",
+    "lightning",
+    "slime",
+    "cooking",
+    "tower",
+    "retro",
+    "riser",
+    "frost",
+    "nature",
+    "wind",
+    "holy",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin",
+    "electric",
+    "poison",
+    "earth",
+    "posion",
+    "tonal",
+    "drone"
+   ],
+   "dur": [
+    0.1,
+    2.0
+   ],
+   "kind": "whoosh",
+   "sync": "peak"
+  },
+  {
+   "role": "cloth",
+   "query": [
+    "cloth movement",
+    "cloth drop movement"
+   ],
+   "max": 0.3,
+   "fade": 0.1,
+   "delay": 0.02,
+   "db": -10,
+   "avoid": [
+    "footsteps",
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ],
+   "dur": [
+    0.1,
+    2.0
+   ],
+   "kind": "foley"
+  }
+ ],
+ "tail": {
+  "time": 0.3
+ }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "slime_shatter",
+  "note": "Example only. A cold blast impact with a low wet slime hit underneath.",
+  "variations": [
+    {"layers": [{"sound": "ice_magic_spell_skill__ice_magic_cold_blast_impact", "pick": 0, "max": 1.2, "fade": 0.5, "rms": -18},
+                {"sound": "slime__slime_hit", "pick": 2, "delay": 0.05, "max": 0.7, "fade": 0.2, "db": -4, "pitch": -3}]},
+    {"layers": [{"sound": "ice_magic_spell_skill__ice_magic_cold_blast_impact", "pick": 2, "max": 1.2, "fade": 0.5, "rms": -18},
+                {"sound": "slime__slime_hit", "pick": 9, "delay": 0.05, "max": 0.7, "fade": 0.2, "db": -4, "pitch": -4}]},
+    {"layers": [{"sound": "ice_magic_spell_skill__ice_magic_cold_blast_impact", "pick": 4, "max": 1.2, "fade": 0.5, "rms": -18},
+                {"sound": "slime__slime_hit", "pick": 17, "delay": 0.05, "max": 0.7, "fade": 0.2, "db": -4, "pitch": -2}]}
+  ]
+}

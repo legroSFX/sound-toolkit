@@ -1,0 +1,12 @@
+{
+  "name": "slime_die",
+  "note": "Example only. A wet hit followed by a lower breath/gurgle layer.",
+  "variations": [
+    {"layers": [{"sound": "slime__slime_hit", "pick": 2, "max": 0.7, "fade": 0.2, "rms": -17, "pitch": -3},
+                {"sound": "slime__slime_breath", "pick": 0, "delay": 0.12, "max": 0.9, "fade": 0.4, "db": -4, "pitch": -4}]},
+    {"layers": [{"sound": "slime__slime_hit", "pick": 9, "max": 0.7, "fade": 0.2, "rms": -17, "pitch": -4},
+                {"sound": "slime__slime_breath", "pick": 3, "delay": 0.1, "max": 0.9, "fade": 0.4, "db": -4, "pitch": -4}]},
+    {"layers": [{"sound": "slime__slime_hit", "pick": 17, "max": 0.7, "fade": 0.2, "rms": -17, "pitch": -2},
+                {"sound": "slime__slime_breath", "pick": 6, "delay": 0.14, "max": 0.9, "fade": 0.4, "db": -4, "pitch": -3}]}
+  ]
+}

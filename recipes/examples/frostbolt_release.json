@@ -1,0 +1,12 @@
+{
+  "name": "frostbolt_release",
+  "note": "Example only. One projectile take, varied by pitch and an airy breath layer.",
+  "variations": [
+    {"layers": [{"sound": "ice_magic_spell_skill__ice_cold_frost_projectile", "pick": 0, "max": 0.7, "fade": 0.25, "rms": -19},
+                {"sound": "ice_magic_spell_skill__ice_frozen_breathe", "pick": 0, "max": 0.6, "fade": 0.3, "db": -8}]},
+    {"layers": [{"sound": "ice_magic_spell_skill__ice_cold_frost_projectile", "pick": 0, "max": 0.7, "fade": 0.25, "rms": -19, "pitch": 2.5},
+                {"sound": "ice_magic_spell_skill__ice_frozen_breathe", "pick": 1, "max": 0.6, "fade": 0.3, "db": -8}]},
+    {"layers": [{"sound": "ice_magic_spell_skill__ice_cold_frost_projectile", "pick": 0, "max": 0.7, "fade": 0.25, "rms": -19, "pitch": -2.5},
+                {"sound": "ice_magic_spell_skill__ice_frozen_breathe", "pick": 2, "max": 0.6, "fade": 0.3, "db": -8}]}
+  ]
+}

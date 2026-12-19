@@ -1,0 +1,76 @@
+{
+ "event": "land",
+ "description": "Body landing: hard impact with cloth.",
+ "layers": [
+  {
+   "role": "land",
+   "query": [
+    "body jump land hard",
+    "body jump land",
+    "retro land"
+   ],
+   "max": 0.6,
+   "fade": 0.1,
+   "rms": -18,
+   "pitch_jitter": 1.0,
+   "dur": [
+    0.1,
+    2
+   ],
+   "avoid": [
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ]
+  },
+  {
+   "role": "cloth",
+   "query": [
+    "cloth movement",
+    "cloth drop movement"
+   ],
+   "max": 0.4,
+   "fade": 0.1,
+   "delay": 0.03,
+   "db": -9,
+   "avoid": [
+    "footsteps",
+    "fire",
+    "ice",
+    "frost",
+    "poison",
+    "posion",
+    "lightning",
+    "electric",
+    "holy",
+    "dark",
+    "water",
+    "slime",
+    "druid",
+    "priest",
+    "shadow",
+    "paladin"
+   ],
+   "dur": [
+    0.1,
+    2.0
+   ],
+   "kind": "foley"
+  }
+ ],
+ "tail": {
+  "time": 0.3
+ }
+}
