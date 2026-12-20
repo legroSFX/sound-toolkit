@@ -12,6 +12,7 @@ twice in a row) + small pitch/volume jitter. Verified status:
 Demo projects (pixel-art game using these sounds, each with a video): `examples/unity-skeleton-mage`, `examples/unreal-skeleton-mage`.
 
 Always report to the user what you could and could not verify. Best practices for wiring (pools, buses, voice limits, import settings): `docs/AUDIO_PRACTICES.md`.
+Shuffle-bag take picking (all takes play once before any repeats) is in all three engines: Unity and Godot tests pass; Unreal 5.9 compiled and ran the demo (15 footstep plays = 5 complete rounds of 3, no repeat in a row).
 Unity `SoundManager` uses a pool of 12 AudioSources (compiled and batch-tested in Unity 6000.3; the test covers variant picking, not actual audio output).
 
 ## FMOD
