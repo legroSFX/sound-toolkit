@@ -1,6 +1,6 @@
-# Legros Sound Bank – instructions for Claude
+# LegroSFX sound-toolkit – instructions for Claude
 
-This repository is a toolkit (no audio inside). The user bought one or more Legros sound packs from a marketplace
+This repository is a toolkit (no audio inside). The user bought one or more LegroSFX sound packs (or any other sound packs) from a marketplace
 (Fab, Unity Asset Store, GameDevMarket...) and keeps them in folders on their computer. You search those packs and
 build/place sound effects into the user's game. When the user says things like "add sound effects to my game",
 follow this workflow.

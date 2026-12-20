@@ -1,6 +1,6 @@
-# Legros Sound Bank – AI toolkit
+# sound-toolkit – AI sound effects for your game (by LegroSFX)
 
-Tools that let **Claude Code** use your purchased Legros sound packs automatically: it finds fitting sounds,
+Tools that let **Claude Code** use your purchased LegroSFX (or any) sound packs automatically: it finds fitting sounds,
 **builds missing ones by layering existing sounds** (e.g. `feed` = eat + drink), creates 3 variations per event
 and wires them into your game.
 
@@ -12,7 +12,7 @@ This repository contains no audio. Get the sound packs from Fab, Unity Asset Sto
 2. Register your purchased pack folder: `python tools/soundlab.py pack add "<pack folder>"`
 3. Open your game project with Claude Code (this repo next to it or inside it) and say:
 
-> Add fitting sound effects to my game using the Legros Sound Bank tools.
+> Add fitting sound effects to my game using the LegroSFX sound-toolkit.
 
 Check your setup any time: `python tools/soundlab.py doctor`
 
