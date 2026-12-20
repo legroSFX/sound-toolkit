@@ -158,6 +158,22 @@ class ToolkitTest(unittest.TestCase):
         self.assertIn("unreal-export", out)
         self.run_cli("pack", "remove", d)
 
+    def test_import_unitypackage(self):
+        import io, tarfile
+        pk = os.path.join(self.tmp, "Fake Pack.unitypackage")
+        with tarfile.open(pk, "w:gz") as tf:
+            for guid, name in (("aaa", "Assets/SFX/laser_beam_01.wav"), ("bbb", "Assets/Readme.txt")):
+                for member, data in ((guid + "/pathname", name.encode()), (guid + "/asset", open(os.path.join(self.pack, "bow_pull_01.wav"), "rb").read())):
+                    ti = tarfile.TarInfo(member); ti.size = len(data); tf.addfile(ti, io.BytesIO(data))
+        out = os.path.join(self.tmp, "imp_unity")
+        txt = self.run_cli("import", pk, "--out", out)
+        self.assertEqual(os.listdir(out), ["laser_beam_01.wav"])
+        self.assertIn("registered", txt)
+        self.run_cli("pack", "remove", out)
+
+    def test_find_packs_runs(self):
+        self.run_cli("find-packs")
+
     def test_all_templates_are_valid(self):
         names = [f[:-5] for f in os.listdir(os.path.join(REPO, "recipes", "templates"))]
         self.assertGreaterEqual(len(names), 45)

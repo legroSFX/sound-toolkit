@@ -38,5 +38,5 @@ curated search metadata instead of an automatic scan.
 
 
 ## Tools at a glance
-`search`, `info`, `export`, `compose` (`--preview`, `--count`, `--tail`), `capacity`, `gaps`, `suggest <game>`, `unreal-export` (Fab packs), `fmod`, `convert`, `loopcheck`, `build`.
+`search`, `info`, `export`, `compose` (`--preview`, `--count`, `--tail`), `capacity`, `gaps`, `suggest <game>`, `find-packs`, `import` (any purchased pack), `unreal-export` (Fab packs), `fmod`, `convert`, `loopcheck`, `build`.
 Tests: `python -W ignore -m unittest discover tests`. FMOD export verified with FMOD Studio 2.02.15 (script runs, banks build). Godot verified headless with 4.7.2.

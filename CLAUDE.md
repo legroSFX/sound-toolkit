@@ -13,7 +13,8 @@ python tools/soundlab.py doctor
 python tools/soundlab.py pack list
 ```
 Needs Python 3 + numpy + ffmpeg. REAPER is optional (better render quality); without it the ffmpeg engine is used.
-If no pack is registered, ask the user where the purchased pack folder is (the folder with the .wav files, e.g. the
+If no pack is registered, first run `python tools/soundlab.py find-packs` (shows where Unity Asset Store and Epic/Fab vault downloads are stored on this computer), then
+`python tools/soundlab.py import <path>` does everything for a purchased pack: `.unitypackage` (audio extracted), `.zip`, Unreal/Fab folder or `.uproject` (exported to wav through Unreal), or a plain audio folder; it registers the result. Otherwise ask the user where the purchased pack folder is (the folder with the .wav files, e.g. the
 Unity package import folder or the Fab download folder) and register it:
 ```
 python tools/soundlab.py pack add "<pack folder>"

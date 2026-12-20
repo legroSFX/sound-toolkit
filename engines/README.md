@@ -18,3 +18,10 @@ Always report to the user what you could and could not verify.
 no take twice in a row for 3+ takes) with Randomizer modulators on volume (+-1 dB) and pitch (+-0.5 semitone). Verified by running it with
 `fmodstudiocl.exe -script` on a copy of the FMOD example project (2.02.15): events created with 3 sounds + 2 modulators, `-build` succeeded.
 FMOD Studio 2.03 refuses projects saved by older versions in command-line mode: open and migrate the project in the Studio UI first.
+
+## Where purchased packs live (`soundlab find-packs`)
+- **Unity Asset Store:** downloads are `.unitypackage` files in `%APPDATA%\Unity\Asset Store-5.x\<publisher>\<category>\` (macOS `~/Library/Unity/Asset Store-5.x`). After "Import" the audio is a normal `.wav` in the project's `Assets` folder.
+  `import <file>.unitypackage` extracts only the audio (verified on a real cached package: 17 files).
+- **Fab / Unreal:** the Epic Games Launcher keeps downloads in its vault cache (default `C:\ProgramData\Epic\EpicGamesLauncher\VaultCache`, configurable in launcher settings; `find-packs` also reads the configured path).
+  This location is from documentation and memory: the launcher is not installed on the development machine, so it is NOT verified. If `find-packs` shows nothing, ask the user for the folder (or the project they added the pack to) and use `import`.
+  `import` of a `.zip` or project containing Unreal assets was verified end to end with a real UE 4.27 pack (380 files, identical to the original wavs).

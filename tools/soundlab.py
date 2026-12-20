@@ -680,6 +680,151 @@ def cmd_unreal_export(a):
     print("next: python tools/soundlab.py pack add \"%s\"" % out)
 
 
+AUDIO_EXT = (".wav", ".ogg", ".mp3", ".flac")
+
+
+def download_locations():
+    """Where purchased packs usually land on this computer: [(kind, folder)]. Only folders that exist are returned."""
+    home = os.path.expanduser("~")
+    appdata = os.environ.get("APPDATA", os.path.join(home, "AppData", "Roaming"))
+    local = os.environ.get("LOCALAPPDATA", os.path.join(home, "AppData", "Local"))
+    prog = os.environ.get("ProgramData", "C:/ProgramData")
+    cands = [("unity", os.path.join(appdata, "Unity", "Asset Store-5.x")),                       # Windows
+             ("unity", os.path.join(home, "Library", "Unity", "Asset Store-5.x")),               # macOS
+             ("unity", os.path.join(home, ".local", "share", "unity3d", "Asset Store-5.x")),     # Linux
+             ("epic", os.path.join(prog, "Epic", "EpicGamesLauncher", "VaultCache")),
+             ("epic", "C:/Program Files/Epic Games/Launcher/VaultCache"),
+             ("epic", "C:/Program Files (x86)/Epic Games/Launcher/VaultCache"),
+             ("epic", os.path.join(home, "Library", "Application Support", "Epic", "EpicGamesLauncher", "VaultCache"))]
+    ini = os.path.join(local, "EpicGamesLauncher", "Saved", "Config", "Windows", "GameUserSettings.ini")
+    if os.path.exists(ini):                                    # the user may have moved the vault cache
+        for line in open(ini, encoding="utf8", errors="ignore"):
+            m = re.match(r"\s*VaultCacheDirectories\s*=\s*(.+)", line, re.I)
+            if m:
+                cands += [("epic", x.strip().strip('"')) for x in re.split(r"[;,]", m.group(1)) if x.strip()]
+    seen, out = set(), []
+    for kind, d in cands:
+        d = os.path.normpath(d)
+        if os.path.isdir(d) and d.lower() not in seen:
+            seen.add(d.lower())
+            out.append((kind, d))
+    return out
+
+
+def audio_in_unitypackage(path):
+    """[(tar member prefix, pathname inside the Unity project)] for audio assets of a .unitypackage."""
+    import tarfile
+    found = []
+    with tarfile.open(path, "r:gz") as tf:
+        for m in tf:
+            if m.name.endswith("/pathname"):
+                name = tf.extractfile(m).read().decode("utf8", "ignore").splitlines()[0]
+                if name.lower().endswith(AUDIO_EXT):
+                    found.append((m.name.rsplit("/", 1)[0], name))
+    return found
+
+
+def extract_unitypackage(path, out):
+    import tarfile
+    items = dict(audio_in_unitypackage(path))
+    os.makedirs(out, exist_ok=True)
+    n = 0
+    used = set()
+    with tarfile.open(path, "r:gz") as tf:
+        for m in tf:
+            if m.name.endswith("/asset") and m.name.rsplit("/", 1)[0] in items:
+                base = os.path.basename(items[m.name.rsplit("/", 1)[0]])
+                if base.lower() in used:
+                    base = items[m.name.rsplit("/", 1)[0]].replace("/", "_")
+                used.add(base.lower())
+                with open(os.path.join(out, base), "wb") as f:
+                    shutil.copyfileobj(tf.extractfile(m), f)
+                n += 1
+    return n
+
+
+def cmd_find_packs(a):
+    """Show where purchased Unity / Fab packs are stored on this computer."""
+    locs = download_locations()
+    if not locs:
+        print("Nothing found at the usual places. Unity: <AppData>/Unity/Asset Store-5.x. Fab/Epic: Epic Games Launcher vault cache (Settings > Download Options > vault cache).")
+        print("If you know the folder, use: python tools/soundlab.py import <folder or file>")
+        return
+    for kind, d in locs:
+        if kind == "unity":
+            pk = sorted(glob.glob(os.path.join(d, "**", "*.unitypackage"), recursive=True))
+            print("[Unity Asset Store cache] %s  (%d packages)" % (d, len(pk)))
+            for p in pk:
+                audio = ""
+                if a.scan:
+                    try:
+                        audio = "  audio files: %d" % len(audio_in_unitypackage(p))
+                    except Exception:
+                        audio = "  (unreadable)"
+                print("   %s%s" % (p, audio))
+        else:
+            subs = [x for x in sorted(os.listdir(d)) if os.path.isdir(os.path.join(d, x))]
+            print("[Epic / Fab vault cache] %s  (%d items)" % (d, len(subs)))
+            for x in subs:
+                print("   " + os.path.join(d, x))
+    print("\nImport one with: python tools/soundlab.py import <path>   (extracts/exports the audio and registers it)")
+
+
+def cmd_import(a):
+    """One command for any purchased pack: .unitypackage, .zip, Unreal/Fab folder or project, or a folder of audio."""
+    src = os.path.abspath(a.source)
+    name = slug(os.path.splitext(os.path.basename(src.rstrip("/\\")))[0])
+    out = os.path.abspath(a.out) if a.out else os.path.join(os.path.expanduser("~"), "SoundBankPacks", name)
+    if os.path.isfile(src) and src.lower().endswith(".unitypackage"):
+        n = extract_unitypackage(src, out)
+        if not n:
+            sys.exit("no audio files inside this Unity package")
+        print("extracted %d audio files -> %s" % (n, out))
+    elif os.path.isfile(src) and src.lower().endswith(".zip"):
+        import zipfile
+        tmp = tempfile.mkdtemp(prefix="sb_zip_")
+        try:
+            with zipfile.ZipFile(src) as z:
+                z.extractall(tmp)
+            return _import_folder(tmp, out, a, name)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    elif src.lower().endswith(".uproject") or os.path.isdir(src):
+        return _import_folder(src, out, a, name)
+    else:
+        sys.exit("unsupported: " + src)
+    _register(out)
+
+
+def _import_folder(folder, out, a, name):
+    if folder.lower().endswith(".uproject"):
+        folder = os.path.dirname(folder)
+    has_audio = any(f.lower().endswith(AUDIO_EXT) for _, _, fs in os.walk(folder) for f in fs)
+    unitypk = sorted(glob.glob(os.path.join(folder, "**", "*.unitypackage"), recursive=True))
+    if has_audio and not folder_has_uassets_only(folder):
+        print("folder already contains audio files, registering it as it is")
+        return _register(folder)
+    if unitypk:
+        total = 0
+        for p in unitypk:
+            total += extract_unitypackage(p, out)
+        print("extracted %d audio files from %d Unity packages -> %s" % (total, len(unitypk), out))
+        return _register(out)
+    if folder_has_uassets_only(folder):
+        a2 = argparse.Namespace(source=folder, out=out, work=None)
+        cmd_unreal_export(a2)
+        return _register(out)
+    sys.exit("no audio and no .uasset / .unitypackage found in " + folder)
+
+
+def _register(folder):
+    cfg = read_config()
+    if folder not in cfg["packs"]:
+        cfg["packs"].append(folder)
+        write_config(cfg)
+    print("registered; index: %d sounds in %d pack(s)" % (reindex(), len(cfg["packs"])))
+
+
 def cmd_loopcheck(a):
     """Is a loop seamless? Compares the last and first 20 ms (level step and sample jump). --fix writes <name>_loop.wav with a crossfade."""
     import engine
@@ -917,6 +1062,10 @@ def main():
     s = sub.add_parser("unreal-export", help="export SoundWave .uasset files (Fab/Unreal packs) to .wav through the installed Unreal Engine")
     s.add_argument("source", help="folder with .uasset files, a project Content folder, or a .uproject"); s.add_argument("--out", required=True)
     s.add_argument("--work", help="scratch folder without spaces"); s.set_defaults(fn=cmd_unreal_export)
+    s = sub.add_parser("find-packs", help="show where purchased Unity / Fab packs are stored on this computer")
+    s.add_argument("--scan", action="store_true", help="also count audio files inside each .unitypackage"); s.set_defaults(fn=cmd_find_packs)
+    s = sub.add_parser("import", help="import a purchased pack (.unitypackage, .zip, Fab/Unreal folder or .uproject, audio folder) and register it")
+    s.add_argument("source"); s.add_argument("--out", help="where to put the audio (default: ~/SoundBankPacks/<name>)"); s.set_defaults(fn=cmd_import)
     s = sub.add_parser("loopcheck", help="check (and with --fix repair) seamless loops"); s.add_argument("path"); s.add_argument("--fix", action="store_true"); s.add_argument("--xfade", type=float, default=0.5); s.set_defaults(fn=cmd_loopcheck)
     s = sub.add_parser("convert", help="convert WAVs: --ogg --mono --lufs -16"); s.add_argument("folder"); s.add_argument("--out", required=True); s.add_argument("--ogg", action="store_true"); s.add_argument("--mono", action="store_true"); s.add_argument("--lufs", type=float); s.set_defaults(fn=cmd_convert)
     s = sub.add_parser("gaps", help="list template layers the registered packs serve poorly"); s.set_defaults(fn=cmd_gaps)
