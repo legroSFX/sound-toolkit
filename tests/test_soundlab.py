@@ -150,6 +150,14 @@ class ToolkitTest(unittest.TestCase):
         self.assertIn("combat_whoosh", base)
         self.assertNotIn("combat_whoosh", after)
 
+    def test_pack_add_warns_about_uassets(self):
+        d = os.path.join(self.tmp, "fabpack", "Content")
+        os.makedirs(d)
+        open(os.path.join(d, "Sword_01.uasset"), "wb").write(b"x")
+        out = self.run_cli("pack", "add", d)
+        self.assertIn("unreal-export", out)
+        self.run_cli("pack", "remove", d)
+
     def test_all_templates_are_valid(self):
         names = [f[:-5] for f in os.listdir(os.path.join(REPO, "recipes", "templates"))]
         self.assertGreaterEqual(len(names), 45)

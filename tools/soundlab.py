@@ -25,6 +25,7 @@ import re
 import shutil
 import statistics
 import subprocess
+import tempfile
 import sys
 import wave
 
@@ -204,6 +205,9 @@ def cmd_pack(a):
     if a.action == "add":
         if not os.path.isdir(p):
             sys.exit("not a folder: " + p)
+        if folder_has_uassets_only(p):
+            print("WARNING: this folder has Unreal .uasset files and no .wav. Fab/Unreal packs store sounds inside the assets.\n"
+                  "Export them first:  python tools/soundlab.py unreal-export \"%s\" --out <new folder>   then register that folder." % p)
         if p not in cfg["packs"]:
             cfg["packs"].append(p)
         write_config(cfg)
@@ -590,6 +594,92 @@ def cmd_fmod(a):
     print("run: fmodstudiocl.exe -script %s <project.fspro>   (or copy it to the project's Scripts folder and run it from the Scripts menu)" % a.out)
 
 
+UASSET_EXT = (".uasset", ".uexp", ".ubulk", ".uptnl")
+
+
+def find_unreal():
+    """UnrealEditor-Cmd (or UE4Editor-Cmd) of the newest installed engine: returns (exe, 'major.minor') or None."""
+    cands = []
+    env = os.environ.get("UE_ROOT")
+    roots = [env] if env else []
+    for base in (os.path.join(os.environ.get("ProgramFiles", "C:/Program Files"), "Epic Games"),
+                 os.path.join(os.path.expanduser("~"), "Epic Games"), "D:/Epic Games", "/Users/Shared/Epic Games"):
+        roots += sorted(glob.glob(os.path.join(base, "UE_*")))
+    for r in roots:
+        m = re.search(r"UE_(\d+)\.(\d+)", r)
+        for exe in ("Engine/Binaries/Win64/UnrealEditor-Cmd.exe", "Engine/Binaries/Win64/UE4Editor-Cmd.exe",
+                    "Engine/Binaries/Mac/UnrealEditor-Cmd", "Engine/Binaries/Linux/UnrealEditor-Cmd"):
+            f = os.path.join(r, exe)
+            if os.path.exists(f):
+                ver = (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+                cands.append((ver, f, "%d.%d" % ver))
+    return max(cands)[1:] if cands else None
+
+
+def folder_has_uassets_only(folder):
+    uas = 0
+    for dp, dn, fn in os.walk(folder):
+        for f in fn:
+            fl = f.lower()
+            if fl.endswith((".wav", ".ogg", ".flac", ".mp3")):
+                return False
+            uas += fl.endswith(".uasset")
+    return uas > 0
+
+
+def cmd_unreal_export(a):
+    """Fab / Unreal packs ship sounds as .uasset (SoundWave). Let Unreal itself export them to .wav, then register the result."""
+    src = os.path.abspath(a.source)
+    if src.lower().endswith(".uproject"):
+        src = os.path.join(os.path.dirname(src), "Content")
+    if not os.path.isdir(src):
+        sys.exit("not a folder: " + src)
+    found = find_unreal()
+    if not found:
+        sys.exit("Unreal Engine not found. Install it from the Epic launcher, or set UE_ROOT to e.g. C:/Program Files/Epic Games/UE_5.4")
+    exe, ver = found
+    out = os.path.abspath(a.out)
+    os.makedirs(out, exist_ok=True)
+    work = a.work or ("C:/soundbank_unreal_work" if os.name == "nt" else os.path.join(tempfile.gettempdir(), "soundbank_unreal_work"))
+    if " " in work:
+        sys.exit("--work must be a path without spaces (Unreal -script limitation)")
+    shutil.rmtree(work, ignore_errors=True)
+    dest = os.path.join(work, "Content", "Imported")
+    n = 0
+    for dp, dn, fn in os.walk(src):
+        for f in fn:
+            if f.lower().endswith(UASSET_EXT):
+                rel = os.path.relpath(os.path.join(dp, f), src)
+                d = os.path.join(dest, rel)
+                os.makedirs(os.path.dirname(d), exist_ok=True)
+                shutil.copy2(os.path.join(dp, f), d)
+                n += f.lower().endswith(".uasset")
+    if not n:
+        sys.exit("no .uasset files under " + src)
+    print("copied %d assets to a scratch project (your files are not modified)" % n)
+    with open(os.path.join(work, "Scratch.uproject"), "w", encoding="utf8") as f:
+        json.dump({"FileVersion": 3, "EngineAssociation": ver, "Category": "", "Description": "",
+                   "Plugins": [{"Name": "PythonScriptPlugin", "Enabled": True}, {"Name": "EditorScriptingUtilities", "Enabled": True}]}, f)
+    script = os.path.join(work, "export_wavs.py")
+    shutil.copy2(os.path.join(ROOT, "engines", "unreal", "export_wavs.py"), script)
+    env = dict(os.environ, SOUNDBANK_OUT=out)
+    cmd = [exe, os.path.join(work, "Scratch.uproject"), "-run=pythonscript", "-script=" + script, "-unattended", "-nullrhi", "-nosplash", "-stdout", "-FullStdOutLogOutput"]
+    print("running", os.path.basename(exe), "(first start can take a few minutes: shaders and assets load)")
+    r = subprocess.run(cmd, env=env, capture_output=True, text=True, errors="replace")
+    log = r.stdout + r.stderr
+    for line in log.splitlines():
+        if "SOUNDBANK" in line:
+            print("  " + line.split("LogPython:")[-1].strip())
+    wavs = len(glob.glob(os.path.join(out, "*.wav")))
+    shutil.rmtree(work, ignore_errors=True)
+    if "SOUNDBANK EXPORT PASS" not in log:
+        print("export did not fully succeed (%d wav written). Typical causes: assets saved with a newer Unreal version than %s, or the asset is not a SoundWave." % (wavs, ver))
+        if wavs == 0:
+            sys.exit(1)
+    print("%d wav files in %s" % (wavs, out))
+    print("next: python tools/soundlab.py pack add \"%s\"" % out)
+
+
 def cmd_loopcheck(a):
     """Is a loop seamless? Compares the last and first 20 ms (level step and sample jump). --fix writes <name>_loop.wav with a crossfade."""
     import engine
@@ -824,6 +914,9 @@ def main():
     s.add_argument("folder"); s.add_argument("--out", required=True); s.add_argument("--folder-name", default="SoundBank")
     s.add_argument("--volume-db", type=float, default=1.0); s.add_argument("--pitch", type=float, default=0.5, help="random pitch +- semitones (0.5 = about 3 percent)")
     s.add_argument("--log", default="fmod_script_log.txt"); s.set_defaults(fn=cmd_fmod)
+    s = sub.add_parser("unreal-export", help="export SoundWave .uasset files (Fab/Unreal packs) to .wav through the installed Unreal Engine")
+    s.add_argument("source", help="folder with .uasset files, a project Content folder, or a .uproject"); s.add_argument("--out", required=True)
+    s.add_argument("--work", help="scratch folder without spaces"); s.set_defaults(fn=cmd_unreal_export)
     s = sub.add_parser("loopcheck", help="check (and with --fix repair) seamless loops"); s.add_argument("path"); s.add_argument("--fix", action="store_true"); s.add_argument("--xfade", type=float, default=0.5); s.set_defaults(fn=cmd_loopcheck)
     s = sub.add_parser("convert", help="convert WAVs: --ogg --mono --lufs -16"); s.add_argument("folder"); s.add_argument("--out", required=True); s.add_argument("--ogg", action="store_true"); s.add_argument("--mono", action="store_true"); s.add_argument("--lufs", type=float); s.set_defaults(fn=cmd_convert)
     s = sub.add_parser("gaps", help="list template layers the registered packs serve poorly"); s.set_defaults(fn=cmd_gaps)

@@ -19,6 +19,12 @@ Unity package import folder or the Fab download folder) and register it:
 python tools/soundlab.py pack add "<pack folder>"
 ```
 More packs can be added the same way; searches cover all registered packs.
+**Fab / Unreal packs** keep sounds inside `.uasset` files (SoundWave), not as .wav. If `pack add` warns about that, export them first with the installed Unreal Engine:
+```
+python tools/soundlab.py unreal-export "<Content folder, Fab vault folder or .uproject>" --out "<new folder>"
+python tools/soundlab.py pack add "<new folder>"
+```
+(the original files are copied to a scratch project, never modified; needs Unreal of the same or a newer version than the pack). Unity packs already contain .wav.
 
 ## 1. Understand the game
 Start with `python tools/soundlab.py suggest <game folder>`: it scans the code for event-like names and maps them to compose templates (guesses; verify each in the code).
