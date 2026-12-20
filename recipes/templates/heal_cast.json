@@ -39,6 +39,36 @@
    "avoid": [
     "drone"
    ]
+  },
+  {
+   "role": "shimmer",
+   "query": [
+    "layer shimmer pad",
+    "layer pad wash",
+    "layer shimmer crystal wet"
+   ],
+   "max": 2.0,
+   "fade": 1.0,
+   "delay": 0.05,
+   "db": -9,
+   "dur": [
+    1.5,
+    10
+   ],
+   "optional": true,
+   "delay_jitter": 0.03,
+   "pitch_jitter": 0.0,
+   "avoid": [
+    "dark",
+    "drone",
+    "horn",
+    "chime",
+    "stinger",
+    "slayer"
+   ],
+   "require": [
+    "layer"
+   ]
   }
  ],
  "tail": {

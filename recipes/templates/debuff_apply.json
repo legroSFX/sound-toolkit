@@ -32,6 +32,34 @@
     0.8,
     8
    ]
+  },
+  {
+   "role": "dark_layer",
+   "query": [
+    "layer dark pad",
+    "layer dark drone low"
+   ],
+   "max": 1.8,
+   "fade": 0.9,
+   "delay": 0.0,
+   "db": -9,
+   "dur": [
+    1.5,
+    10
+   ],
+   "optional": true,
+   "delay_jitter": 0.03,
+   "pitch_jitter": 0.0,
+   "avoid": [
+    "chime",
+    "shimmer",
+    "stinger",
+    "wet",
+    "horn"
+   ],
+   "require": [
+    "layer"
+   ]
   }
  ],
  "tail": {

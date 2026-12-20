@@ -19,3 +19,6 @@ Every addition is picked up by all templates after `pack add` + `reindex`; no te
 `search chime`, `search shimmer`, `search sparkle` return nothing in any pack. Short thunder cracks exist only inside long thunder/rain loops
 (`farm_game_sound_effect__thunder`, 12 takes of 7.9 s). Weak layers there: heal_cast (heal), lightning_strike (thunder), teleport (charge),
 frostbolt_impact (body), slime_attack (slap). Chimes/sparkles/shimmers are the biggest missing group: record them, or add a small tonal pack.
+
+Update: 94 `layer_*` files (chimes, shimmers, pads, drones, stingers) made from the author's raw synth recordings now fill the chime/shimmer gap
+inside the LegroSFX folder. Packs without them still work: those layers are optional.

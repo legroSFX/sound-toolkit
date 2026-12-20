@@ -101,3 +101,12 @@ says `MISSING`, report it. The agent cannot hear the result: always list what th
 - Listening loop: `compose <event> --preview` then open `index.html`; mark layers, export, save as `recipes/feedback.json`:
   `{"arrow_shot": {"whoosh": {"avoid": ["combat_whoosh"], "prefer": ["swoosh_air"]}}}`.
 - `python tools/soundlab.py gaps` and `docs/COMPOSER_KIT.md` tell what to record to improve weak layers.
+
+
+## Layer-only sounds (`layer_*`) and optional layers
+Some files are not meant to be played alone: pads, shimmers, chimes, sparkles, dark drones, horn swells (family names start with `layer_`).
+They are sweeteners for composed sounds. A template uses them through layers marked `"optional": true` with `"require": ["layer"]`:
+`require` words must appear in the family name, and an optional layer is dropped (the template still builds) when no registered pack has a match.
+Names carry the character: `_wet` = reverb is baked into the recording (use in big magic tails, not in dry UI or foley), `_pad`/`_drone` = sustained bed,
+`layer_chime_bright` = single chime hits, `layer_sparkle_stinger` = short bright flourishes.
+Used by heal_cast, level_up, quest_complete, buff_apply, upgrade_craft, teleport, summon, debuff_apply, magic_projectile, frostbolt_impact.

@@ -174,6 +174,18 @@ class ToolkitTest(unittest.TestCase):
     def test_find_packs_runs(self):
         self.run_cli("find-packs")
 
+    def test_optional_layer_is_skipped_until_the_layer_files_exist(self):
+        tpl = {"event": "opt_test", "layers": [
+            {"role": "base", "query": ["bow pull"], "max": 0.4, "fade": 0.1},
+            {"role": "extra", "query": ["layer shimmer"], "require": ["layer"], "optional": True, "delay": 0.1, "db": -6, "max": 0.4, "fade": 0.1}]}
+        json.dump(tpl, open(os.path.join(self.home, "recipes", "custom", "opt_test.json"), "w"))
+        self.assertNotIn("extra(", self.run_cli("compose", "opt_test", "--dry"))
+        rng = np.random.default_rng(3)
+        for k in (1, 2, 3):
+            write_wav(os.path.join(self.pack, "layer_shimmer_pad_%02d.wav" % k), tone(rng, 0.5, 900 + 50 * k))
+        self.run_cli("reindex")
+        self.assertIn("extra(layer_shimmer_pad", self.run_cli("compose", "opt_test", "--dry"))
+
     def test_all_templates_are_valid(self):
         names = [f[:-5] for f in os.listdir(os.path.join(REPO, "recipes", "templates"))]
         self.assertGreaterEqual(len(names), 45)

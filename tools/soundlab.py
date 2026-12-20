@@ -368,6 +368,8 @@ def layer_pool(lib, layer, k, fb=None):
             if durs and not (dmin <= statistics.median(durs) <= dmax):
                 continue
             short = fam.split("__", 1)[-1]
+            if any(not re.search(r"(?<![a-z])" + re.escape(x.lower()), short) for x in layer.get("require", [])):
+                continue
             if short in bad:
                 continue
             sc = score - 0.6 * qi + (3.0 if short in good else 0.0)
@@ -387,6 +389,15 @@ def layer_pool(lib, layer, k, fb=None):
     return [(fam, ids) for fam, (sc, ids) in ranked[:k]]
 
 
+def prune_optional(tpl, lib, k):
+    """Drop layers marked "optional": true when the registered packs have nothing for them (the template still builds)."""
+    if not any(L.get("optional") for L in tpl["layers"]):
+        return tpl
+    fb = load_feedback().get(tpl.get("event"), {})
+    keep = [L for L in tpl["layers"] if not (L.get("optional") and not layer_pool(lib, L, 1, fb.get(L["role"])))]
+    return dict(tpl, layers=keep)
+
+
 def template_pools(lib, tpl, k):
     fb = load_feedback().get(tpl.get("event"), {})
     return [layer_pool(lib, L, k, fb.get(L["role"])) for L in tpl["layers"]]
@@ -397,6 +408,7 @@ DEFAULT_TAIL = {"time": 0.5}
 
 def expand_template(tpl, lib, event, count, k, seed, tail=None):
     """Template -> recipe dict: every variation uses different takes (and, when possible, different families)."""
+    tpl = prune_optional(tpl, lib, k)
     pools = template_pools(lib, tpl, k)
     for L, pool in zip(tpl["layers"], pools):
         if not pool:
@@ -960,6 +972,7 @@ def cmd_compose(a):
         sys.exit("template name required (or --list)")
     tpl = load_template(a.template)
     lib = Library()
+    tpl = prune_optional(tpl, lib, a.k)
     event = a.event or tpl.get("event") or a.template
     tail = None
     if a.tail is not None:
@@ -999,7 +1012,7 @@ def cmd_capacity(a):
     names = list_templates() if a.template in (None, "all") else {a.template: None}
     total_combos, built, rows = 0, 0, []
     for name in names:
-        tpl = load_template(name)
+        tpl = prune_optional(load_template(name), lib, a.k)
         pools = template_pools(lib, tpl, a.k)
         if all(pools):
             takes = [sum(len(ids) for _, ids in p) for p in pools]

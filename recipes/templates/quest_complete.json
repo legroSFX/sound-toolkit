@@ -33,6 +33,37 @@
     6
    ],
    "kind": "tonal"
+  },
+  {
+   "role": "chime",
+   "query": [
+    "layer chime bright",
+    "layer sparkle stinger"
+   ],
+   "max": 1.6,
+   "fade": 0.8,
+   "delay": 0.15,
+   "db": -9,
+   "dur": [
+    0.3,
+    4
+   ],
+   "optional": true,
+   "delay_jitter": 0.03,
+   "pitch_jitter": 0.0,
+   "avoid": [
+    "dark",
+    "pad",
+    "drone",
+    "slayer",
+    "horn",
+    "texture",
+    "wet",
+    "shimmer"
+   ],
+   "require": [
+    "layer"
+   ]
   }
  ],
  "tail": {

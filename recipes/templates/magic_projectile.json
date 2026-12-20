@@ -38,6 +38,37 @@
     0.2,
     4
    ]
+  },
+  {
+   "role": "sparkle",
+   "query": [
+    "layer sparkle stinger",
+    "layer chime bright"
+   ],
+   "max": 1.2,
+   "fade": 0.5,
+   "delay": 0.05,
+   "db": -10,
+   "dur": [
+    0.3,
+    4
+   ],
+   "optional": true,
+   "delay_jitter": 0.03,
+   "pitch_jitter": 0.0,
+   "avoid": [
+    "dark",
+    "pad",
+    "drone",
+    "slayer",
+    "horn",
+    "texture",
+    "wet",
+    "shimmer"
+   ],
+   "require": [
+    "layer"
+   ]
   }
  ],
  "tail": {
