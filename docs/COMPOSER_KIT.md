@@ -14,3 +14,8 @@ General additions that lift many templates at once (dry, short, mono-compatible,
 - 15-20 sparkles/chimes, 10 sub thumps (40-80 Hz, 0.4-1 s), 10 air whooshes of different length, 10 metal rings, 10 cloth movements
 - 8 flesh/body hits (not gore), 8 glass shards, 6 thunder cracks
 Every addition is picked up by all templates after `pack add` + `reindex`; no template needs editing.
+
+## Findings with all 11 packs registered (not only LegroSFX)
+`search chime`, `search shimmer`, `search sparkle` return nothing in any pack. Short thunder cracks exist only inside long thunder/rain loops
+(`farm_game_sound_effect__thunder`, 12 takes of 7.9 s). Weak layers there: heal_cast (heal), lightning_strike (thunder), teleport (charge),
+frostbolt_impact (body), slime_attack (slap). Chimes/sparkles/shimmers are the biggest missing group: record them, or add a small tonal pack.
