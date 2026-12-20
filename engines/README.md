@@ -11,7 +11,8 @@ twice in a row) + small pitch/volume jitter. Verified status:
 
 Demo projects (pixel-art game using these sounds, each with a video): `examples/unity-skeleton-mage`, `examples/unreal-skeleton-mage`.
 
-Always report to the user what you could and could not verify.
+Always report to the user what you could and could not verify. Best practices for wiring (pools, buses, voice limits, import settings): `docs/AUDIO_PRACTICES.md`.
+Unity `SoundManager` uses a pool of 12 AudioSources (compiled and batch-tested in Unity 6000.3; the test covers variant picking, not actual audio output).
 
 ## FMOD
 `python tools/soundlab.py fmod <folder> --out make_events.js` writes an FMOD Studio script: per event a Multi instrument (default Shuffle playlist,

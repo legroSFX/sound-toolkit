@@ -93,6 +93,7 @@ tell the user it is quiet and ask whether the level should be raised, or let the
 Read `engines/README.md` and the folder of the detected engine first (reference code and verified status). Generate the playback code for the detected engine: pick a **random variant** each play (never the same one
 twice in a row), add ±3% pitch and ±1 dB volume jitter for natural variation, and respect the engine's audio
 bus conventions. Add one `SOUNDS.md` to the game listing event -> files -> trigger location.
+Read `docs/AUDIO_PRACTICES.md` first: one audio source per simultaneous sound (pitch is per source), route through the game's SFX bus/mixer, limit voices for fast events (footsteps, coins, gunfire), keep jitter smaller on tonal sounds, and follow its import settings.
 
 ## Licence reminder
 The sounds are licensed by the marketplace purchase. They may be used inside the user's game; do not republish

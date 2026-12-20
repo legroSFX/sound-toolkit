@@ -11,12 +11,23 @@ public class SoundManager : MonoBehaviour
 
     readonly Dictionary<string, List<AudioClip>> events = new Dictionary<string, List<AudioClip>>();
     readonly Dictionary<string, int> last = new Dictionary<string, int>();
-    AudioSource source;
+    // Optional: assign an AudioMixerGroup (e.g. Master/SFX) so the game's mixer controls these sounds.
+    public UnityEngine.Audio.AudioMixerGroup output;
+    public int poolSize = 12;
+    AudioSource[] pool;
+    int next;
 
     void Awake()
     {
         Instance = this;
-        source = gameObject.AddComponent<AudioSource>();
+        // One AudioSource per simultaneous sound: pitch belongs to the source, so a shared source would re-pitch sounds that are still playing.
+        pool = new AudioSource[Mathf.Max(1, poolSize)];
+        for (int k = 0; k < pool.Length; k++)
+        {
+            pool[k] = gameObject.AddComponent<AudioSource>();
+            pool[k].playOnAwake = false;
+            pool[k].outputAudioMixerGroup = output;
+        }
         foreach (var clip in Resources.LoadAll<AudioClip>("Audio"))
         {
             int cut = clip.name.LastIndexOf('_');
@@ -38,14 +49,28 @@ public class SoundManager : MonoBehaviour
         return list[i];
     }
 
+    // First idle source; when all are busy, reuse the one that was started longest ago.
+    AudioSource FreeSource()
+    {
+        for (int k = 0; k < pool.Length; k++)
+        {
+            var s = pool[(next + k) % pool.Length];
+            if (!s.isPlaying) { next = (next + k + 1) % pool.Length; return s; }
+        }
+        var steal = pool[next]; next = (next + 1) % pool.Length; return steal;
+    }
+
     public static void Play(string ev)
     {
         if (Instance == null) return;
         var clip = Instance.PickClip(ev);
         if (clip == null) { Debug.LogWarning("No sound for event: " + ev); return; }
         float pitch = Random.Range(0.97f, 1.03f), db = Random.Range(-1f, 0f);
-        Instance.source.pitch = pitch;
-        Instance.source.PlayOneShot(clip, Mathf.Pow(10f, db / 20f));
+        var src = Instance.FreeSource();
+        src.pitch = pitch;
+        src.volume = Mathf.Pow(10f, db / 20f);
+        src.clip = clip;
+        src.Play();
         Played?.Invoke(ev, clip.name, pitch, db);
     }
 }
