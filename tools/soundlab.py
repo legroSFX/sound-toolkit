@@ -707,7 +707,11 @@ def download_locations():
              ("epic", os.path.join(prog, "Epic", "EpicGamesLauncher", "VaultCache")),
              ("epic", "C:/Program Files/Epic Games/Launcher/VaultCache"),
              ("epic", "C:/Program Files (x86)/Epic Games/Launcher/VaultCache"),
-             ("epic", os.path.join(home, "Library", "Application Support", "Epic", "EpicGamesLauncher", "VaultCache"))]
+             ("epic", os.path.join(home, "Library", "Application Support", "Epic", "EpicGamesLauncher", "VaultCache")),
+             # Fab pack added with "Create project" in the Epic launcher (Develop > Projects) lands here
+             ("unreal", os.path.join(home, "Documents", "Unreal Projects")),
+             ("unreal", os.path.join(home, "OneDrive", "Documents", "Unreal Projects")),
+             ("unreal", os.path.join(home, "Library", "Unreal Projects"))]
     ini = os.path.join(local, "EpicGamesLauncher", "Saved", "Config", "Windows", "GameUserSettings.ini")
     if os.path.exists(ini):                                    # the user may have moved the vault cache
         for line in open(ini, encoding="utf8", errors="ignore"):
@@ -774,6 +778,11 @@ def cmd_find_packs(a):
                     except Exception:
                         audio = "  (unreadable)"
                 print("   %s%s" % (p, audio))
+        elif kind == "unreal":
+            ups = sorted(glob.glob(os.path.join(d, "*", "*.uproject")))
+            print("[Unreal projects (Epic launcher > Develop > Projects)] %s  (%d projects)" % (d, len(ups)))
+            for u in ups:
+                print("   " + u)
         else:
             subs = [x for x in sorted(os.listdir(d)) if os.path.isdir(os.path.join(d, x))]
             print("[Epic / Fab vault cache] %s  (%d items)" % (d, len(subs)))
