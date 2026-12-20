@@ -72,6 +72,11 @@ Recipe rules for `build`:
 - Build output files are `<name>-001.wav`, `-002.wav`, `-003.wav`, peak-normalized to -3 dBFS (compose renames them `<event>_01..03.wav`).
 - You cannot listen to the result: tell the user which composed sounds to check by ear.
 
+**Quiet ambience loops:** some ambience/drone loops are recorded very quietly (about 18 of 100, RMS below -45 dB; for example
+`ambience_night_village_loop`, `ambience_night_forest_loop`, `ambience_night_owl_loop`, `ambience_light_buzz_loop`, `ambience_fireplace_loop`).
+The author keeps them as they are, because raising the gain by 25-30 dB lowers the sound quality (noise floor). If you use one, do NOT boost it silently:
+tell the user it is quiet and ask whether the level should be raised, or let them raise the volume in the engine/FMOD bus instead.
+
 ## 4. Put the files into the game
 - Ready-made families: `python tools/soundlab.py export <family_id> --as <event> --out <game audio folder>` copies 3 different variants as `<event>_01.wav ... _03.wav`.
 - Built sounds: use the files from `--out`.
