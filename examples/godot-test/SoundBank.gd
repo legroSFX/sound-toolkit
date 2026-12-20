@@ -12,6 +12,7 @@ const PITCH_JITTER := 0.03
 const VOLUME_JITTER_DB := 1.0
 
 var _takes: Dictionary = {}      # event -> Array[AudioStream]
+var _bags: Dictionary = {}       # event -> takes not yet played in this round
 var _last: Dictionary = {}       # event -> index of the last played take
 var _pool: Array[AudioStreamPlayer] = []
 var _bus := "Master"
@@ -56,15 +57,26 @@ func _scan() -> void:
 func has_event(event: String) -> bool:
 	return _takes.has(event)
 
+func _pick(event: String, n: int) -> int:
+	## Shuffle bag: every take plays once before any take repeats; the first take of a new bag is never the one just played.
+	var bag: Array = _bags.get(event, [])
+	if bag.is_empty():
+		bag = range(n)
+		bag.shuffle()
+		if n > 1 and bag[bag.size() - 1] == _last.get(event, -1):
+			var j := randi() % (n - 1)
+			var t = bag[j]; bag[j] = bag[n - 1]; bag[n - 1] = t     # swap so the end (played first) differs
+	var i: int = bag.pop_back()
+	_bags[event] = bag
+	_last[event] = i
+	return i
+
 func play(event: String, volume_db: float = 0.0) -> AudioStreamPlayer:
 	if not _takes.has(event):
 		push_warning("SoundBank: unknown event '%s'" % event)
 		return null
 	var list: Array = _takes[event]
-	var i := randi() % list.size()
-	if list.size() > 1 and i == _last.get(event, -1):
-		i = (i + 1 + randi() % (list.size() - 1)) % list.size()
-	_last[event] = i
+	var i := _pick(event, list.size())
 	var p := _free_player()
 	p.stream = list[i]
 	p.pitch_scale = 1.0 + randf_range(-PITCH_JITTER, PITCH_JITTER)
@@ -77,10 +89,7 @@ func play_at(event: String, position: Vector2, volume_db: float = 0.0) -> void:
 	if not _takes.has(event):
 		return
 	var list: Array = _takes[event]
-	var i := randi() % list.size()
-	if list.size() > 1 and i == _last.get(event, -1):
-		i = (i + 1 + randi() % (list.size() - 1)) % list.size()
-	_last[event] = i
+	var i := _pick(event, list.size())
 	var p := AudioStreamPlayer2D.new()
 	p.stream = list[i]
 	p.bus = _bus

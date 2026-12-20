@@ -9,6 +9,7 @@ namespace
 {
 	TMap<FName, TArray<USoundWave*>> GEvents;
 	TMap<FName, int32> GLast;
+	TMap<FName, TArray<int32>> GBags;   // takes not yet played in this round (shuffle bag)
 
 	TArray<USoundWave*>& Variants(FName Event)
 	{
@@ -36,12 +37,16 @@ void USoundBankLibrary::PlayEvent(UObject* WorldContextObject, FName EventName)
 		UE_LOG(LogTemp, Warning, TEXT("SoundBank: no sound for event %s"), *EventName.ToString());
 		return;
 	}
-	int32 i = FMath::RandRange(0, List.Num() - 1);
-	if (List.Num() > 1)
+	// Shuffle bag: every take plays once before any repeats; the first take of a new bag is never the one just played.
+	TArray<int32>& Bag = GBags.FindOrAdd(EventName);
+	if (Bag.Num() == 0)
 	{
+		for (int32 k = 0; k < List.Num(); k++) Bag.Add(k);
+		for (int32 k = Bag.Num() - 1; k > 0; k--) Bag.Swap(k, FMath::RandRange(0, k));
 		const int32* Prev = GLast.Find(EventName);
-		if (Prev && *Prev == i) i = (i + 1 + FMath::RandRange(0, List.Num() - 2)) % List.Num();
+		if (List.Num() > 1 && Prev && Bag.Last() == *Prev) Bag.Swap(Bag.Num() - 1, FMath::RandRange(0, Bag.Num() - 2));
 	}
+	const int32 i = Bag.Pop();
 	GLast.Add(EventName, i);
 	const float Pitch = FMath::FRandRange(0.97f, 1.03f);
 	const float Db = FMath::FRandRange(-1.f, 0.f);

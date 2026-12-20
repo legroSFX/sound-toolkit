@@ -10,6 +10,7 @@ public class SoundManager : MonoBehaviour
     public static System.Action<string, string, float, float> Played;
 
     readonly Dictionary<string, List<AudioClip>> events = new Dictionary<string, List<AudioClip>>();
+    readonly Dictionary<string, List<int>> bags = new Dictionary<string, List<int>>();
     readonly Dictionary<string, int> last = new Dictionary<string, int>();
     // Optional: assign an AudioMixerGroup (e.g. Master/SFX) so the game's mixer controls these sounds.
     public UnityEngine.Audio.AudioMixerGroup output;
@@ -43,8 +44,16 @@ public class SoundManager : MonoBehaviour
     public AudioClip PickClip(string ev)
     {
         if (!events.TryGetValue(ev, out var list) || list.Count == 0) return null;
-        int i = Random.Range(0, list.Count);
-        if (list.Count > 1 && last.TryGetValue(ev, out int p) && i == p) i = (i + 1 + Random.Range(0, list.Count - 1)) % list.Count;
+        // Shuffle bag: every take plays once before any repeats; the first take of a new bag is never the one just played.
+        if (!bags.TryGetValue(ev, out var bag)) bags[ev] = bag = new List<int>();
+        if (bag.Count == 0)
+        {
+            for (int k = 0; k < list.Count; k++) bag.Add(k);
+            for (int k = bag.Count - 1; k > 0; k--) { int j = Random.Range(0, k + 1); (bag[k], bag[j]) = (bag[j], bag[k]); }
+            if (list.Count > 1 && last.TryGetValue(ev, out int p) && bag[bag.Count - 1] == p)
+            { int j = Random.Range(0, bag.Count - 1); (bag[bag.Count - 1], bag[j]) = (bag[j], bag[bag.Count - 1]); }
+        }
+        int i = bag[bag.Count - 1]; bag.RemoveAt(bag.Count - 1);
         last[ev] = i;
         return list[i];
     }
