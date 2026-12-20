@@ -20,7 +20,7 @@ Unity package import folder or the Fab download folder) and register it:
 python tools/soundlab.py pack add "<pack folder>"
 ```
 More packs can be added the same way; searches cover all registered packs.
-**Fab / Unreal packs** keep sounds inside `.uasset` files (SoundWave), not as .wav. If `pack add` warns about that, export them first with the installed Unreal Engine:
+**Fab / Unreal packs:** if the user added the pack in the Epic launcher with "Create project", it is in `Documents/Unreal Projects` and `find-packs` lists it. If the pack only sits in the Epic library (vault cache, path not verified), ask the user to add it to a project or give you its folder. Fab packs keep sounds inside `.uasset` files (SoundWave), not as .wav. If `pack add` warns about that, export them first with the installed Unreal Engine:
 ```
 python tools/soundlab.py unreal-export "<Content folder, Fab vault folder or .uproject>" --out "<new folder>"
 python tools/soundlab.py pack add "<new folder>"
