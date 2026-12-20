@@ -22,3 +22,15 @@ frostbolt_impact (body), slime_attack (slap). Chimes/sparkles/shimmers are the b
 
 Update: 94 `layer_*` files (chimes, shimmers, pads, drones, stingers) made from the author's raw synth recordings now fill the chime/shimmer gap
 inside the LegroSFX folder. Packs without them still work: those layers are optional.
+
+## Re-measured on the 4,052-file LegroSFX folder (after the `layer_*` and machine-loop additions)
+`gaps` reports 8 weak layers of 45 templates:
+
+| Template | Layer | Found / fit | To record |
+|---|---|---|---|
+| heal_cast | whoosh | 6 / 1 | soft airy swells, 0.6-1.2 s, no tonal pitch |
+| lightning_strike | thunder | 1 / 1 | close thunder cracks with a short tail |
+| punch_hit | hit | 6 / 1 | dry body punches/slaps |
+| quest_complete, upgrade_craft | sweet / success (tonal) | 6 / 1 | more bright tonal tails (these two share one level-up tone) |
+| level_up, quest_complete | chime | 2 / 2 | a few more short bright chimes (layer is optional) |
+| magic_projectile | sparkle | 2 / 2 | more short sparkle stingers (layer is optional) |

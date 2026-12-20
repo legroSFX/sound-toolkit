@@ -5,6 +5,15 @@ using UnityEngine;
 
 public static class SoundBankTest
 {
+    // Events to check: -events a,b,c on the command line, otherwise the default list.
+    static string[] EventsToTest()
+    {
+        var args = System.Environment.GetCommandLineArgs();
+        for (int i = 0; i < args.Length - 1; i++)
+            if (args[i] == "-events") return args[i + 1].Split(',');
+        return new[] { "sword_swing", "footstep", "coin_pickup", "feed" };
+    }
+
     public static void Run()
     {
         var errors = new List<string>();
@@ -12,7 +21,7 @@ public static class SoundBankTest
         var sm = go.AddComponent<SoundManager>();
         // Awake does not run in edit mode for AddComponent in batch mode on all versions: invoke explicitly.
         typeof(SoundManager).GetMethod("Awake", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).Invoke(sm, null);
-        foreach (var ev in new[] { "sword_swing", "footstep", "coin_pickup", "feed" })
+        foreach (var ev in EventsToTest())
         {
             int n = sm.VariantCount(ev);
             if (n < 3) { errors.Add(ev + ": expected 3 variants, found " + n); continue; }
