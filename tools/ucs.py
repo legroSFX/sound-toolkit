@@ -71,7 +71,9 @@ def load():
     if os.path.exists(OVERRIDES):
         with open(OVERRIDES, encoding="utf8", newline="") as f:
             for r in csv.DictReader(r for r in f if not r.startswith("#")):
-                rules.append((set(words(r["words"])), set(words(r.get("not", "") or "")), r["catid"].strip()))
+                need = {w for w in words(r["words"]) if w not in STOPWORDS}      # file names are matched without stop words
+                if need:
+                    rules.append((need, set(words(r.get("not", "") or "")), r["catid"].strip()))
     rules.sort(key=lambda t: (-len(t[0]), t[2].endswith("*")))   # the most specific rule (most words) wins; exact before group
     for _, _, cid in rules:
         if cid.rstrip("*") not in cats and not (cid.endswith("*") and any(c.startswith(cid[:-1]) for c in cats)):
@@ -121,6 +123,16 @@ def classify(text, extra=""):
     (s0, c0) = scored[0]
     runners = [(c, round(s, 1)) for s, c in scored[1:4]]
     return c0, round(s0, 1), runners, "score"
+
+
+def misc_of(catid):
+    """The MISC subcategory of the same category (a safe UCS CatID when no subcategory fits), or the CatID itself."""
+    cats = load()
+    cat = cats[catid]["category"]
+    for cid, r in cats.items():
+        if r["category"] == cat and r["subcategory"] == "MISC":
+            return cid
+    return catid
 
 
 # ---------------------------------------------------------------- names
@@ -215,6 +227,8 @@ def cmd_rename(a):
         review = how != "rule" and sc < a.min_score
         if not cid:
             cid, review = a.fallback, True
+        elif review:                                  # weak match: stay inside the best category but use its MISC subcategory
+            cid = misc_of(cid)
         source = clean_field(re.sub(r"\b(sound|pack|effects?|game)\b", "", pack, flags=re.I)) or "Pack"
         for i, p in enumerate(sorted(ps), 1):
             name = "%s_%s_%s_%s.wav" % (cid, fx_name(fam, i if len(ps) > 1 else None), clean_field(a.creator), source)

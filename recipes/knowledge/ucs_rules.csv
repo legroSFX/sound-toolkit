@@ -1,7 +1,7 @@
 words,not,catid
 # words = all must be in the file/family name (singular, lower case); the rule with the most words wins; a CatID ending in * only restricts the keyword scorer to that group.
 # Written by hand for the LegroSFX packs; extend it for your own packs. Check the needs_review column of the mapping CSV.
-ui building,,AMBTown
+ui building,,UIMisc
 ambience,,AMB*
 ambience rain,,RAIN*
 ambience thunder,,THUN
@@ -74,7 +74,7 @@ animal sheep,,ANMLFarm
 animal horse,,ANMLHors
 crow,,BIRDCrow
 bird nightgale,,BIRDSong
-bird trap,,AMBTown
+bird trap,,UIMisc
 beast,,CREABeast
 mountain lion,,ANMLWcat
 harpy,,CREAAvian
@@ -884,3 +884,19 @@ wooden door squeaky,,DOORCreak
 retro power up,,SCIRetro
 wave drum,,MUSCPerc
 pour liquid glass,,FOODPour
+landliff,,MOTRComb
+goblin dodge,,VOXEfrt
+goblin fear,,VOXReac
+goblin hurt,,VOXEfrt
+goblin pain,,VOXEfrt
+goblin sufferin,,VOXEfrt
+goblin suspicion,,VOXReac
+goblin tired,,VOXEfrt
+pick up,,UIMisc
+cut single,,UIMisc
+ambience rain light,,RAIN
+ambience rain loop,,RAIN
+creature ram,,ANMLFarm
+tower ui demolish,,UIMisc
+tower ui weapon,,UIMisc
+ui rpg save,,UIMisc
