@@ -1,0 +1,5246 @@
+{
+ "version": 1,
+ "about": "Sound-design knowledge for the composing agent: roles, materials, elements, sizes, styles and layer recipes for common game events. Queries are search words for the user's packs; 'template' points to an existing compose template. See docs/SOUND_DESIGN_FUNDAMENTALS.md.",
+ "roles": {
+  "anticipation": {
+   "kind": "whoosh",
+   "band": "mid-high",
+   "purpose": "wind-up before the action: draw, charge, inhale, ignite, servo spin-up",
+   "db": [
+    0,
+    0
+   ],
+   "when": "first; the action starts when it ends"
+  },
+  "whoosh": {
+   "kind": "whoosh",
+   "band": "mid-high",
+   "purpose": "air moved by the action; speed and direction",
+   "db": [
+    -8,
+    -3
+   ],
+   "when": "peaks at the moment of contact (use sync: peak)"
+  },
+  "transient": {
+   "kind": "impact",
+   "band": "high",
+   "purpose": "the click/crack/snap that tells the ear exactly when it happened",
+   "db": [
+    -2,
+    0
+   ],
+   "when": "at contact; must line up within ~10-20 ms with body"
+  },
+  "body": {
+   "kind": "impact",
+   "band": "mid",
+   "purpose": "the identity of the sound: what object, what material, how hard",
+   "db": [
+    -3,
+    0
+   ],
+   "when": "at contact"
+  },
+  "sub": {
+   "kind": "body",
+   "band": "low",
+   "purpose": "weight and size (20-200 Hz); felt more than heard",
+   "db": [
+    -9,
+    -5
+   ],
+   "when": "at contact, never before the transient"
+  },
+  "mech": {
+   "kind": "foley",
+   "band": "mid-high",
+   "purpose": "moving parts: slide, hammer, latch, servo, chain",
+   "db": [
+    -10,
+    -6
+   ],
+   "when": "around the event, often just before or after"
+  },
+  "foley": {
+   "kind": "foley",
+   "band": "mid-high",
+   "purpose": "small human/object texture: cloth, leather, coins, bottle",
+   "db": [
+    -10,
+    -6
+   ],
+   "when": "0-100 ms after the transient"
+  },
+  "debris": {
+   "kind": "foley",
+   "band": "mid-high",
+   "purpose": "aftermath: fragments, rubble, glass bits raining down",
+   "db": [
+    -9,
+    -5
+   ],
+   "when": "50-300 ms after the transient, can run long"
+  },
+  "tail": {
+   "kind": null,
+   "band": "full",
+   "purpose": "decay that ends the sound naturally: ring, rumble, crackle (not baked reverb)",
+   "db": [
+    -10,
+    -4
+   ],
+   "when": "right after the transient, ends last"
+  },
+  "sweetener": {
+   "kind": "tonal",
+   "band": "high",
+   "purpose": "stylistic colour: shimmer, chime, magic sparkle, tonal reward",
+   "db": [
+    -12,
+    -6
+   ],
+   "when": "with or just after the transient",
+   "optional": true
+  },
+  "vocal": {
+   "kind": null,
+   "band": "mid",
+   "purpose": "creature/character voice: grunt, roar, scream, effort",
+   "db": [
+    -3,
+    0
+   ],
+   "when": "usually layer 1 for creature events"
+  },
+  "loop": {
+   "kind": null,
+   "band": "full",
+   "purpose": "sustained bed for ambience or a held state (charge, shield, engine)",
+   "db": [
+    0,
+    0
+   ],
+   "when": "single layer, loop-checked"
+  }
+ },
+ "materials": {
+  "metal": {
+   "query": [
+    "metal impact",
+    "metal hit",
+    "metal clang"
+   ],
+   "tail": [
+    "metal ring",
+    "metal resonance"
+   ],
+   "debris": [
+    "metal debris",
+    "metal rattle"
+   ],
+   "character": "bright transient, long ringing tail, strong highs"
+  },
+  "wood": {
+   "query": [
+    "wood impact",
+    "wood hit",
+    "wood knock"
+   ],
+   "tail": [
+    "wood creak"
+   ],
+   "debris": [
+    "wood debris",
+    "wood break"
+   ],
+   "character": "hollow mid knock, short tail"
+  },
+  "stone": {
+   "query": [
+    "rock impact",
+    "stone hit",
+    "rock smash"
+   ],
+   "tail": [
+    "rock rumble"
+   ],
+   "debris": [
+    "rock debris",
+    "stone debris",
+    "gravel"
+   ],
+   "character": "dry crack plus gritty low-mid, debris"
+  },
+  "glass": {
+   "query": [
+    "glass break",
+    "glass impact",
+    "glass shatter"
+   ],
+   "tail": [
+    "glass ring"
+   ],
+   "debris": [
+    "glass debris",
+    "glass shard"
+   ],
+   "character": "very bright, shatter debris, little low end"
+  },
+  "flesh": {
+   "query": [
+    "body impact",
+    "punch",
+    "flesh hit"
+   ],
+   "tail": [],
+   "debris": [
+    "blood splatter"
+   ],
+   "character": "dull low-mid thud, short; wetness only for gore styles"
+  },
+  "dirt": {
+   "query": [
+    "dirt impact",
+    "dirt",
+    "soil"
+   ],
+   "tail": [],
+   "debris": [
+    "dirt debris",
+    "sand"
+   ],
+   "character": "soft crunch, no ring"
+  },
+  "grass": {
+   "query": [
+    "grass",
+    "leaves rustle"
+   ],
+   "tail": [],
+   "debris": [
+    "leaves"
+   ],
+   "character": "soft, noisy, high rustle"
+  },
+  "gravel": {
+   "query": [
+    "gravel",
+    "rock debris"
+   ],
+   "tail": [],
+   "debris": [
+    "gravel"
+   ],
+   "character": "crunchy, many small transients"
+  },
+  "snow": {
+   "query": [
+    "snow",
+    "snow crunch"
+   ],
+   "tail": [],
+   "debris": [],
+   "character": "soft squeaky crunch"
+  },
+  "water": {
+   "query": [
+    "water splash",
+    "splash"
+   ],
+   "tail": [
+    "water drip",
+    "water bubble"
+   ],
+   "debris": [
+    "water drop"
+   ],
+   "character": "noisy splash, bubbly tail"
+  },
+  "ice": {
+   "query": [
+    "ice impact",
+    "ice crack",
+    "ice break"
+   ],
+   "tail": [
+    "ice shimmer",
+    "crystal"
+   ],
+   "debris": [
+    "ice debris",
+    "ice shatter"
+   ],
+   "character": "sharp crack, crystalline tinkle"
+  },
+  "cloth": {
+   "query": [
+    "cloth movement",
+    "cloth"
+   ],
+   "tail": [],
+   "debris": [],
+   "character": "soft broadband rustle"
+  },
+  "leather": {
+   "query": [
+    "leather",
+    "leather stretch"
+   ],
+   "tail": [],
+   "debris": [],
+   "character": "creaky, mid"
+  },
+  "plastic": {
+   "query": [
+    "plastic impact",
+    "plastic"
+   ],
+   "tail": [],
+   "debris": [
+    "plastic rattle"
+   ],
+   "character": "light, clicky, short"
+  },
+  "slime": {
+   "query": [
+    "slime",
+    "squelch",
+    "wet"
+   ],
+   "tail": [
+    "slime drip"
+   ],
+   "debris": [
+    "slime splat"
+   ],
+   "character": "wet, low-mid squelch"
+  },
+  "energy": {
+   "query": [
+    "energy impact",
+    "electric zap",
+    "laser impact"
+   ],
+   "tail": [
+    "electric buzz",
+    "energy hum"
+   ],
+   "debris": [
+    "electric spark"
+   ],
+   "character": "synthetic, tonal or buzzy, no physical debris"
+  }
+ },
+ "elements": {
+  "fire": {
+   "cast": [
+    "fire magic ignite",
+    "fire whoosh"
+   ],
+   "body": [
+    "fire impact",
+    "fire explosion"
+   ],
+   "tail": [
+    "fire crackle",
+    "fire burn"
+   ],
+   "character": "ignite + roar + crackle; warm low-mid"
+  },
+  "ice": {
+   "cast": [
+    "ice cast",
+    "frost cast"
+   ],
+   "body": [
+    "ice impact",
+    "ice shatter"
+   ],
+   "tail": [
+    "ice shimmer",
+    "ice crack"
+   ],
+   "character": "crack + crystalline tinkle + cold wind; bright"
+  },
+  "lightning": {
+   "cast": [
+    "electric charge",
+    "lightning charge"
+   ],
+   "body": [
+    "lightning strike",
+    "electric zap"
+   ],
+   "tail": [
+    "thunder",
+    "electric buzz"
+   ],
+   "character": "very sharp crack, buzzing arc, low thunder tail"
+  },
+  "water": {
+   "cast": [
+    "water magic",
+    "water whoosh"
+   ],
+   "body": [
+    "water splash",
+    "water impact"
+   ],
+   "tail": [
+    "water bubble",
+    "water drip"
+   ],
+   "character": "splash + bubbles; mid"
+  },
+  "earth": {
+   "cast": [
+    "earth magic",
+    "rock rumble"
+   ],
+   "body": [
+    "rock smash",
+    "earth impact"
+   ],
+   "tail": [
+    "rock debris",
+    "rumble"
+   ],
+   "character": "rumble + crack + debris; heavy low end"
+  },
+  "wind": {
+   "cast": [
+    "wind whoosh",
+    "air whoosh"
+   ],
+   "body": [
+    "wind gust",
+    "air impact"
+   ],
+   "tail": [
+    "wind"
+   ],
+   "character": "noisy filtered air, no hard transient"
+  },
+  "holy": {
+   "cast": [
+    "holy cast",
+    "holy whoosh"
+   ],
+   "body": [
+    "holy impact",
+    "holy light impact"
+   ],
+   "tail": [
+    "holy heal",
+    "layer shimmer pad"
+   ],
+   "character": "consonant tonal, choir/chime shimmer, bright"
+  },
+  "dark": {
+   "cast": [
+    "dark magic cast",
+    "shadow whoosh"
+   ],
+   "body": [
+    "dark impact",
+    "dark magic"
+   ],
+   "tail": [
+    "dark drone",
+    "layer drone dark"
+   ],
+   "character": "low drones, dissonant, reversed swells"
+  },
+  "poison": {
+   "cast": [
+    "poison cast",
+    "poison"
+   ],
+   "body": [
+    "poison impact",
+    "acid"
+   ],
+   "tail": [
+    "bubble",
+    "hiss"
+   ],
+   "character": "bubbling, hiss, organic wet"
+  },
+  "arcane": {
+   "cast": [
+    "magic cast",
+    "magic charge"
+   ],
+   "body": [
+    "magic impact",
+    "magic hit"
+   ],
+   "tail": [
+    "layer sparkle stinger",
+    "magic shimmer"
+   ],
+   "character": "synthetic tonal + sparkles"
+  }
+ },
+ "sizes": {
+  "tiny": {
+   "pitch": 5,
+   "tail_mul": 0.6,
+   "drop_roles": [
+    "sub"
+   ],
+   "note": "pitch up, very short, no sub"
+  },
+  "small": {
+   "pitch": 2.5,
+   "tail_mul": 0.8,
+   "drop_roles": [
+    "sub"
+   ],
+   "note": "pitch up a little, short tail"
+  },
+  "medium": {
+   "pitch": 0,
+   "tail_mul": 1.0,
+   "drop_roles": [],
+   "note": "as written"
+  },
+  "large": {
+   "pitch": -2.5,
+   "tail_mul": 1.3,
+   "drop_roles": [],
+   "note": "pitch down, longer tail, keep sub"
+  },
+  "huge": {
+   "pitch": -5,
+   "tail_mul": 1.6,
+   "drop_roles": [],
+   "note": "pitch down a lot, sub mandatory, slower whoosh, more debris"
+  }
+ },
+ "styles": {
+  "realistic": "recorded sources only, no tonal sweeteners, honest tails",
+  "stylized": "exaggerated transients and whooshes, tonal sweeteners on rewards",
+  "cartoon": "pitched-up, bouncy, boings and slide whistles; short",
+  "retro": "8-bit/chiptune sources (search 'retro', '8bit'); no realistic layers mixed in",
+  "scifi": "synth zaps, servo, energy hums replace organic foley",
+  "dark": "lower pitch, dissonant drones, reversed swells, longer tails"
+ },
+ "events": [
+  {
+   "id": "ui_hover",
+   "category": "ui",
+   "ucs": "USER INTERFACE",
+   "aliases": [
+    "hover",
+    "highlight",
+    "menu move",
+    "focus"
+   ],
+   "priority": "low",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "ui hover",
+      "ui tick",
+      "ui click soft"
+     ],
+     "max": 0.12
+    }
+   ],
+   "tail": 0.12,
+   "note": "quietest UI sound; repeats a lot, keep -6 dB under clicks"
+  },
+  {
+   "id": "ui_click",
+   "category": "ui",
+   "ucs": "USER INTERFACE",
+   "aliases": [
+    "button",
+    "press",
+    "tap",
+    "select"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "ui click",
+      "ui menu click",
+      "button click"
+     ],
+     "max": 0.2
+    },
+    {
+     "role": "body",
+     "query": [
+      "ui tap",
+      "ui button"
+     ],
+     "delay": 0.0,
+     "db": -8,
+     "max": 0.2,
+     "optional": true
+    }
+   ],
+   "tail": 0.2
+  },
+  {
+   "id": "ui_confirm",
+   "category": "ui",
+   "ucs": "USER INTERFACE",
+   "aliases": [
+    "accept",
+    "ok",
+    "submit",
+    "start game"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "ui click confirm",
+      "ui menu click"
+     ]
+    },
+    {
+     "role": "sweetener",
+     "query": [
+      "ui confirm",
+      "ui collect"
+     ],
+     "delay": 0.02,
+     "db": -3
+    }
+   ],
+   "tail": 0.25,
+   "template": "ui_confirm",
+   "note": "rising, consonant = positive"
+  },
+  {
+   "id": "ui_back",
+   "category": "ui",
+   "ucs": "USER INTERFACE",
+   "aliases": [
+    "cancel",
+    "close",
+    "return",
+    "previous"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "ui back",
+      "ui cancel",
+      "ui click"
+     ],
+     "max": 0.2,
+     "pitch": -1
+    }
+   ],
+   "tail": 0.2,
+   "note": "same family as ui_click but lower/falling"
+  },
+  {
+   "id": "ui_error",
+   "category": "ui",
+   "ucs": "USER INTERFACE",
+   "aliases": [
+    "invalid",
+    "denied",
+    "not enough",
+    "locked",
+    "cant"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "ui error",
+      "ui denied",
+      "ui wrong"
+     ]
+    },
+    {
+     "role": "body",
+     "query": [
+      "ui buzz",
+      "ui negative"
+     ],
+     "db": -6,
+     "optional": true
+    }
+   ],
+   "tail": 0.25,
+   "template": "ui_error",
+   "note": "falling or detuned = negative; never harsher than gameplay threats"
+  },
+  {
+   "id": "ui_open_panel",
+   "category": "ui",
+   "ucs": "USER INTERFACE",
+   "aliases": [
+    "open menu",
+    "open inventory",
+    "pause",
+    "window open",
+    "popup"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "whoosh",
+     "query": [
+      "ui whoosh",
+      "ui swipe",
+      "whoosh short"
+     ],
+     "max": 0.35,
+     "kind": "whoosh"
+    },
+    {
+     "role": "transient",
+     "query": [
+      "ui click",
+      "ui open"
+     ],
+     "delay": 0.12,
+     "db": -4
+    }
+   ],
+   "tail": 0.3
+  },
+  {
+   "id": "ui_close_panel",
+   "category": "ui",
+   "ucs": "USER INTERFACE",
+   "aliases": [
+    "close menu",
+    "close inventory",
+    "unpause",
+    "window close"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "whoosh",
+     "query": [
+      "ui whoosh",
+      "ui swipe",
+      "whoosh short"
+     ],
+     "max": 0.3,
+     "kind": "whoosh",
+     "pitch": -2
+    },
+    {
+     "role": "transient",
+     "query": [
+      "ui click",
+      "ui close"
+     ],
+     "delay": 0.1,
+     "db": -5
+    }
+   ],
+   "tail": 0.25
+  },
+  {
+   "id": "ui_tab_switch",
+   "category": "ui",
+   "ucs": "USER INTERFACE",
+   "aliases": [
+    "tab",
+    "page",
+    "category"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "ui tab",
+      "ui page",
+      "ui swipe"
+     ],
+     "max": 0.2
+    },
+    {
+     "role": "foley",
+     "query": [
+      "paper page turn",
+      "page"
+     ],
+     "db": -8,
+     "optional": true
+    }
+   ],
+   "tail": 0.2
+  },
+  {
+   "id": "ui_slider_tick",
+   "category": "ui",
+   "ucs": "USER INTERFACE",
+   "aliases": [
+    "slider",
+    "volume",
+    "scroll tick"
+   ],
+   "priority": "low",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "ui tick",
+      "ui slider",
+      "click tick"
+     ],
+     "max": 0.08
+    }
+   ],
+   "tail": 0.08
+  },
+  {
+   "id": "ui_notification",
+   "category": "ui",
+   "ucs": "USER INTERFACE",
+   "aliases": [
+    "alert",
+    "message",
+    "new item",
+    "mail",
+    "toast"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "sweetener",
+     "query": [
+      "ui notification",
+      "notification",
+      "message"
+     ],
+     "kind": "tonal"
+    },
+    {
+     "role": "transient",
+     "query": [
+      "ui click"
+     ],
+     "db": -6
+    }
+   ],
+   "tail": 0.5
+  },
+  {
+   "id": "ui_purchase",
+   "category": "ui",
+   "ucs": "USER INTERFACE",
+   "aliases": [
+    "buy",
+    "shop",
+    "purchase",
+    "spend"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "foley",
+     "query": [
+      "coin gold drop",
+      "cash register",
+      "coin"
+     ],
+     "kind": "foley"
+    },
+    {
+     "role": "sweetener",
+     "query": [
+      "ui confirm",
+      "collect"
+     ],
+     "delay": 0.05,
+     "db": -3
+    }
+   ],
+   "tail": 0.45,
+   "note": "reward + money foley"
+  },
+  {
+   "id": "ui_typewriter",
+   "category": "ui",
+   "ucs": "USER INTERFACE",
+   "aliases": [
+    "dialogue text",
+    "typing",
+    "letter",
+    "text scroll"
+   ],
+   "priority": "low",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "ui text",
+      "typewriter",
+      "ui tick",
+      "blip"
+     ],
+     "max": 0.06
+    }
+   ],
+   "tail": 0.06,
+   "note": "tiny blips, many variations, high voice limit 1"
+  },
+  {
+   "id": "ui_countdown_tick",
+   "category": "ui",
+   "ucs": "USER INTERFACE",
+   "aliases": [
+    "timer",
+    "countdown",
+    "clock"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "clock tick",
+      "ui tick",
+      "timer"
+     ],
+     "max": 0.15
+    }
+   ],
+   "tail": 0.15
+  },
+  {
+   "id": "achievement_unlock",
+   "category": "ui",
+   "ucs": "USER INTERFACE",
+   "aliases": [
+    "trophy",
+    "unlock",
+    "badge",
+    "milestone"
+   ],
+   "priority": "high",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "sweetener",
+     "query": [
+      "achievement",
+      "level up",
+      "reward"
+     ],
+     "kind": "tonal"
+    },
+    {
+     "role": "whoosh",
+     "query": [
+      "magic whoosh",
+      "whoosh"
+     ],
+     "db": -8,
+     "kind": "whoosh",
+     "sync": "peak"
+    },
+    {
+     "role": "sweetener",
+     "query": [
+      "layer chime bright",
+      "layer sparkle stinger"
+     ],
+     "delay": 0.05,
+     "db": -8,
+     "optional": true,
+     "require": [
+      "layer"
+     ]
+    }
+   ],
+   "tail": 1.0
+  },
+  {
+   "id": "coin_pickup",
+   "category": "reward",
+   "ucs": "OBJECTS",
+   "aliases": [
+    "coin",
+    "gold",
+    "money",
+    "gem",
+    "collect"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "collect coin gold",
+      "collect"
+     ]
+    },
+    {
+     "role": "foley",
+     "query": [
+      "coin gold drop movement",
+      "coin"
+     ],
+     "delay": 0.02,
+     "db": -6
+    }
+   ],
+   "tail": 0.35,
+   "template": "coin_pickup",
+   "note": "very frequent: limit voices, pitch-step consecutive pickups for combo feel"
+  },
+  {
+   "id": "item_pickup",
+   "category": "reward",
+   "ucs": "OBJECTS",
+   "aliases": [
+    "loot",
+    "pick up",
+    "grab",
+    "collect item"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "foley",
+     "query": [
+      "item pickup",
+      "cloth movement",
+      "bag"
+     ]
+    },
+    {
+     "role": "sweetener",
+     "query": [
+      "collect",
+      "ui collect"
+     ],
+     "delay": 0.03,
+     "db": -4
+    }
+   ],
+   "tail": 0.35,
+   "template": "item_pickup"
+  },
+  {
+   "id": "rare_loot_drop",
+   "category": "reward",
+   "ucs": "OBJECTS",
+   "aliases": [
+    "legendary",
+    "epic loot",
+    "rare item",
+    "drop"
+   ],
+   "priority": "high",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "item drop",
+      "metal impact"
+     ],
+     "kind": "impact"
+    },
+    {
+     "role": "sweetener",
+     "query": [
+      "layer chime bright",
+      "magic sparkle",
+      "holy"
+     ],
+     "delay": 0.03,
+     "db": -4,
+     "kind": "tonal"
+    },
+    {
+     "role": "tail",
+     "query": [
+      "layer shimmer pad",
+      "shimmer"
+     ],
+     "delay": 0.05,
+     "db": -8,
+     "optional": true,
+     "require": [
+      "layer"
+     ]
+    }
+   ],
+   "tail": 1.0
+  },
+  {
+   "id": "level_up",
+   "category": "reward",
+   "ucs": "MAGIC",
+   "aliases": [
+    "lvl up",
+    "rank up",
+    "promote"
+   ],
+   "priority": "high",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "sweetener",
+     "query": [
+      "level up exp gain"
+     ],
+     "kind": "tonal"
+    },
+    {
+     "role": "tail",
+     "query": [
+      "ui notification level up",
+      "holy heal"
+     ]
+    },
+    {
+     "role": "sweetener",
+     "query": [
+      "layer chime bright"
+     ],
+     "optional": true,
+     "require": [
+      "layer"
+     ]
+    }
+   ],
+   "tail": 1.0,
+   "template": "level_up"
+  },
+  {
+   "id": "quest_complete",
+   "category": "reward",
+   "ucs": "MUSICAL",
+   "aliases": [
+    "mission complete",
+    "objective done",
+    "victory",
+    "win"
+   ],
+   "priority": "high",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "sweetener",
+     "query": [
+      "quest complete",
+      "victory"
+     ],
+     "kind": "tonal"
+    }
+   ],
+   "tail": 1.2,
+   "template": "quest_complete"
+  },
+  {
+   "id": "xp_gain",
+   "category": "reward",
+   "ucs": "USER INTERFACE",
+   "aliases": [
+    "experience",
+    "points",
+    "score up"
+   ],
+   "priority": "low",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "sweetener",
+     "query": [
+      "exp gain",
+      "collect",
+      "ui collect"
+     ],
+     "kind": "tonal",
+     "max": 0.4
+    }
+   ],
+   "tail": 0.3
+  },
+  {
+   "id": "chest_open",
+   "category": "reward",
+   "ucs": "OBJECTS",
+   "aliases": [
+    "treasure",
+    "lootbox",
+    "open chest"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "mech",
+     "query": [
+      "chest open",
+      "wood creak",
+      "lock"
+     ]
+    },
+    {
+     "role": "body",
+     "query": [
+      "wood impact"
+     ],
+     "delay": 0.3,
+     "db": -4
+    },
+    {
+     "role": "sweetener",
+     "query": [
+      "collect",
+      "layer chime bright"
+     ],
+     "delay": 0.4,
+     "db": -6
+    }
+   ],
+   "tail": 0.6,
+   "template": "chest_open"
+  },
+  {
+   "id": "combo_step",
+   "category": "reward",
+   "ucs": "USER INTERFACE",
+   "aliases": [
+    "combo",
+    "chain",
+    "streak",
+    "multiplier"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "ui collect",
+      "combo",
+      "hit"
+     ],
+     "kind": "tonal",
+     "max": 0.25
+    }
+   ],
+   "tail": 0.25,
+   "note": "play the same file pitched +1 semitone per combo step instead of new files"
+  },
+  {
+   "id": "footstep",
+   "category": "movement",
+   "ucs": "FOOTSTEPS",
+   "aliases": [
+    "step",
+    "walk",
+    "run",
+    "footsteps"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "footstep"
+     ],
+     "material": true,
+     "max": 0.3
+    },
+    {
+     "role": "foley",
+     "query": [
+      "cloth movement"
+     ],
+     "db": -12,
+     "optional": true
+    }
+   ],
+   "tail": 0.2,
+   "note": "one event per surface (footstep_<material>); 8-10 variations, very frequent; heel thud + toe/scuff texture"
+  },
+  {
+   "id": "jump",
+   "category": "movement",
+   "ucs": "MOVEMENT",
+   "aliases": [
+    "hop",
+    "leap"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "foley",
+     "query": [
+      "jump",
+      "cloth movement"
+     ]
+    },
+    {
+     "role": "vocal",
+     "query": [
+      "jump effort",
+      "effort"
+     ],
+     "db": -6,
+     "optional": true
+    }
+   ],
+   "tail": 0.3,
+   "template": "jump"
+  },
+  {
+   "id": "land",
+   "category": "movement",
+   "ucs": "FOOTSTEPS",
+   "aliases": [
+    "landing",
+    "fall land"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "body",
+     "query": [
+      "land",
+      "body fall",
+      "footstep"
+     ],
+     "material": true
+    },
+    {
+     "role": "foley",
+     "query": [
+      "cloth movement"
+     ],
+     "delay": 0.02,
+     "db": -8
+    }
+   ],
+   "tail": 0.35,
+   "template": "land"
+  },
+  {
+   "id": "dash",
+   "category": "movement",
+   "ucs": "SWOOSHES",
+   "aliases": [
+    "dodge",
+    "blink",
+    "sprint burst"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "whoosh",
+     "query": [
+      "dash",
+      "whoosh fast"
+     ],
+     "kind": "whoosh"
+    },
+    {
+     "role": "foley",
+     "query": [
+      "cloth movement"
+     ],
+     "db": -8
+    }
+   ],
+   "tail": 0.4,
+   "template": "dash"
+  },
+  {
+   "id": "roll",
+   "category": "movement",
+   "ucs": "MOVEMENT",
+   "aliases": [
+    "dodge roll",
+    "tumble"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "foley",
+     "query": [
+      "body roll",
+      "cloth movement",
+      "body fall"
+     ]
+    },
+    {
+     "role": "whoosh",
+     "query": [
+      "whoosh short"
+     ],
+     "db": -8,
+     "kind": "whoosh"
+    },
+    {
+     "role": "body",
+     "query": [
+      "body impact soft",
+      "land"
+     ],
+     "delay": 0.25,
+     "db": -6
+    }
+   ],
+   "tail": 0.4
+  },
+  {
+   "id": "slide",
+   "category": "movement",
+   "ucs": "MOVEMENT",
+   "aliases": [
+    "slide",
+    "skid"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "loop",
+     "query": [
+      "slide",
+      "scrape",
+      "dirt scrape"
+     ],
+     "material": true,
+     "max": 0.8
+    },
+    {
+     "role": "foley",
+     "query": [
+      "cloth movement"
+     ],
+     "db": -8
+    }
+   ],
+   "tail": 0.4
+  },
+  {
+   "id": "climb",
+   "category": "movement",
+   "ucs": "MOVEMENT",
+   "aliases": [
+    "ladder",
+    "ledge grab",
+    "climbing"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "foley",
+     "query": [
+      "climb",
+      "ladder",
+      "grab"
+     ]
+    },
+    {
+     "role": "foley",
+     "query": [
+      "cloth movement"
+     ],
+     "db": -8
+    }
+   ],
+   "tail": 0.3
+  },
+  {
+   "id": "swim_stroke",
+   "category": "movement",
+   "ucs": "WATER",
+   "aliases": [
+    "swim",
+    "paddle"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "body",
+     "query": [
+      "water splash small",
+      "swim",
+      "water movement"
+     ]
+    },
+    {
+     "role": "tail",
+     "query": [
+      "water bubble"
+     ],
+     "db": -8,
+     "optional": true
+    }
+   ],
+   "tail": 0.5
+  },
+  {
+   "id": "armor_movement",
+   "category": "movement",
+   "ucs": "FOLEY",
+   "aliases": [
+    "armor rattle",
+    "plate armor",
+    "equipment jingle"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "foley",
+     "query": [
+      "armor movement",
+      "chainmail",
+      "metal rattle"
+     ]
+    },
+    {
+     "role": "foley",
+     "query": [
+      "leather",
+      "cloth movement"
+     ],
+     "db": -6
+    }
+   ],
+   "tail": 0.3,
+   "note": "layer under footsteps for armored characters"
+  },
+  {
+   "id": "sword_swing",
+   "category": "combat_melee",
+   "ucs": "SWOOSHES",
+   "aliases": [
+    "slash",
+    "swing",
+    "attack swing",
+    "miss"
+   ],
+   "priority": "high",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "whoosh",
+     "query": [
+      "combat weapon swing",
+      "sword swing",
+      "combat whoosh"
+     ],
+     "kind": "whoosh"
+    },
+    {
+     "role": "transient",
+     "query": [
+      "sword draw",
+      "metal ring"
+     ],
+     "db": -10,
+     "optional": true
+    }
+   ],
+   "tail": 0.4,
+   "template": "sword_swing"
+  },
+  {
+   "id": "sword_slash_hit",
+   "category": "combat_melee",
+   "ucs": "WEAPONS",
+   "aliases": [
+    "sword hit",
+    "blade hit",
+    "cut",
+    "slash hit"
+   ],
+   "priority": "high",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "whoosh",
+     "query": [
+      "combat weapon swing",
+      "combat whoosh"
+     ],
+     "kind": "whoosh",
+     "sync": "peak"
+    },
+    {
+     "role": "transient",
+     "query": [
+      "sword hit",
+      "metal impact"
+     ],
+     "delay": 0.2,
+     "kind": "impact"
+    },
+    {
+     "role": "body",
+     "query": [
+      "body impact",
+      "combat body impact"
+     ],
+     "delay": 0.22,
+     "db": -8,
+     "kind": "impact"
+    }
+   ],
+   "tail": 0.5,
+   "template": "sword_slash_hit"
+  },
+  {
+   "id": "sword_clash",
+   "category": "combat_melee",
+   "ucs": "WEAPONS",
+   "aliases": [
+    "parry",
+    "clang",
+    "blade clash"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "sword clash",
+      "metal clang",
+      "sword hit"
+     ],
+     "kind": "impact"
+    },
+    {
+     "role": "tail",
+     "query": [
+      "metal ring"
+     ],
+     "delay": 0.01,
+     "db": -6
+    },
+    {
+     "role": "debris",
+     "query": [
+      "spark",
+      "electric spark"
+     ],
+     "delay": 0.01,
+     "db": -10,
+     "optional": true
+    }
+   ],
+   "tail": 0.6,
+   "template": "sword_clash"
+  },
+  {
+   "id": "shield_block",
+   "category": "combat_melee",
+   "ucs": "WEAPONS",
+   "aliases": [
+    "block",
+    "guard",
+    "deflect"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "shield block",
+      "metal impact",
+      "wood impact"
+     ],
+     "kind": "impact"
+    },
+    {
+     "role": "sub",
+     "query": [
+      "sub impact",
+      "body impact"
+     ],
+     "db": -8,
+     "kind": "body"
+    },
+    {
+     "role": "foley",
+     "query": [
+      "armor movement",
+      "metal rattle"
+     ],
+     "delay": 0.03,
+     "db": -10
+    }
+   ],
+   "tail": 0.5,
+   "template": "shield_block"
+  },
+  {
+   "id": "punch_hit",
+   "category": "combat_melee",
+   "ucs": "FIGHT",
+   "aliases": [
+    "punch",
+    "fist",
+    "jab",
+    "hit"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "whoosh",
+     "query": [
+      "punch whoosh",
+      "whoosh short"
+     ],
+     "kind": "whoosh",
+     "sync": "peak"
+    },
+    {
+     "role": "body",
+     "query": [
+      "punch",
+      "body impact"
+     ],
+     "delay": 0.1,
+     "kind": "impact"
+    },
+    {
+     "role": "foley",
+     "query": [
+      "cloth movement",
+      "leather"
+     ],
+     "delay": 0.1,
+     "db": -8
+    }
+   ],
+   "tail": 0.35,
+   "template": "punch_hit"
+  },
+  {
+   "id": "kick_hit",
+   "category": "combat_melee",
+   "ucs": "FIGHT",
+   "aliases": [
+    "kick",
+    "stomp attack"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "whoosh",
+     "query": [
+      "whoosh",
+      "kick whoosh"
+     ],
+     "kind": "whoosh",
+     "sync": "peak"
+    },
+    {
+     "role": "body",
+     "query": [
+      "kick",
+      "body impact",
+      "punch"
+     ],
+     "delay": 0.12,
+     "kind": "impact",
+     "pitch": -2
+    },
+    {
+     "role": "sub",
+     "query": [
+      "sub impact"
+     ],
+     "delay": 0.12,
+     "db": -9,
+     "kind": "body",
+     "optional": true
+    }
+   ],
+   "tail": 0.4
+  },
+  {
+   "id": "heavy_weapon_hit",
+   "category": "combat_melee",
+   "ucs": "WEAPONS",
+   "aliases": [
+    "hammer hit",
+    "mace",
+    "axe hit",
+    "smash",
+    "ground slam"
+   ],
+   "priority": "mid",
+   "size": "large",
+   "layers": [
+    {
+     "role": "whoosh",
+     "query": [
+      "heavy weapon swing",
+      "whoosh heavy"
+     ],
+     "kind": "whoosh",
+     "sync": "peak"
+    },
+    {
+     "role": "transient",
+     "query": [
+      "heavy weapon hit",
+      "metal impact"
+     ],
+     "delay": 0.3,
+     "kind": "impact"
+    },
+    {
+     "role": "sub",
+     "query": [
+      "sub impact",
+      "body impact"
+     ],
+     "delay": 0.3,
+     "db": -6,
+     "kind": "body"
+    },
+    {
+     "role": "debris",
+     "query": [
+      "rock debris",
+      "debris"
+     ],
+     "delay": 0.35,
+     "db": -10,
+     "optional": true
+    }
+   ],
+   "tail": 0.7,
+   "template": "heavy_weapon_hit"
+  },
+  {
+   "id": "stab",
+   "category": "combat_melee",
+   "ucs": "WEAPONS",
+   "aliases": [
+    "dagger",
+    "knife",
+    "spear thrust",
+    "pierce"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "whoosh",
+     "query": [
+      "whoosh short",
+      "knife whoosh"
+     ],
+     "kind": "whoosh",
+     "sync": "peak",
+     "max": 0.25
+    },
+    {
+     "role": "body",
+     "query": [
+      "stab",
+      "flesh hit",
+      "knife stab"
+     ],
+     "delay": 0.08,
+     "kind": "impact"
+    },
+    {
+     "role": "foley",
+     "query": [
+      "blood splatter"
+     ],
+     "delay": 0.1,
+     "db": -10,
+     "optional": true
+    }
+   ],
+   "tail": 0.35
+  },
+  {
+   "id": "critical_hit",
+   "category": "combat_melee",
+   "ucs": "WEAPONS",
+   "aliases": [
+    "crit",
+    "headshot",
+    "finisher",
+    "execute"
+   ],
+   "priority": "high",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "critical hit",
+      "heavy weapon hit",
+      "metal impact"
+     ],
+     "kind": "impact"
+    },
+    {
+     "role": "sub",
+     "query": [
+      "sub impact",
+      "cinematic boom hit"
+     ],
+     "db": -5,
+     "kind": "body"
+    },
+    {
+     "role": "sweetener",
+     "query": [
+      "layer sparkle stinger",
+      "magic impact",
+      "glass ring"
+     ],
+     "delay": 0.02,
+     "db": -8,
+     "optional": true
+    }
+   ],
+   "tail": 0.7,
+   "note": "same as the normal hit + sub + bright sweetener so players learn the difference"
+  },
+  {
+   "id": "weapon_draw",
+   "category": "combat_melee",
+   "ucs": "WEAPONS",
+   "aliases": [
+    "unsheathe",
+    "equip weapon",
+    "draw sword"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "mech",
+     "query": [
+      "sword draw",
+      "sword unsheathe",
+      "metal scrape"
+     ]
+    },
+    {
+     "role": "tail",
+     "query": [
+      "metal ring"
+     ],
+     "delay": 0.2,
+     "db": -10,
+     "optional": true
+    }
+   ],
+   "tail": 0.5
+  },
+  {
+   "id": "weapon_sheathe",
+   "category": "combat_melee",
+   "ucs": "WEAPONS",
+   "aliases": [
+    "sheathe",
+    "holster",
+    "put away weapon"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "mech",
+     "query": [
+      "sword sheathe",
+      "sword draw",
+      "metal scrape"
+     ],
+     "pitch": -1
+    },
+    {
+     "role": "foley",
+     "query": [
+      "leather"
+     ],
+     "delay": 0.3,
+     "db": -6
+    }
+   ],
+   "tail": 0.4
+  },
+  {
+   "id": "arrow_shot",
+   "category": "combat_ranged",
+   "ucs": "WEAPONS",
+   "aliases": [
+    "bow",
+    "shoot arrow",
+    "archer"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "anticipation",
+     "query": [
+      "bow pull",
+      "leather bow stress pull"
+     ],
+     "max": 0.5
+    },
+    {
+     "role": "whoosh",
+     "query": [
+      "whoosh short",
+      "swoosh air"
+     ],
+     "delay": 0.5,
+     "db": -4,
+     "kind": "whoosh"
+    },
+    {
+     "role": "transient",
+     "query": [
+      "bow release hit",
+      "bow shot"
+     ],
+     "delay": 0.5,
+     "db": -1,
+     "kind": "impact"
+    }
+   ],
+   "tail": 0.45,
+   "template": "arrow_shot"
+  },
+  {
+   "id": "arrow_impact",
+   "category": "combat_ranged",
+   "ucs": "WEAPONS",
+   "aliases": [
+    "arrow hit",
+    "bolt impact"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "arrow impact",
+      "arrow hit"
+     ],
+     "kind": "impact"
+    },
+    {
+     "role": "body",
+     "query": [
+      "wood impact"
+     ],
+     "material": true,
+     "db": -3,
+     "kind": "impact"
+    },
+    {
+     "role": "tail",
+     "query": [
+      "arrow wobble",
+      "wood creak"
+     ],
+     "delay": 0.03,
+     "db": -10,
+     "optional": true
+    }
+   ],
+   "tail": 0.4
+  },
+  {
+   "id": "gunshot_pistol",
+   "category": "combat_ranged",
+   "ucs": "GUNS",
+   "aliases": [
+    "pistol",
+    "handgun",
+    "shoot",
+    "fire weapon"
+   ],
+   "priority": "high",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "gun shot",
+      "pistol shot",
+      "gunshot"
+     ],
+     "kind": "impact"
+    },
+    {
+     "role": "sub",
+     "query": [
+      "sub impact",
+      "cinematic boom hit"
+     ],
+     "db": -8,
+     "kind": "body"
+    },
+    {
+     "role": "mech",
+     "query": [
+      "gun mechanism",
+      "gun slide",
+      "gun handling"
+     ],
+     "delay": 0.03,
+     "db": -10
+    },
+    {
+     "role": "tail",
+     "query": [
+      "gunshot tail",
+      "explosion distant"
+     ],
+     "delay": 0.02,
+     "db": -10,
+     "optional": true
+    }
+   ],
+   "tail": 0.6,
+   "note": "layers: transient crack, body/sub, mech, tail. Tail may be a separate engine event (dry shot + environment tail)"
+  },
+  {
+   "id": "gunshot_rifle",
+   "category": "combat_ranged",
+   "ucs": "GUNS",
+   "aliases": [
+    "rifle",
+    "sniper",
+    "assault rifle",
+    "auto fire"
+   ],
+   "priority": "high",
+   "size": "large",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "rifle shot",
+      "gun shot",
+      "gunshot"
+     ],
+     "kind": "impact"
+    },
+    {
+     "role": "sub",
+     "query": [
+      "sub impact"
+     ],
+     "db": -6,
+     "kind": "body"
+    },
+    {
+     "role": "mech",
+     "query": [
+      "gun mechanism",
+      "rifle bolt"
+     ],
+     "delay": 0.02,
+     "db": -10
+    },
+    {
+     "role": "tail",
+     "query": [
+      "gunshot tail",
+      "explosion distant"
+     ],
+     "delay": 0.02,
+     "db": -8,
+     "optional": true
+    }
+   ],
+   "tail": 0.8,
+   "note": "automatic fire: short dry shots, tail on release only"
+  },
+  {
+   "id": "gunshot_shotgun",
+   "category": "combat_ranged",
+   "ucs": "GUNS",
+   "aliases": [
+    "shotgun",
+    "blast"
+   ],
+   "priority": "high",
+   "size": "large",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "shotgun shot",
+      "gun shot"
+     ],
+     "kind": "impact"
+    },
+    {
+     "role": "sub",
+     "query": [
+      "sub impact",
+      "explosion"
+     ],
+     "db": -4,
+     "kind": "body"
+    },
+    {
+     "role": "mech",
+     "query": [
+      "shotgun pump",
+      "gun mechanism"
+     ],
+     "delay": 0.35,
+     "db": -6
+    }
+   ],
+   "tail": 0.9
+  },
+  {
+   "id": "reload",
+   "category": "combat_ranged",
+   "ucs": "GUNS",
+   "aliases": [
+    "reload",
+    "magazine",
+    "clip"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "mech",
+     "query": [
+      "gun reload",
+      "magazine out",
+      "gun mechanism"
+     ]
+    },
+    {
+     "role": "mech",
+     "query": [
+      "magazine in",
+      "gun click"
+     ],
+     "delay": 0.4,
+     "db": -2
+    },
+    {
+     "role": "mech",
+     "query": [
+      "gun cock",
+      "gun slide"
+     ],
+     "delay": 0.75,
+     "db": -2,
+     "optional": true
+    }
+   ],
+   "tail": 0.3,
+   "note": "usually split into per-animation-frame events in engine"
+  },
+  {
+   "id": "dry_fire",
+   "category": "combat_ranged",
+   "ucs": "GUNS",
+   "aliases": [
+    "empty",
+    "out of ammo",
+    "click empty"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "gun click",
+      "gun empty",
+      "click"
+     ],
+     "max": 0.2
+    }
+   ],
+   "tail": 0.15
+  },
+  {
+   "id": "bullet_impact",
+   "category": "combat_ranged",
+   "ucs": "BULLETS",
+   "aliases": [
+    "bullet hit",
+    "ricochet",
+    "projectile impact"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "bullet impact",
+      "bullet hit"
+     ],
+     "kind": "impact"
+    },
+    {
+     "role": "body",
+     "query": [
+      "impact hit"
+     ],
+     "material": true,
+     "db": -3,
+     "kind": "impact"
+    },
+    {
+     "role": "debris",
+     "query": [
+      "debris"
+     ],
+     "material": "debris",
+     "delay": 0.02,
+     "db": -8,
+     "optional": true
+    }
+   ],
+   "tail": 0.35
+  },
+  {
+   "id": "bullet_whizby",
+   "category": "combat_ranged",
+   "ucs": "BULLETS",
+   "aliases": [
+    "flyby",
+    "near miss",
+    "whiz"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "whoosh",
+     "query": [
+      "bullet whizby",
+      "bullet flyby",
+      "whoosh fast"
+     ],
+     "kind": "whoosh",
+     "max": 0.4
+    }
+   ],
+   "tail": 0.3
+  },
+  {
+   "id": "throw",
+   "category": "combat_ranged",
+   "ucs": "SWOOSHES",
+   "aliases": [
+    "toss",
+    "grenade throw",
+    "throw object"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "foley",
+     "query": [
+      "cloth movement",
+      "throw"
+     ]
+    },
+    {
+     "role": "whoosh",
+     "query": [
+      "whoosh short",
+      "throw whoosh"
+     ],
+     "delay": 0.08,
+     "kind": "whoosh",
+     "db": -2
+    }
+   ],
+   "tail": 0.35
+  },
+  {
+   "id": "rocket_launch",
+   "category": "combat_ranged",
+   "ucs": "WEAPONS",
+   "aliases": [
+    "rocket",
+    "missile",
+    "rpg"
+   ],
+   "priority": "mid",
+   "size": "large",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "rocket launch",
+      "explosion small"
+     ],
+     "kind": "impact"
+    },
+    {
+     "role": "whoosh",
+     "query": [
+      "whoosh long",
+      "rocket whoosh",
+      "fire whoosh"
+     ],
+     "delay": 0.05,
+     "db": -3,
+     "kind": "whoosh"
+    },
+    {
+     "role": "sub",
+     "query": [
+      "sub impact"
+     ],
+     "delay": 0.0,
+     "db": -6,
+     "kind": "body"
+    }
+   ],
+   "tail": 1.2
+  },
+  {
+   "id": "cannon_fire",
+   "category": "combat_ranged",
+   "ucs": "WEAPONS",
+   "aliases": [
+    "cannon",
+    "artillery",
+    "ship cannon"
+   ],
+   "priority": "mid",
+   "size": "huge",
+   "layers": [
+    {
+     "role": "body",
+     "query": [
+      "cannon",
+      "explosion"
+     ],
+     "kind": "body"
+    },
+    {
+     "role": "sub",
+     "query": [
+      "sub impact"
+     ],
+     "db": -6
+    },
+    {
+     "role": "debris",
+     "query": [
+      "explosion debris"
+     ],
+     "delay": 0.2,
+     "db": -10,
+     "optional": true
+    }
+   ],
+   "tail": 1.4,
+   "template": "cannon_fire"
+  },
+  {
+   "id": "laser_shot",
+   "category": "combat_ranged",
+   "ucs": "LASERS",
+   "aliases": [
+    "laser",
+    "blaster",
+    "plasma shot",
+    "energy gun"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "laser shot",
+      "laser",
+      "blaster"
+     ],
+     "kind": "impact"
+    },
+    {
+     "role": "tail",
+     "query": [
+      "electric buzz",
+      "energy hum"
+     ],
+     "db": -10,
+     "optional": true
+    }
+   ],
+   "tail": 0.35,
+   "note": "sci-fi: synth zap is the body; no gun mech"
+  },
+  {
+   "id": "explosion_big",
+   "category": "destruction",
+   "ucs": "EXPLOSIONS",
+   "aliases": [
+    "explosion",
+    "bomb",
+    "blast",
+    "detonate"
+   ],
+   "priority": "high",
+   "size": "huge",
+   "layers": [
+    {
+     "role": "body",
+     "query": [
+      "explosion deep long",
+      "explosion"
+     ],
+     "kind": "body"
+    },
+    {
+     "role": "debris",
+     "query": [
+      "explosion stone debris",
+      "explosion debris"
+     ],
+     "delay": 0.25,
+     "db": -6,
+     "kind": "foley"
+    },
+    {
+     "role": "sub",
+     "query": [
+      "sub impact",
+      "cinematic boom hit"
+     ],
+     "db": -7,
+     "kind": "body"
+    }
+   ],
+   "tail": 1.6,
+   "template": "explosion_big"
+  },
+  {
+   "id": "explosion_small",
+   "category": "destruction",
+   "ucs": "EXPLOSIONS",
+   "aliases": [
+    "pop",
+    "small blast",
+    "grenade small",
+    "firecracker"
+   ],
+   "priority": "mid",
+   "size": "small",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "explosion small",
+      "explosion short",
+      "pop"
+     ],
+     "kind": "impact"
+    },
+    {
+     "role": "debris",
+     "query": [
+      "debris"
+     ],
+     "delay": 0.1,
+     "db": -8,
+     "optional": true
+    }
+   ],
+   "tail": 0.6
+  },
+  {
+   "id": "magic_explosion",
+   "category": "destruction",
+   "ucs": "MAGIC",
+   "aliases": [
+    "spell explosion",
+    "arcane blast",
+    "nova"
+   ],
+   "priority": "mid",
+   "size": "large",
+   "layers": [
+    {
+     "role": "body",
+     "query": [
+      "magic explosion",
+      "magic impact"
+     ],
+     "element": "body"
+    },
+    {
+     "role": "sub",
+     "query": [
+      "sub impact"
+     ],
+     "db": -6,
+     "kind": "body"
+    },
+    {
+     "role": "tail",
+     "query": [
+      "layer shimmer pad",
+      "magic shimmer"
+     ],
+     "element": "tail",
+     "delay": 0.05,
+     "db": -8,
+     "optional": true
+    }
+   ],
+   "tail": 1.4
+  },
+  {
+   "id": "crate_break",
+   "category": "destruction",
+   "ucs": "DESTRUCTION",
+   "aliases": [
+    "box break",
+    "barrel break",
+    "smash crate",
+    "destroy prop"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "crate box break smash",
+      "wood break"
+     ],
+     "kind": "impact"
+    },
+    {
+     "role": "debris",
+     "query": [
+      "wood debris",
+      "debris"
+     ],
+     "delay": 0.05,
+     "db": -6
+    }
+   ],
+   "tail": 0.5,
+   "template": "crate_break"
+  },
+  {
+   "id": "glass_break",
+   "category": "destruction",
+   "ucs": "GLASS",
+   "aliases": [
+    "window break",
+    "shatter",
+    "bottle break"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "glass break",
+      "glass shatter"
+     ],
+     "kind": "impact"
+    },
+    {
+     "role": "debris",
+     "query": [
+      "glass debris",
+      "glass shard"
+     ],
+     "delay": 0.05,
+     "db": -6
+    }
+   ],
+   "tail": 0.7,
+   "template": "glass_break"
+  },
+  {
+   "id": "rock_smash",
+   "category": "destruction",
+   "ucs": "ROCKS",
+   "aliases": [
+    "stone break",
+    "boulder",
+    "mining",
+    "pickaxe hit"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "rock smash",
+      "rock impact"
+     ],
+     "kind": "impact"
+    },
+    {
+     "role": "debris",
+     "query": [
+      "rock debris",
+      "gravel"
+     ],
+     "delay": 0.05,
+     "db": -5
+    },
+    {
+     "role": "sub",
+     "query": [
+      "sub impact"
+     ],
+     "db": -8,
+     "kind": "body",
+     "optional": true
+    }
+   ],
+   "tail": 0.7,
+   "template": "rock_smash"
+  },
+  {
+   "id": "collapse",
+   "category": "destruction",
+   "ucs": "DESTRUCTION",
+   "aliases": [
+    "building collapse",
+    "cave in",
+    "tower fall",
+    "structure destroyed"
+   ],
+   "priority": "mid",
+   "size": "huge",
+   "layers": [
+    {
+     "role": "body",
+     "query": [
+      "building collapse",
+      "rock rumble",
+      "explosion deep long"
+     ],
+     "kind": "body"
+    },
+    {
+     "role": "debris",
+     "query": [
+      "rock debris",
+      "wood debris",
+      "debris"
+     ],
+     "delay": 0.2,
+     "db": -3
+    },
+    {
+     "role": "sub",
+     "query": [
+      "sub impact",
+      "rumble"
+     ],
+     "db": -5,
+     "kind": "body"
+    },
+    {
+     "role": "tail",
+     "query": [
+      "rumble"
+     ],
+     "delay": 0.5,
+     "db": -8,
+     "optional": true
+    }
+   ],
+   "tail": 2.0
+  },
+  {
+   "id": "metal_crash",
+   "category": "destruction",
+   "ucs": "METAL",
+   "aliases": [
+    "car crash",
+    "metal fall",
+    "machine break"
+   ],
+   "priority": "mid",
+   "size": "large",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "metal crash",
+      "metal impact"
+     ],
+     "kind": "impact"
+    },
+    {
+     "role": "tail",
+     "query": [
+      "metal ring",
+      "metal resonance"
+     ],
+     "delay": 0.02,
+     "db": -6
+    },
+    {
+     "role": "debris",
+     "query": [
+      "metal debris",
+      "metal rattle"
+     ],
+     "delay": 0.08,
+     "db": -8
+    }
+   ],
+   "tail": 1.0
+  },
+  {
+   "id": "fireball_cast",
+   "category": "magic",
+   "ucs": "MAGIC",
+   "aliases": [
+    "fire spell",
+    "flame cast",
+    "fireball"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "anticipation",
+     "query": [
+      "fire magic ignite",
+      "fire whoosh"
+     ]
+    },
+    {
+     "role": "whoosh",
+     "query": [
+      "fire whoosh",
+      "whoosh"
+     ],
+     "delay": 0.15,
+     "db": -3,
+     "kind": "whoosh"
+    },
+    {
+     "role": "tail",
+     "query": [
+      "fire crackle",
+      "fire burn"
+     ],
+     "delay": 0.2,
+     "db": -8,
+     "optional": true
+    }
+   ],
+   "tail": 0.9,
+   "template": "fireball_cast"
+  },
+  {
+   "id": "fireball_impact",
+   "category": "magic",
+   "ucs": "MAGIC",
+   "aliases": [
+    "fire hit",
+    "burn",
+    "flame impact"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "body",
+     "query": [
+      "fire explosion",
+      "fire impact"
+     ],
+     "kind": "body"
+    },
+    {
+     "role": "tail",
+     "query": [
+      "fire crackle",
+      "fire burn"
+     ],
+     "delay": 0.05,
+     "db": -6
+    },
+    {
+     "role": "sub",
+     "query": [
+      "sub impact"
+     ],
+     "db": -8,
+     "kind": "body",
+     "optional": true
+    }
+   ],
+   "tail": 1.0,
+   "template": "fireball_impact"
+  },
+  {
+   "id": "frostbolt_cast",
+   "category": "magic",
+   "ucs": "MAGIC",
+   "aliases": [
+    "ice spell",
+    "frost cast"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "anticipation",
+     "query": [
+      "ice cast",
+      "frost cast"
+     ]
+    },
+    {
+     "role": "whoosh",
+     "query": [
+      "ice whoosh",
+      "wind whoosh"
+     ],
+     "delay": 0.1,
+     "db": -4,
+     "kind": "whoosh"
+    }
+   ],
+   "tail": 0.9,
+   "template": "frostbolt_cast"
+  },
+  {
+   "id": "frostbolt_impact",
+   "category": "magic",
+   "ucs": "ICE",
+   "aliases": [
+    "freeze",
+    "ice hit",
+    "frozen"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "ice impact",
+      "ice crack"
+     ],
+     "kind": "impact"
+    },
+    {
+     "role": "debris",
+     "query": [
+      "ice shatter",
+      "glass debris"
+     ],
+     "delay": 0.04,
+     "db": -6
+    },
+    {
+     "role": "tail",
+     "query": [
+      "ice shimmer",
+      "layer shimmer pad"
+     ],
+     "delay": 0.05,
+     "db": -10,
+     "optional": true
+    }
+   ],
+   "tail": 0.9,
+   "template": "frostbolt_impact"
+  },
+  {
+   "id": "lightning_zap",
+   "category": "magic",
+   "ucs": "ELECTRICITY",
+   "aliases": [
+    "shock",
+    "zap",
+    "electric"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "electric zap",
+      "lightning zap"
+     ],
+     "kind": "impact"
+    },
+    {
+     "role": "tail",
+     "query": [
+      "electric buzz"
+     ],
+     "db": -8
+    }
+   ],
+   "tail": 0.5,
+   "template": "lightning_zap"
+  },
+  {
+   "id": "lightning_strike",
+   "category": "magic",
+   "ucs": "WEATHER",
+   "aliases": [
+    "thunder strike",
+    "bolt from sky",
+    "chain lightning"
+   ],
+   "priority": "mid",
+   "size": "huge",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "lightning strike",
+      "electric zap"
+     ],
+     "kind": "impact"
+    },
+    {
+     "role": "sub",
+     "query": [
+      "thunder",
+      "sub impact"
+     ],
+     "delay": 0.03,
+     "db": -4,
+     "kind": "body"
+    },
+    {
+     "role": "tail",
+     "query": [
+      "thunder",
+      "electric buzz"
+     ],
+     "delay": 0.1,
+     "db": -8
+    }
+   ],
+   "tail": 1.4,
+   "template": "lightning_strike"
+  },
+  {
+   "id": "heal_cast",
+   "category": "magic",
+   "ucs": "MAGIC",
+   "aliases": [
+    "heal",
+    "restore",
+    "cure",
+    "regen"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "sweetener",
+     "query": [
+      "holy heal",
+      "heal spell"
+     ],
+     "kind": "tonal"
+    },
+    {
+     "role": "whoosh",
+     "query": [
+      "holy whoosh"
+     ],
+     "db": -6,
+     "kind": "whoosh"
+    },
+    {
+     "role": "tail",
+     "query": [
+      "layer shimmer pad"
+     ],
+     "optional": true,
+     "require": [
+      "layer"
+     ],
+     "db": -8
+    }
+   ],
+   "tail": 1.2,
+   "template": "heal_cast"
+  },
+  {
+   "id": "buff_apply",
+   "category": "magic",
+   "ucs": "MAGIC",
+   "aliases": [
+    "buff",
+    "empower",
+    "haste",
+    "strength up"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "sweetener",
+     "query": [
+      "buff",
+      "holy"
+     ],
+     "kind": "tonal"
+    },
+    {
+     "role": "whoosh",
+     "query": [
+      "magic whoosh"
+     ],
+     "db": -6,
+     "kind": "whoosh"
+    }
+   ],
+   "tail": 1.0,
+   "template": "buff_apply"
+  },
+  {
+   "id": "debuff_apply",
+   "category": "magic",
+   "ucs": "MAGIC",
+   "aliases": [
+    "curse",
+    "slow",
+    "weaken",
+    "hex"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "body",
+     "query": [
+      "dark magic",
+      "curse"
+     ]
+    },
+    {
+     "role": "tail",
+     "query": [
+      "layer drone dark",
+      "dark drone"
+     ],
+     "db": -8,
+     "optional": true
+    }
+   ],
+   "tail": 1.0,
+   "template": "debuff_apply"
+  },
+  {
+   "id": "poison_cast",
+   "category": "magic",
+   "ucs": "MAGIC",
+   "aliases": [
+    "poison",
+    "acid",
+    "toxic"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "body",
+     "query": [
+      "poison cast",
+      "poison"
+     ]
+    },
+    {
+     "role": "tail",
+     "query": [
+      "bubble",
+      "acid"
+     ],
+     "db": -6
+    }
+   ],
+   "tail": 0.9,
+   "template": "poison_cast"
+  },
+  {
+   "id": "teleport",
+   "category": "magic",
+   "ucs": "MAGIC",
+   "aliases": [
+    "blink",
+    "warp",
+    "portal",
+    "phase"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "anticipation",
+     "query": [
+      "teleport charge",
+      "magic charge"
+     ]
+    },
+    {
+     "role": "whoosh",
+     "query": [
+      "magic whoosh"
+     ],
+     "delay": 0.3,
+     "db": -3,
+     "kind": "whoosh"
+    },
+    {
+     "role": "transient",
+     "query": [
+      "magic impact",
+      "ice magic zap out"
+     ],
+     "delay": 0.35,
+     "db": -4,
+     "kind": "impact"
+    }
+   ],
+   "tail": 1.0,
+   "template": "teleport"
+  },
+  {
+   "id": "summon",
+   "category": "magic",
+   "ucs": "MAGIC",
+   "aliases": [
+    "summon",
+    "conjure",
+    "spawn minion"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "anticipation",
+     "query": [
+      "magic charge",
+      "dark magic cast"
+     ]
+    },
+    {
+     "role": "body",
+     "query": [
+      "magic impact",
+      "explosion"
+     ],
+     "delay": 0.4,
+     "db": -2
+    },
+    {
+     "role": "tail",
+     "query": [
+      "layer drone dark",
+      "layer pad wash"
+     ],
+     "delay": 0.4,
+     "db": -8,
+     "optional": true
+    }
+   ],
+   "tail": 1.2,
+   "template": "summon"
+  },
+  {
+   "id": "magic_projectile",
+   "category": "magic",
+   "ucs": "MAGIC",
+   "aliases": [
+    "magic missile",
+    "bolt",
+    "orb",
+    "spell projectile"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "whoosh",
+     "query": [
+      "magic whoosh",
+      "magic projectile"
+     ],
+     "kind": "whoosh"
+    },
+    {
+     "role": "sweetener",
+     "query": [
+      "layer sparkle stinger"
+     ],
+     "optional": true,
+     "require": [
+      "layer"
+     ],
+     "db": -8
+    }
+   ],
+   "tail": 0.8,
+   "template": "magic_projectile"
+  },
+  {
+   "id": "spell_cast_generic",
+   "category": "magic",
+   "ucs": "MAGIC",
+   "aliases": [
+    "cast",
+    "spell",
+    "ability"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "anticipation",
+     "query": [
+      "magic cast",
+      "magic charge"
+     ],
+     "element": "cast"
+    },
+    {
+     "role": "whoosh",
+     "query": [
+      "magic whoosh",
+      "whoosh"
+     ],
+     "delay": 0.2,
+     "db": -4,
+     "kind": "whoosh"
+    },
+    {
+     "role": "sweetener",
+     "query": [
+      "layer sparkle stinger",
+      "magic sparkle"
+     ],
+     "delay": 0.2,
+     "db": -10,
+     "optional": true
+    }
+   ],
+   "tail": 1.0,
+   "note": "use --element fire|ice|lightning|water|earth|wind|holy|dark|poison|arcane"
+  },
+  {
+   "id": "spell_impact_generic",
+   "category": "magic",
+   "ucs": "MAGIC",
+   "aliases": [
+    "spell hit",
+    "ability impact"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "body",
+     "query": [
+      "magic impact",
+      "magic hit"
+     ],
+     "element": "body",
+     "kind": "impact"
+    },
+    {
+     "role": "sub",
+     "query": [
+      "sub impact"
+     ],
+     "db": -8,
+     "kind": "body",
+     "optional": true
+    },
+    {
+     "role": "tail",
+     "query": [
+      "magic shimmer",
+      "layer shimmer pad"
+     ],
+     "element": "tail",
+     "delay": 0.05,
+     "db": -8
+    }
+   ],
+   "tail": 1.0,
+   "note": "use --element ..."
+  },
+  {
+   "id": "magic_shield",
+   "category": "magic",
+   "ucs": "MAGIC",
+   "aliases": [
+    "barrier",
+    "ward",
+    "bubble shield",
+    "protect"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "anticipation",
+     "query": [
+      "magic charge",
+      "shield up"
+     ]
+    },
+    {
+     "role": "loop",
+     "query": [
+      "energy hum",
+      "force field",
+      "layer pad wash"
+     ],
+     "delay": 0.3,
+     "db": -4
+    }
+   ],
+   "tail": 1.0
+  },
+  {
+   "id": "spell_fizzle",
+   "category": "magic",
+   "ucs": "MAGIC",
+   "aliases": [
+    "fail cast",
+    "no mana",
+    "interrupted"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "body",
+     "query": [
+      "magic fizzle",
+      "spark",
+      "electric spark"
+     ],
+     "max": 0.5,
+     "pitch": -2
+    },
+    {
+     "role": "foley",
+     "query": [
+      "hiss",
+      "steam"
+     ],
+     "db": -8,
+     "optional": true
+    }
+   ],
+   "tail": 0.4,
+   "note": "falling pitch, short = failure"
+  },
+  {
+   "id": "charge_up_loop",
+   "category": "magic",
+   "ucs": "MAGIC",
+   "aliases": [
+    "charging",
+    "channel",
+    "power up loop"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "loop",
+     "query": [
+      "charge loop",
+      "magic charge",
+      "energy hum"
+     ]
+    }
+   ],
+   "tail": 0.3,
+   "loop": true
+  },
+  {
+   "id": "player_hurt",
+   "category": "damage",
+   "ucs": "HUMAN",
+   "aliases": [
+    "take damage",
+    "get hit",
+    "ouch",
+    "damaged"
+   ],
+   "priority": "high",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "vocal",
+     "query": [
+      "hurt",
+      "pain",
+      "damage grunt"
+     ]
+    },
+    {
+     "role": "body",
+     "query": [
+      "body impact",
+      "punch"
+     ],
+     "db": -6,
+     "kind": "impact"
+    }
+   ],
+   "tail": 0.4,
+   "note": "voice from Voice Efforts packs; body hit sells it"
+  },
+  {
+   "id": "player_death",
+   "category": "damage",
+   "ucs": "HUMAN",
+   "aliases": [
+    "die",
+    "game over",
+    "killed"
+   ],
+   "priority": "high",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "vocal",
+     "query": [
+      "death",
+      "dying scream",
+      "death grunt"
+     ]
+    },
+    {
+     "role": "body",
+     "query": [
+      "body fall"
+     ],
+     "delay": 0.4,
+     "db": -4
+    },
+    {
+     "role": "sub",
+     "query": [
+      "sub impact",
+      "cinematic boom hit"
+     ],
+     "delay": 0.4,
+     "db": -8,
+     "optional": true
+    }
+   ],
+   "tail": 1.2
+  },
+  {
+   "id": "monster_hurt",
+   "category": "damage",
+   "ucs": "CREATURES",
+   "aliases": [
+    "enemy hit",
+    "enemy hurt"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "vocal",
+     "query": [
+      "monster hurt",
+      "creature pain",
+      "monster growl"
+     ]
+    },
+    {
+     "role": "body",
+     "query": [
+      "body impact"
+     ],
+     "db": -6,
+     "kind": "impact"
+    }
+   ],
+   "tail": 0.5,
+   "template": "monster_hurt"
+  },
+  {
+   "id": "monster_death",
+   "category": "damage",
+   "ucs": "CREATURES",
+   "aliases": [
+    "enemy death",
+    "enemy die",
+    "kill"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "vocal",
+     "query": [
+      "monster death",
+      "creature death"
+     ]
+    },
+    {
+     "role": "body",
+     "query": [
+      "body fall"
+     ],
+     "delay": 0.3,
+     "db": -4
+    }
+   ],
+   "tail": 1.0,
+   "template": "monster_death"
+  },
+  {
+   "id": "potion_drink",
+   "category": "damage",
+   "ucs": "FOOD & DRINK",
+   "aliases": [
+    "drink potion",
+    "health potion",
+    "mana potion"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "foley",
+     "query": [
+      "bottle open",
+      "cork"
+     ]
+    },
+    {
+     "role": "body",
+     "query": [
+      "drink",
+      "gulp"
+     ],
+     "delay": 0.25
+    },
+    {
+     "role": "sweetener",
+     "query": [
+      "holy heal"
+     ],
+     "delay": 0.6,
+     "db": -6
+    }
+   ],
+   "tail": 0.6,
+   "template": "potion_drink"
+  },
+  {
+   "id": "low_health_heartbeat",
+   "category": "damage",
+   "ucs": "HUMAN",
+   "aliases": [
+    "low hp",
+    "critical health",
+    "danger"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "loop",
+     "query": [
+      "heartbeat",
+      "heart beat"
+     ]
+    }
+   ],
+   "tail": 0.2,
+   "loop": true,
+   "note": "loop, ducks other sounds slightly"
+  },
+  {
+   "id": "armor_break",
+   "category": "damage",
+   "ucs": "METAL",
+   "aliases": [
+    "shield break",
+    "guard break",
+    "armor broken"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "metal crash",
+      "metal impact"
+     ],
+     "kind": "impact"
+    },
+    {
+     "role": "debris",
+     "query": [
+      "metal debris",
+      "chainmail"
+     ],
+     "delay": 0.05,
+     "db": -5
+    },
+    {
+     "role": "tail",
+     "query": [
+      "glass break"
+     ],
+     "delay": 0.02,
+     "db": -10,
+     "optional": true
+    }
+   ],
+   "tail": 0.7
+  },
+  {
+   "id": "respawn",
+   "category": "damage",
+   "ucs": "MAGIC",
+   "aliases": [
+    "revive",
+    "resurrect",
+    "spawn"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "whoosh",
+     "query": [
+      "reverse whoosh",
+      "magic whoosh"
+     ],
+     "kind": "whoosh"
+    },
+    {
+     "role": "sweetener",
+     "query": [
+      "holy",
+      "layer chime bright"
+     ],
+     "delay": 0.4,
+     "db": -4
+    }
+   ],
+   "tail": 1.0
+  },
+  {
+   "id": "creature_growl",
+   "category": "creature",
+   "ucs": "CREATURES",
+   "aliases": [
+    "growl",
+    "idle monster",
+    "snarl"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "vocal",
+     "query": [
+      "monster growl",
+      "creature growl",
+      "animal growl"
+     ]
+    }
+   ],
+   "tail": 0.6
+  },
+  {
+   "id": "boss_roar",
+   "category": "creature",
+   "ucs": "CREATURES",
+   "aliases": [
+    "roar",
+    "boss intro",
+    "dragon roar",
+    "giant roar"
+   ],
+   "priority": "high",
+   "size": "huge",
+   "layers": [
+    {
+     "role": "vocal",
+     "query": [
+      "monster roar",
+      "monster scream",
+      "dragon roar"
+     ]
+    },
+    {
+     "role": "sub",
+     "query": [
+      "sub impact",
+      "rumble"
+     ],
+     "db": -5,
+     "kind": "body"
+    },
+    {
+     "role": "body",
+     "query": [
+      "explosion deep long"
+     ],
+     "db": -10,
+     "kind": "body",
+     "optional": true
+    }
+   ],
+   "tail": 2.0,
+   "note": "pitch the vocal down 3-7 semitones for size; sub adds weight"
+  },
+  {
+   "id": "zombie_attack",
+   "category": "creature",
+   "ucs": "CREATURES",
+   "aliases": [
+    "zombie",
+    "undead attack",
+    "ghoul"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "vocal",
+     "query": [
+      "zombie",
+      "zombie attack"
+     ]
+    },
+    {
+     "role": "whoosh",
+     "query": [
+      "whoosh short"
+     ],
+     "db": -8,
+     "kind": "whoosh"
+    },
+    {
+     "role": "body",
+     "query": [
+      "body impact"
+     ],
+     "db": -6,
+     "kind": "impact"
+    }
+   ],
+   "tail": 0.6,
+   "template": "zombie_attack"
+  },
+  {
+   "id": "slime_attack",
+   "category": "creature",
+   "ucs": "CREATURES",
+   "aliases": [
+    "slime",
+    "blob",
+    "goo attack"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "body",
+     "query": [
+      "slime",
+      "slime attack",
+      "squelch"
+     ]
+    },
+    {
+     "role": "whoosh",
+     "query": [
+      "whoosh short"
+     ],
+     "db": -8,
+     "kind": "whoosh"
+    }
+   ],
+   "tail": 0.5,
+   "template": "slime_attack"
+  },
+  {
+   "id": "small_creature",
+   "category": "creature",
+   "ucs": "CREATURES",
+   "aliases": [
+    "rat",
+    "bat",
+    "imp",
+    "critter",
+    "goblin chatter"
+   ],
+   "priority": "mid",
+   "size": "small",
+   "layers": [
+    {
+     "role": "vocal",
+     "query": [
+      "small creature",
+      "squeak",
+      "critter"
+     ]
+    }
+   ],
+   "tail": 0.4
+  },
+  {
+   "id": "insect_swarm_loop",
+   "category": "creature",
+   "ucs": "ANIMALS",
+   "aliases": [
+    "bees",
+    "flies",
+    "swarm"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "loop",
+     "query": [
+      "insect buzz",
+      "fly buzz",
+      "swarm"
+     ]
+    }
+   ],
+   "tail": 0.3,
+   "loop": true
+  },
+  {
+   "id": "wings_flap",
+   "category": "creature",
+   "ucs": "WINGS",
+   "aliases": [
+    "flap",
+    "bird take off",
+    "dragon wings"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "whoosh",
+     "query": [
+      "wing flap",
+      "wings",
+      "cloth flap"
+     ],
+     "kind": "whoosh"
+    }
+   ],
+   "tail": 0.5
+  },
+  {
+   "id": "heavy_creature_step",
+   "category": "creature",
+   "ucs": "FOOTSTEPS",
+   "aliases": [
+    "giant step",
+    "golem step",
+    "stomp",
+    "troll walk"
+   ],
+   "priority": "mid",
+   "size": "huge",
+   "layers": [
+    {
+     "role": "body",
+     "query": [
+      "heavy footstep",
+      "stomp",
+      "body impact"
+     ],
+     "kind": "impact",
+     "pitch": -3
+    },
+    {
+     "role": "sub",
+     "query": [
+      "sub impact"
+     ],
+     "db": -5,
+     "kind": "body"
+    },
+    {
+     "role": "debris",
+     "query": [
+      "rock debris",
+      "dirt"
+     ],
+     "delay": 0.03,
+     "db": -8,
+     "optional": true
+    }
+   ],
+   "tail": 0.7
+  },
+  {
+   "id": "door_open_creaky",
+   "category": "environment",
+   "ucs": "DOORS",
+   "aliases": [
+    "door open",
+    "old door",
+    "gate open"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "mech",
+     "query": [
+      "door handle",
+      "door lock"
+     ]
+    },
+    {
+     "role": "body",
+     "query": [
+      "door creak",
+      "wood creak"
+     ],
+     "material": "tail",
+     "delay": 0.15
+    }
+   ],
+   "tail": 0.8,
+   "template": "door_open_creaky"
+  },
+  {
+   "id": "door_close",
+   "category": "environment",
+   "ucs": "DOORS",
+   "aliases": [
+    "door shut",
+    "door slam"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "mech",
+     "query": [
+      "door handle",
+      "door latch"
+     ]
+    },
+    {
+     "role": "body",
+     "query": [
+      "door close",
+      "door slam",
+      "door impact"
+     ],
+     "material": true,
+     "delay": 0.1,
+     "kind": "impact"
+    }
+   ],
+   "tail": 0.5
+  },
+  {
+   "id": "door_locked",
+   "category": "environment",
+   "ucs": "DOORS",
+   "aliases": [
+    "locked",
+    "cant open"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "mech",
+     "query": [
+      "door handle rattle",
+      "door locked",
+      "door handle"
+     ]
+    },
+    {
+     "role": "transient",
+     "query": [
+      "ui error"
+     ],
+     "db": -12,
+     "optional": true
+    }
+   ],
+   "tail": 0.3
+  },
+  {
+   "id": "lever_pull",
+   "category": "environment",
+   "ucs": "MECHANICAL",
+   "aliases": [
+    "lever",
+    "switch",
+    "pull chain"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "mech",
+     "query": [
+      "lever",
+      "metal lever",
+      "switch"
+     ]
+    },
+    {
+     "role": "body",
+     "query": [
+      "metal impact",
+      "mechanism"
+     ],
+     "delay": 0.25,
+     "db": -3,
+     "kind": "impact"
+    }
+   ],
+   "tail": 0.5
+  },
+  {
+   "id": "mechanism_loop",
+   "category": "environment",
+   "ucs": "MECHANICAL",
+   "aliases": [
+    "gears",
+    "elevator",
+    "gate moving",
+    "drawbridge"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "loop",
+     "query": [
+      "gears",
+      "mechanism loop",
+      "machine loop"
+     ]
+    }
+   ],
+   "tail": 0.4,
+   "loop": true
+  },
+  {
+   "id": "trap_trigger",
+   "category": "environment",
+   "ucs": "MECHANICAL",
+   "aliases": [
+    "spike trap",
+    "pressure plate",
+    "bear trap"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "trap",
+      "click",
+      "pressure plate"
+     ],
+     "kind": "impact"
+    },
+    {
+     "role": "mech",
+     "query": [
+      "metal mechanism",
+      "spring"
+     ],
+     "delay": 0.05,
+     "db": -3
+    },
+    {
+     "role": "whoosh",
+     "query": [
+      "whoosh fast"
+     ],
+     "delay": 0.1,
+     "db": -6,
+     "kind": "whoosh",
+     "optional": true
+    }
+   ],
+   "tail": 0.5,
+   "template": "trap_trigger"
+  },
+  {
+   "id": "water_splash_big",
+   "category": "environment",
+   "ucs": "WATER",
+   "aliases": [
+    "splash",
+    "fall in water",
+    "dive"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "body",
+     "query": [
+      "water splash big",
+      "splash"
+     ]
+    },
+    {
+     "role": "tail",
+     "query": [
+      "water bubble",
+      "water drip"
+     ],
+     "delay": 0.2,
+     "db": -6
+    }
+   ],
+   "tail": 0.9,
+   "template": "water_splash_big"
+  },
+  {
+   "id": "fire_loop",
+   "category": "environment",
+   "ucs": "FIRE",
+   "aliases": [
+    "torch",
+    "campfire",
+    "brazier",
+    "burning"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "loop",
+     "query": [
+      "fire loop",
+      "fireplace",
+      "campfire",
+      "torch"
+     ]
+    }
+   ],
+   "tail": 0.3,
+   "loop": true
+  },
+  {
+   "id": "ambience_loop",
+   "category": "environment",
+   "ucs": "AMBIENCE",
+   "aliases": [
+    "background",
+    "room tone",
+    "forest",
+    "dungeon",
+    "cave",
+    "village",
+    "night"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "loop",
+     "query": [
+      "ambience"
+     ]
+    }
+   ],
+   "tail": 0.3,
+   "loop": true,
+   "note": "search ambience + place word; check loudness (some LegroSFX loops are quiet on purpose)"
+  },
+  {
+   "id": "rain_loop",
+   "category": "environment",
+   "ucs": "RAIN",
+   "aliases": [
+    "rain",
+    "storm"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "loop",
+     "query": [
+      "rain loop",
+      "rain"
+     ]
+    }
+   ],
+   "tail": 0.3,
+   "loop": true
+  },
+  {
+   "id": "wind_loop",
+   "category": "environment",
+   "ucs": "WIND",
+   "aliases": [
+    "wind",
+    "blizzard"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "loop",
+     "query": [
+      "wind loop",
+      "wind"
+     ]
+    }
+   ],
+   "tail": 0.3,
+   "loop": true
+  },
+  {
+   "id": "thunder",
+   "category": "environment",
+   "ucs": "WEATHER",
+   "aliases": [
+    "thunderclap",
+    "storm hit"
+   ],
+   "priority": "mid",
+   "size": "huge",
+   "layers": [
+    {
+     "role": "body",
+     "query": [
+      "thunder",
+      "thunder crack"
+     ],
+     "kind": "body"
+    },
+    {
+     "role": "sub",
+     "query": [
+      "rumble",
+      "sub impact"
+     ],
+     "db": -6,
+     "optional": true
+    }
+   ],
+   "tail": 2.0
+  },
+  {
+   "id": "cave_drip",
+   "category": "environment",
+   "ucs": "WATER",
+   "aliases": [
+    "drip",
+    "droplet"
+   ],
+   "priority": "low",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "water drip",
+      "drop"
+     ],
+     "max": 0.6
+    }
+   ],
+   "tail": 0.4
+  },
+  {
+   "id": "equip_armor",
+   "category": "items",
+   "ucs": "FOLEY",
+   "aliases": [
+    "equip",
+    "wear armor",
+    "gear up"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "foley",
+     "query": [
+      "armor movement",
+      "chainmail",
+      "cloth movement"
+     ]
+    },
+    {
+     "role": "transient",
+     "query": [
+      "metal impact",
+      "buckle"
+     ],
+     "delay": 0.2,
+     "db": -6,
+     "kind": "impact"
+    }
+   ],
+   "tail": 0.4
+  },
+  {
+   "id": "equip_weapon",
+   "category": "items",
+   "ucs": "WEAPONS",
+   "aliases": [
+    "equip weapon",
+    "wield"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "mech",
+     "query": [
+      "sword draw",
+      "weapon equip",
+      "metal scrape"
+     ]
+    },
+    {
+     "role": "foley",
+     "query": [
+      "leather"
+     ],
+     "db": -8
+    }
+   ],
+   "tail": 0.4
+  },
+  {
+   "id": "inventory_bag",
+   "category": "items",
+   "ucs": "FOLEY",
+   "aliases": [
+    "backpack",
+    "bag open",
+    "rummage"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "foley",
+     "query": [
+      "bag",
+      "backpack",
+      "leather",
+      "cloth movement"
+     ]
+    }
+   ],
+   "tail": 0.3
+  },
+  {
+   "id": "feed",
+   "category": "items",
+   "ucs": "FOOD & DRINK",
+   "aliases": [
+    "eat",
+    "food",
+    "bite",
+    "consume"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "body",
+     "query": [
+      "eat",
+      "bite",
+      "chew"
+     ]
+    },
+    {
+     "role": "sweetener",
+     "query": [
+      "collect"
+     ],
+     "db": -6,
+     "optional": true
+    }
+   ],
+   "tail": 0.4,
+   "template": "feed"
+  },
+  {
+   "id": "upgrade_craft",
+   "category": "items",
+   "ucs": "TOOLS",
+   "aliases": [
+    "craft",
+    "forge",
+    "upgrade",
+    "enchant"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "hammer anvil",
+      "metal impact"
+     ],
+     "kind": "impact"
+    },
+    {
+     "role": "sweetener",
+     "query": [
+      "level up",
+      "holy"
+     ],
+     "delay": 0.3,
+     "db": -4
+    }
+   ],
+   "tail": 1.0,
+   "template": "upgrade_craft"
+  },
+  {
+   "id": "key_unlock",
+   "category": "items",
+   "ucs": "OBJECTS",
+   "aliases": [
+    "unlock",
+    "use key",
+    "open lock"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "mech",
+     "query": [
+      "key",
+      "lock",
+      "door lock"
+     ]
+    },
+    {
+     "role": "transient",
+     "query": [
+      "click",
+      "lock click"
+     ],
+     "delay": 0.2,
+     "db": -2
+    },
+    {
+     "role": "sweetener",
+     "query": [
+      "collect"
+     ],
+     "delay": 0.25,
+     "db": -10,
+     "optional": true
+    }
+   ],
+   "tail": 0.4
+  },
+  {
+   "id": "page_turn",
+   "category": "items",
+   "ucs": "PAPER",
+   "aliases": [
+    "book",
+    "map open",
+    "scroll",
+    "journal"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "foley",
+     "query": [
+      "paper page turn",
+      "page",
+      "paper"
+     ]
+    }
+   ],
+   "tail": 0.3
+  },
+  {
+   "id": "cooking_sizzle",
+   "category": "items",
+   "ucs": "FOOD & DRINK",
+   "aliases": [
+    "cook",
+    "fry",
+    "grill"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "loop",
+     "query": [
+      "sizzle",
+      "cooking",
+      "frying"
+     ]
+    }
+   ],
+   "tail": 0.4,
+   "loop": true
+  },
+  {
+   "id": "dig",
+   "category": "items",
+   "ucs": "DIRT & SAND",
+   "aliases": [
+    "shovel",
+    "dig",
+    "farm hoe",
+    "plant"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "shovel",
+      "dig",
+      "dirt impact"
+     ],
+     "kind": "impact"
+    },
+    {
+     "role": "debris",
+     "query": [
+      "dirt",
+      "gravel",
+      "sand"
+     ],
+     "delay": 0.05,
+     "db": -5
+    }
+   ],
+   "tail": 0.4
+  },
+  {
+   "id": "chop_wood",
+   "category": "items",
+   "ucs": "WOOD",
+   "aliases": [
+    "axe",
+    "chop",
+    "lumber",
+    "tree cut"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "whoosh",
+     "query": [
+      "whoosh short"
+     ],
+     "kind": "whoosh",
+     "sync": "peak",
+     "db": -6
+    },
+    {
+     "role": "transient",
+     "query": [
+      "axe wood",
+      "wood chop",
+      "wood impact"
+     ],
+     "delay": 0.12,
+     "kind": "impact"
+    },
+    {
+     "role": "debris",
+     "query": [
+      "wood debris"
+     ],
+     "delay": 0.14,
+     "db": -8,
+     "optional": true
+    }
+   ],
+   "tail": 0.5
+  },
+  {
+   "id": "energy_shield_hit",
+   "category": "scifi",
+   "ucs": "SCIFI",
+   "aliases": [
+    "force field hit",
+    "shield impact",
+    "barrier hit"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "energy impact",
+      "electric zap",
+      "laser impact"
+     ],
+     "kind": "impact"
+    },
+    {
+     "role": "tail",
+     "query": [
+      "energy hum",
+      "electric buzz"
+     ],
+     "db": -6
+    }
+   ],
+   "tail": 0.6
+  },
+  {
+   "id": "power_up",
+   "category": "scifi",
+   "ucs": "SCIFI",
+   "aliases": [
+    "powerup",
+    "boost",
+    "energy up",
+    "turn on"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "anticipation",
+     "query": [
+      "power up",
+      "charge",
+      "riser"
+     ]
+    },
+    {
+     "role": "sweetener",
+     "query": [
+      "ui confirm",
+      "collect"
+     ],
+     "delay": 0.5,
+     "db": -4
+    }
+   ],
+   "tail": 0.6
+  },
+  {
+   "id": "power_down",
+   "category": "scifi",
+   "ucs": "SCIFI",
+   "aliases": [
+    "shutdown",
+    "turn off",
+    "depleted"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "body",
+     "query": [
+      "power down",
+      "shutdown",
+      "power off"
+     ]
+    }
+   ],
+   "tail": 0.6,
+   "note": "falling pitch"
+  },
+  {
+   "id": "computer_beep",
+   "category": "scifi",
+   "ucs": "BEEPS",
+   "aliases": [
+    "terminal",
+    "console",
+    "scan"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "beep",
+      "computer beep",
+      "ui beep"
+     ],
+     "max": 0.3
+    }
+   ],
+   "tail": 0.2
+  },
+  {
+   "id": "robot_servo",
+   "category": "scifi",
+   "ucs": "ROBOTS",
+   "aliases": [
+    "robot move",
+    "mech",
+    "turret rotate"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "mech",
+     "query": [
+      "servo",
+      "robot movement",
+      "motor"
+     ]
+    },
+    {
+     "role": "foley",
+     "query": [
+      "metal rattle"
+     ],
+     "db": -8,
+     "optional": true
+    }
+   ],
+   "tail": 0.4
+  },
+  {
+   "id": "scifi_door",
+   "category": "scifi",
+   "ucs": "DOORS",
+   "aliases": [
+    "airlock",
+    "automatic door",
+    "hatch"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "whoosh",
+     "query": [
+      "sci-fi door",
+      "pneumatic",
+      "air release"
+     ],
+     "kind": "whoosh"
+    },
+    {
+     "role": "mech",
+     "query": [
+      "servo",
+      "motor"
+     ],
+     "db": -6
+    },
+    {
+     "role": "transient",
+     "query": [
+      "metal impact",
+      "door close"
+     ],
+     "delay": 0.4,
+     "db": -6,
+     "kind": "impact",
+     "optional": true
+    }
+   ],
+   "tail": 0.5
+  },
+  {
+   "id": "hologram_loop",
+   "category": "scifi",
+   "ucs": "SCIFI",
+   "aliases": [
+    "hologram",
+    "scanner",
+    "force field loop"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "loop",
+     "query": [
+      "hologram",
+      "energy hum",
+      "electric buzz"
+     ]
+    }
+   ],
+   "tail": 0.3,
+   "loop": true
+  },
+  {
+   "id": "engine_loop",
+   "category": "vehicle",
+   "ucs": "VEHICLES",
+   "aliases": [
+    "car engine",
+    "vehicle",
+    "motor idle"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "loop",
+     "query": [
+      "engine loop",
+      "engine idle",
+      "motor"
+     ]
+    }
+   ],
+   "tail": 0.3,
+   "loop": true,
+   "note": "real games blend idle/low/high RPM loops by a parameter; compose cannot"
+  },
+  {
+   "id": "vehicle_crash",
+   "category": "vehicle",
+   "ucs": "VEHICLES",
+   "aliases": [
+    "crash",
+    "collision",
+    "car hit"
+   ],
+   "priority": "mid",
+   "size": "large",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "car crash",
+      "metal crash"
+     ],
+     "kind": "impact"
+    },
+    {
+     "role": "debris",
+     "query": [
+      "glass debris",
+      "metal debris"
+     ],
+     "delay": 0.05,
+     "db": -4
+    },
+    {
+     "role": "sub",
+     "query": [
+      "sub impact"
+     ],
+     "db": -6,
+     "kind": "body"
+    }
+   ],
+   "tail": 1.2
+  },
+  {
+   "id": "tire_skid",
+   "category": "vehicle",
+   "ucs": "VEHICLES",
+   "aliases": [
+    "skid",
+    "drift",
+    "brake"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "loop",
+     "query": [
+      "tire skid",
+      "tire screech",
+      "skid"
+     ]
+    }
+   ],
+   "tail": 0.4
+  },
+  {
+   "id": "jumpscare_stinger",
+   "category": "cinematic",
+   "ucs": "DESIGNED",
+   "aliases": [
+    "jumpscare",
+    "scare",
+    "horror hit"
+   ],
+   "priority": "high",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "transient",
+     "query": [
+      "stinger",
+      "horror hit",
+      "cinematic boom hit"
+     ],
+     "kind": "impact"
+    },
+    {
+     "role": "sub",
+     "query": [
+      "sub impact"
+     ],
+     "db": -4,
+     "kind": "body"
+    },
+    {
+     "role": "tail",
+     "query": [
+      "dark drone",
+      "scream"
+     ],
+     "delay": 0.02,
+     "db": -6
+    }
+   ],
+   "tail": 1.5
+  },
+  {
+   "id": "riser",
+   "category": "cinematic",
+   "ucs": "DESIGNED",
+   "aliases": [
+    "build up",
+    "tension",
+    "swell"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "loop",
+     "query": [
+      "riser",
+      "reverse whoosh",
+      "build up"
+     ]
+    }
+   ],
+   "tail": 0.3,
+   "note": "ends exactly where the hit/event happens"
+  },
+  {
+   "id": "cinematic_impact",
+   "category": "cinematic",
+   "ucs": "DESIGNED",
+   "aliases": [
+    "trailer hit",
+    "boom",
+    "title hit",
+    "logo hit"
+   ],
+   "priority": "mid",
+   "size": "huge",
+   "layers": [
+    {
+     "role": "body",
+     "query": [
+      "cinematic boom hit",
+      "trailer hit",
+      "impact"
+     ],
+     "kind": "body"
+    },
+    {
+     "role": "sub",
+     "query": [
+      "sub impact"
+     ],
+     "db": -4
+    },
+    {
+     "role": "tail",
+     "query": [
+      "metal ring",
+      "boom tail"
+     ],
+     "delay": 0.02,
+     "db": -8,
+     "optional": true
+    }
+   ],
+   "tail": 2.0
+  },
+  {
+   "id": "transition_whoosh",
+   "category": "cinematic",
+   "ucs": "SWOOSHES",
+   "aliases": [
+    "scene change",
+    "swipe",
+    "camera whip"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "whoosh",
+     "query": [
+      "whoosh long",
+      "transition whoosh",
+      "swoosh"
+     ],
+     "kind": "whoosh"
+    }
+   ],
+   "tail": 0.5
+  },
+  {
+   "id": "ghost_whisper",
+   "category": "cinematic",
+   "ucs": "VOICES",
+   "aliases": [
+    "whisper",
+    "ghost",
+    "spirit",
+    "haunt"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "vocal",
+     "query": [
+      "whisper",
+      "ghost"
+     ]
+    },
+    {
+     "role": "tail",
+     "query": [
+      "dark drone",
+      "wind"
+     ],
+     "db": -8,
+     "optional": true
+    }
+   ],
+   "tail": 1.0
+  },
+  {
+   "id": "stinger_fail",
+   "category": "cinematic",
+   "ucs": "MUSICAL",
+   "aliases": [
+    "lose",
+    "defeat",
+    "game over jingle",
+    "mission failed"
+   ],
+   "priority": "mid",
+   "size": "medium",
+   "layers": [
+    {
+     "role": "sweetener",
+     "query": [
+      "fail",
+      "lose",
+      "game over"
+     ],
+     "kind": "tonal"
+    }
+   ],
+   "tail": 1.0,
+   "note": "falling, minor = failure"
+  }
+ ]
+}

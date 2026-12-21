@@ -45,7 +45,17 @@ python tools/soundlab.py info <family_id>             # lists the variants of a 
 
 ## 3. Compose a sound that does not exist ("arrow shot" = bow draw + whoosh + release)
 Many events have no ready sound. Do not use an unrelated sound: **layer existing ones**, as a sound designer does.
-Read `docs/SOUND_DESIGN.md` once (roles of layers, timing, levels, how to write a template).
+Read `docs/SOUND_DESIGN.md` once (roles of layers, timing, levels, how to write a template) and `docs/SOUND_DESIGN_FUNDAMENTALS.md`
+(the craft: which sounds to layer for which event, materials, size, elements, meaning, game-audio rules). The `sound-design` skill in
+`.claude/skills/` walks through it step by step.
+
+**Which layers make this sound?** `recipes/knowledge/sound_map.json` holds 136 common game events with their roles, timing, levels and search words:
+```
+python tools/sound_map.py find "spike trap"          # nearest known events (and their shipped template, if any)
+python tools/sound_map.py show bullet_impact         # roles, delays, dB, queries, notes
+python tools/sound_map.py draft bullet_impact --material metal --size small --as bullet_hit_metal   # -> recipes/custom/, then capacity / compose --dry
+```
+Before searching, answer: material, size, speed/force, energy source (physical/mechanical/element/creature), meaning for the player (reward/punish/threat/info).
 
 1. See which recipes exist and whether the registered packs can build them:
 ```

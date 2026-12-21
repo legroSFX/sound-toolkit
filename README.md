@@ -57,6 +57,16 @@ python tools/soundlab.py compose arrow_shot --as arrow_shoot --out <game audio f
 later composes respect that feedback. Missing a layer in your packs? `capacity` says which sound is missing instead of using an unrelated one,
 and `gaps` lists the layers your packs serve poorly. New recipes are plain JSON, see `docs/SOUND_DESIGN.md`.
 
+## Sound design knowledge
+Claude does not only follow the 45 templates: `docs/SOUND_DESIGN_FUNDAMENTALS.md` teaches it the craft (layer roles, frequency bands, timing,
+materials, size, magic elements, reward/punish language, game-audio rules), and `recipes/knowledge/sound_map.json` describes how 136 common
+game sounds are built (gunshots, bullet impacts per material, footsteps per surface, UI family, creature roars, doors, sci-fi, cinematic hits...).
+```
+python tools/sound_map.py find "portcullis slam"                                  # nearest known designs
+python tools/sound_map.py draft door_close --material metal --size huge --as gate_slam   # writes a compose template
+python tools/soundlab.py capacity gate_slam && python tools/soundlab.py compose gate_slam --dry
+```
+
 Templates: arrow_shot, buff_apply, cannon_fire, chest_open, coin_pickup, crate_break, dash, debuff_apply, door_open_creaky, explosion_big, feed,
 fireball_cast, fireball_impact, frostbolt_cast, frostbolt_impact, glass_break, heal_cast, heavy_weapon_hit, item_pickup, jump, land, level_up,
 lightning_strike, lightning_zap, magic_projectile, monster_death, monster_hurt, poison_cast, potion_drink, punch_hit, quest_complete, rock_smash,
