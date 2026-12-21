@@ -74,7 +74,8 @@ class UcsTests(unittest.TestCase):
         self.assertEqual(len({s["family"] for s in sounds.values()}), 1)          # takes 01-03 are one family
         s = next(iter(sounds.values()))
         self.assertIn("sword", s["name_tokens"])
-        self.assertIn("weapons", s["name_tokens"])                                # category word is searchable
+        self.assertIn("weapons", s["tags"])                                       # category word is searchable (weaker than the FXName)
+        self.assertNotIn("weapons", s["name_tokens"])
         self.assertNotIn("legrosfx", s["name_tokens"])
 
 

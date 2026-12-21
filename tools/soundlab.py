@@ -117,7 +117,7 @@ def scan_pack(folder, pack_id=None, exclude=()):
             tags = list(dict.fromkeys(ntok + extra + [t for p in rel.split("/")[:-1] for t in tokens(p)]))
             fam_key = (u["catid"] + "_" + fam_name) if u else fam_name
             sounds[sid] = {"path": rel, "pack": pack, "family": pack + "__" + slug(fam_key),
-                           "name_tokens": ntok + [t for t in extra[:-1] if t not in ntok],
+                           "name_tokens": ntok,                     # category words stay in tags only (weaker match), so they cannot outrank the FXName
                            "tags": tags, "dur": dur}
     return sounds
 
