@@ -233,6 +233,54 @@ Mute-test advice for the user: listen to the mix, then each layer alone (`--prev
 
 In the final report also list **rejected candidates and why**, when you rejected any (wrong family, duplicate role, too long).
 
+## 14. Terms and rules from the game-audio agent training guide
+
+**Two axes, never mixed.** *Temporal-functional roles* (transient, body, tail, movement, texture) say what a layer does in time.
+*Spectral regions* (low, mid, high) say where its energy is. Do not equate "high = transient" or "bass = body": a metallic transient has mid
+and high energy, a body can be audible only through its upper harmonics. Judge both axes separately; regions are only for spotting collisions.
+
+| Term | Meaning for your decisions |
+|---|---|
+| ADSR (attack, decay, sustain, release) | Shape of the level over time. Short attack = hit or click; slow attack = swell or approach; long release = tail. |
+| Timbre | Spectral and temporal identity: why it sounds like metal, wood, stone or magic. |
+| Resonance | The ringing of an object at its own frequencies; the material tail (steel ring, wood body). |
+| Crest factor | Peak versus average level. High = sharp, transient-rich; low = dense or sustained. Hint only. |
+| Spectral centroid / rolloff | Brightness measures. Hints for sharp vs dull, never a role by themselves. |
+| Masking | A louder layer hides a quieter one in the same band or time. Judge layers together, not solo. |
+| Phase / comb filtering | Layers (or two copies of one source) can cancel when summed. Never stack copies of the same file for "thickness". |
+| Mono compatibility | The sum L+R must keep its level and tone. `compose` measures it (`mono_loss_db`). |
+| Loudness vs peak | Perceived level depends on content and duration, not on the peak. Match by RMS (compose does). |
+| Fusion vs separation | Layers within about 10-20 ms read as one event; a gap of 50 ms or more reads as two. |
+| Variation vs layering | Layering = simultaneous stems inside one sound. Variation = a different take on each repeat. Different jobs. |
+| Intent analysis | Parse the request first: event, source, action, target, material, weight, attack, body, tail, style, emotion, duration, context, distance, 2D/3D, repetition. Leave unknown fields "unspecified"; do not invent them. |
+
+**Split events (do not merge them into one file):** sword swing (movement) vs sword impact (contact); magic cast vs projectile
+(flight loop plus one-shot spawn) vs impact; creature vocal vs physical hit; door open vs close (never reverse one for the other, the mechanics differ);
+footstep left vs right, walk vs run. A swing request gets no heavy hit, clang or debris.
+
+**Per-event checkpoints:** flesh hit, no metal clang; stone target, no wood break; explosion, do not rely on sub alone (small speakers), mind how many
+explode at once; reward, small and major rewards must differ in length, layers and brightness; UI error, urgency below an alarm; ambience loop,
+check the seam and do not pin one-shot details at a fixed point of the loop; boss/impact low tails must not last too long.
+
+**Keep a layer only if muting it removes something you can name.** If you cannot say which aspect disappears, drop it.
+
+**Choosing between candidates (heuristic weights, calibrate with the user's feedback):** role compatibility 30 %, timbre and texture 25 %,
+envelope and timing 15 %, frequency complementarity 15 %, source/material relevance 10 %, style 5 %. A good file that repeats the first layer's
+transient and band scores lower than an average file that fills a missing body or tail. Hard gates before scores: it is in the user's pack and the format is usable.
+
+**Tags.** Keep what the file *is* (semantic: metal, door, impact) apart from what it can *do* (design role: transient, body, tail, texture, accent) and
+how it sounds (sharp, dull, bright, dark, noisy, tonal, metallic, airy, gritty). Treat synonyms as one canonical tag (metallic = metal, steel-like, ringing metal;
+whoosh = swoosh, pass-by; dull = muted, rounded). Names and measured features are guesses, not verified facts: report confidence, mark layer choices
+"not verified by ear", and never present a guess as certain.
+
+**Middleware.** Compose delivers content; the engine (FMOD events, Wwise containers, or the engine's own playback code) decides when, with which
+parameters and which variation it plays. Name events by hierarchy, for example `event:/Player/Weapon/Sword_Impact`, `event:/UI/Feedback/Confirm`, and drive
+surface, speed, distance or power by parameters instead of baking them into files.
+
+**Traceability.** `compose --manifest` writes `<event>_manifest.json` with every layer (role, family, source file, delay, pitch, target level) and measured
+checks (peak, clipping, mono-sum loss, abrupt end, one source used twice), plus `verified_by_ear: false`. The user flips that after listening.
+Never modify the original source files; only write new outputs.
+
 ## Sources
 
 The rules above are distilled from these, plus the existing toolkit docs:

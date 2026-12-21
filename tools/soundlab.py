@@ -971,6 +971,44 @@ def cmd_gallery(a):
     print(write_gallery(os.path.abspath(a.folder)))
 
 
+def qa_report(final, items, tpl, lib, recipe_sources, event):
+    """Measured checks on composed files (no listening): peak, clipping, mono-sum loss, abrupt end, repeated source. -> manifest dict."""
+    import engine
+    man = {"event": event, "variations": []}
+    for n in dict.fromkeys(it["name"] for it in items):
+        num = int(n.rsplit("-", 1)[1])
+        path = [p for p in final if p.endswith("_%02d.wav" % num)][0]
+        with wave.open(path, "rb") as w:
+            ch, nf, sr = w.getnchannels(), w.getnframes(), w.getframerate()
+            x = np.frombuffer(w.readframes(nf), dtype="<i2").astype(np.float32).reshape(-1, ch) / 32768.0
+        peak = float(np.max(np.abs(x))) + 1e-9
+        rms = lambda v: float(np.sqrt(np.mean(v ** 2))) + 1e-9
+        mono_loss = 0.0
+        if ch == 2:                                  # level lost when L+R are summed: phase cancellation between layers
+            mono_loss = round(20 * np.log10(rms((x[:, 0] + x[:, 1]) / 2.0) / rms(x)), 1)
+        tail = x[-int(0.01 * sr):]
+        end_db = round(20 * np.log10(float(np.max(np.abs(tail))) / peak), 1) if len(tail) else 0.0
+        warns = []
+        if int(np.sum(np.abs(x) >= 0.999)):
+            warns.append("clipping")
+        if mono_loss < -3.0:
+            warns.append("mono sum loses %.1f dB (phase cancellation between layers?)" % -mono_loss)
+        if end_db > -40:
+            warns.append("ends abruptly (last 10 ms only %.0f dB below peak)" % -end_db)
+        mine = [it for it in items if it["name"] == n]
+        srcs = [it["src"] for it in mine]
+        if len(set(srcs)) < len(srcs):
+            warns.append("the same source file is used by two layers (comb-filter risk)")
+        layers = [{"role": tpl["layers"][it["track"] - 1]["role"], "family": lib.sounds[recipe_sources[num - 1][it["track"] - 1]]["family"].split("__", 1)[-1],
+                   "source": os.path.basename(it["src"]), "delay_s": round(it["delay"], 3), "pitch_st": it["pitch"],
+                   "target_db": round(it["target"], 1)} for it in mine]
+        man["variations"].append({"file": os.path.basename(path), "duration_s": round(nf / sr, 2), "peak_db": round(20 * np.log10(peak), 1),
+                                  "mono_loss_db": mono_loss, "end_db": end_db, "layers": layers, "warnings": warns,
+                                  "verified_by_ear": False})
+        print("   qa %-28s %s" % (os.path.basename(path), "; ".join(warns) if warns else "ok (measured: peak, clipping, mono sum, end)"))
+    return man
+
+
 def cmd_compose(a):
     if a.list:
         for name, p in list_templates().items():
@@ -1010,6 +1048,13 @@ def cmd_compose(a):
         final.append(dst)
     for p in final:
         print(p)
+    if final:
+        man = qa_report(final, run_build.last_items, tpl, lib, recipe_sources, event)
+        if a.manifest:
+            mp = os.path.join(os.path.dirname(final[0]), event + "_manifest.json")
+            with open(mp, "w", encoding="utf8") as f:
+                json.dump(man, f, indent=1)
+            print("manifest:", mp)
     if a.preview and final:
         import engine
         render_solos(run_build.last_items, event, tpl, lib, recipe_sources, os.path.dirname(final[0]))
@@ -1075,6 +1120,7 @@ def main():
     s.add_argument("--tail", type=float, help="tail length in seconds (0 = none); default comes from the template")
     s.add_argument("--wet", type=float, help="optional: also add reverb at this level in dB (off by default)")
     s.add_argument("--preview", action="store_true", help="also write each layer as a WAV and an index.html to listen and give feedback")
+    s.add_argument("--manifest", action="store_true", help="write <event>_manifest.json: layers, sources, delays, measured QA (traceability)")
     s.add_argument("--save-recipe"); s.set_defaults(fn=cmd_compose)
     s = sub.add_parser("gallery"); s.add_argument("folder"); s.set_defaults(fn=cmd_gallery)
     s = sub.add_parser("fmod", help="write an FMOD Studio script that creates events from a folder of <event>_NN.wav")

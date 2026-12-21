@@ -87,6 +87,18 @@ class ToolkitTest(unittest.TestCase):
             self.assertGreater(len(x) / sr, 0.3)
             self.assertLess(np.abs(x[-int(0.01 * sr):]).max(), 1e-3, "must end in silence (no abrupt cut)")
 
+    def test_compose_manifest_and_qa(self):
+        out = os.path.join(self.tmp, "out_manifest")
+        txt = self.run_cli("compose", "arrow_shot", "--out", out, "--engine", "ffmpeg", "--seed", "7", "--manifest")
+        self.assertIn("qa arrow_shot_01.wav", txt)
+        man = json.load(open(os.path.join(out, "arrow_shot_manifest.json"), encoding="utf8"))
+        self.assertEqual(len(man["variations"]), 3)
+        v = man["variations"][0]
+        self.assertEqual(v["file"], "arrow_shot_01.wav")
+        self.assertTrue(v["layers"] and all(k in v["layers"][0] for k in ("role", "family", "source", "delay_s")))
+        self.assertFalse(v["verified_by_ear"])
+        self.assertNotIn("clipping", v["warnings"])
+
     def test_compose_is_reproducible_with_seed(self):
         digests = []
         for n in (1, 2):

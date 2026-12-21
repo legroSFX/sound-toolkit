@@ -67,6 +67,7 @@ python tools/soundlab.py capacity            # buildable / MISSING <role>, plus 
 python tools/soundlab.py compose arrow_shot --as arrow_shoot --out <game audio folder> [--count 3] [--k 3] [--seed N] [--dry]
 ```
 `--dry` prints which source files were chosen: read the names, then render. Output is `<event>_01.wav .. _03.wav`, with a natural tail (the last layer's own decay, soft fade, no reverb) so sounds never stop abruptly (`--tail SEC` to change it; give new templates a `tail`). Do not add reverb unless the user asks (`--wet DB`).
+   Compose prints measured QA per file (peak, clipping, mono-sum loss, abrupt end, a source used twice); `--manifest` also writes `<event>_manifest.json` (layers, sources, delays, QA) for traceability. Report any QA warning to the user.
    Add `--preview` to also write every layer as its own WAV plus an `index.html` where the user can listen to the mix and each layer and mark 👍/👎.
    The user saves the exported text as `recipes/feedback.json`; later composes respect it (`avoid`/`prefer` per event and layer). More than 3 variations: `--count 6 --k 5`.
    Layers with `"kind"` (whoosh, impact, body, foley, tonal) are chosen by measured sound features, not by name only; `"sync": "peak"` lines a layer's loudest moment up with its `delay`.
