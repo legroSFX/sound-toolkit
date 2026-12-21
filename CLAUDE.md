@@ -27,6 +27,8 @@ python tools/soundlab.py pack add "<new folder>"
 ```
 (the original files are copied to a scratch project, never modified; needs Unreal of the same or a newer version than the pack). Unity packs already contain .wav.
 
+UCS names: a pack whose files are named `CatID_FXName_CreatorID_SourceID.wav` (UCS 8.2.1) is searchable by category words too. To convert a plain-named pack, `python tools/ucs.py rename <folder> --out <new folder>` (copy + mapping CSV, check `needs_review`), then `pack add` the new folder.
+
 ## 1. Understand the game
 Start with `python tools/soundlab.py suggest <game folder>`: it scans the code for event-like names and maps them to compose templates (guesses; verify each in the code).
 Detect the engine (Unity / Godot / Unreal / web / Pygame / other) and find the game events that need sound:

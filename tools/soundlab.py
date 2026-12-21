@@ -59,6 +59,22 @@ def family_of(stem):
     return f
 
 
+def ucs_parse(stem):
+    """UCS file name (CatID_FXName_CreatorID_SourceID) -> dict, or None. Imported lazily; plain names stay untouched."""
+    if "_" not in stem:
+        return None
+    try:
+        import ucs
+        return ucs.parse(stem)
+    except Exception:
+        return None
+
+
+def ucs_cats():
+    import ucs
+    return ucs.load()
+
+
 # ---------------------------------------------------------------- pack scanning
 def scan_pack(folder, pack_id=None, exclude=()):
     """Scan one pack folder -> {sound_id: {path (relative to folder), pack, family, name_tokens, tags, dur}}."""
@@ -90,10 +106,19 @@ def scan_pack(folder, pack_id=None, exclude=()):
                         dur = round(w.getnframes() / w.getframerate(), 2)
                 except Exception:
                     pass
-            ntok = tokens(family_of(stem))
-            tags = list(dict.fromkeys(ntok + [t for p in rel.split("/")[:-1] for t in tokens(p)]))
-            sounds[sid] = {"path": rel, "pack": pack, "family": pack + "__" + slug(family_of(stem)),
-                           "name_tokens": ntok, "tags": tags, "dur": dur}
+            fam_name = family_of(stem)
+            extra = []
+            u = ucs_parse(stem)
+            if u:                                   # UCS name: CatID_FXName_CreatorID_SourceID -> search the FXName plus the category words
+                fam_name = family_of(u["fx"])
+                cat = ucs_cats()[u["catid"]]
+                extra = tokens(cat["category"] + " " + cat["subcategory"]) + [u["catid"].lower()]
+            ntok = tokens(fam_name)
+            tags = list(dict.fromkeys(ntok + extra + [t for p in rel.split("/")[:-1] for t in tokens(p)]))
+            fam_key = (u["catid"] + "_" + fam_name) if u else fam_name
+            sounds[sid] = {"path": rel, "pack": pack, "family": pack + "__" + slug(fam_key),
+                           "name_tokens": ntok + [t for t in extra[:-1] if t not in ntok],
+                           "tags": tags, "dur": dur}
     return sounds
 
 

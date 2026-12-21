@@ -1,0 +1,886 @@
+words,not,catid
+# words = all must be in the file/family name (singular, lower case); the rule with the most words wins; a CatID ending in * only restricts the keyword scorer to that group.
+# Written by hand for the LegroSFX packs; extend it for your own packs. Check the needs_review column of the mapping CSV.
+ui building,,AMBTown
+ambience,,AMB*
+ambience rain,,RAIN*
+ambience thunder,,THUN
+ambience river,,WATRFlow
+ambience flow,,WATRFlow
+ambience ocean,,AMBSea
+ambience shore,,AMBSea
+ambience wave,,AMBSea
+ambience snow,,SNOWMisc
+ambience siren,,VEHSirn
+ambience subway,,TRNSbwy
+ambience alarm,,ALRMMisc
+ambience light buzz,,ELECBuzz
+ambience campfire,,FIREBurn
+ambience fireplace,,FIREBurn
+ambience furnace,,FIREBurn
+ambience earthquake,,NATDQuak
+ambience wind,,WIND
+ambience windy,,WIND
+ambience dog,,ANMLDog
+ambience underwater,,WATRUndwtr
+ambience blacksmith,,AMBInd
+ambience factory,,AMBInd
+ambience kitchen,,AMBHome
+ambience halloween,,AMBFant
+ambience night village,,AMBTown
+ambience night,,AMBRurl
+ambience hail,,HAIL
+ambience resturant,,AMBRest
+ambience restaurant,,AMBRest
+ambience library,,AMBPubl
+ambience air conditioner,,AMBAir
+ambience cathedral,,AMBRlgn
+ambience farmyard,,AMBFarm
+drone,,DSGNDron
+drone lava,,GEOLava
+drone waterfall,,WATRFall
+drone room,,AMBRoom
+footstep,,FEETHmn
+footstep giant,,FEETCrea
+footstep mechanic,,ROBTMvmt
+footstep cloth,,CLOTHMvmt
+horse run,,FEETHors
+horse snort,,ANMLHors
+creature,,ANML*
+creature dragon wing,,WINGCrea
+creature dragon,,CREADrgn
+creature monster,,CREAMnstr
+creature dryad,,CREAElem
+creature crow,,BIRDCrow
+creature eagle,,BIRDPrey
+creature owl,,BIRDPrey
+creature seagull,,BIRDSea
+creature goose,,BIRDFowl
+creature geese,,BIRDFowl
+creature chicken,,BIRDFowl
+creature magpie,,BIRDSong
+animal,,ANML*
+animal crow,,BIRDCrow
+animal hen,,BIRDFowl
+animal chicken,,BIRDFowl
+animal geese,,BIRDFowl
+animal goose,,BIRDFowl
+animal owl,,BIRDPrey
+animal seagull,,BIRDSea
+animal cow,,ANMLFarm
+animal ram,,ANMLFarm
+animal pig,,ANMLFarm
+animal sheep,,ANMLFarm
+animal horse,,ANMLHors
+crow,,BIRDCrow
+bird nightgale,,BIRDSong
+bird trap,,AMBTown
+beast,,CREABeast
+mountain lion,,ANMLWcat
+harpy,,CREAAvian
+zombie,,CREAHmn
+dryad,,CREAElem
+goblin,,VOX*
+goblin roar,,CREAMnstr
+orc,,VOXEfrt
+human male laugh,,VOXLaff
+human male,,VOXMale
+human male jump,,MOVEHmn
+emote,,VOXEfrt
+retro,,SCIRetro
+retro explosion,,SCIRetro
+retro riser,,DSGNRise
+retro zap,,ELECZap
+ui,,UI*
+ui coin,,OBJCoin
+ui drink,,FOODDrnk
+ui eat,,FOODEat
+ui rpg chest,,OBJCont
+ui rpg chain,,CHAINMvmt
+ui rpg leather,,LETHRMvmt
+ui rpg wood,,WOODMvmt
+ui rpg writing,,OBJWrite
+ui rpg switch,,MECHSwtch
+ui rpg potion,,MAGSpel
+ui rpg bottle,,GLASMvmt
+ui rpg construct,,UIMisc
+ui armor,,WEAPArmr
+ui swoosh,,SWSH
+ui whoosh,,WHSH
+ui war drum,,MUSCPerc
+ui quest drum,,MUSCPerc
+ui war horn,,HORNTrad
+ui horn,,HORNTrad
+ui pop up,,TOONPop
+ui button pop,,TOONPop
+ui zip,,OBJZipr
+ui bloody,,GOREBlood
+ui notification bass,,DSGNBass
+ui notification horn,,HORNTrad
+ui notification,,UIAlert
+ui notification error,,UIBeep
+ui notification menu,,UIBeep
+ui notification select,,UIClick
+ui hover,,UIMvmt
+ui generic hover,,UIMvmt
+ui deny,,UIBeep
+ui denied,,UIBeep
+ui error,,UIBeep
+ui access denied,,UIBeep
+ui button deny,,UIBeep
+ui button confirm,,UIClick
+ui confirm,,UIClick
+ui approve,,UIClick
+ui hint,,UIAlert
+ui gamespeed,,UIMvmt
+ui paper,,PAPRHndl
+ui item inventory,,UIMvmt
+ui futuristic,,UIBeep
+futuristic ui,,UI*
+futuristic ui up down,,UIGlitch
+futuristic ui denied,,UIBeep
+futuristic alarm,,SCIAlrm
+lightning ui,,UIClick
+tower ui,,UI*
+tower ui building,,UIMisc
+tower placed,,UIClick
+tower upgrade,,UIClick
+tower arrow,,WEAPArro
+tower ballista,,WEAPSiege
+tower bow,,WEAPBow
+tower cannon,,GUNCano
+tower canon,,GUNCano
+tower heavy cannon,,GUNCano
+tower flame,,FIREWhsh
+tower ice,,AIRBlow
+tower holy,,MAGAngl
+tower holy attack whoosh,,MAGAngl
+trap placed,,UIClick
+trap flamethrower,,FIREWhsh
+trap tower ice,,ICEMisc
+main menu,,UIClick
+main menu error,,UIBeep
+menu click,,UIClick
+alert,,UIAlert
+alert horn,,HORNAir
+alert fail,,UIAlert
+building,,UIMisc
+construct,,UIMisc
+strategy building,,UIMisc
+strategy repair,,UIMisc
+strategy potion,,MAGMisc
+strategy torch,,FIRETrch
+strategy tree,,VEGETree
+skill build up,,UIMisc
+upgrade,,UIMisc
+level up,,UIAlert
+player level up,,UIAlert
+cute lvl up,,UIAlert
+level up buff,,MAGShim
+level up exp gain,,UIAlert
+collect gain,,UIAlert
+ul collect,,UIAlert
+quest,,UIAlert
+quest warning,,UIAlert
+hint,,UIAlert
+timer,,BEEPTimer
+vo countdown,,BEEPTimer
+lose,,UIAlert
+lose guitar,,MUSCPluck
+lose negative death,,VOXScrm
+lose retro,,SCIRetro
+fail,,UIAlert
+fall,,UIAlert
+wave,,UIAlert
+wave boss incoming,,UIAlert
+board success,,UIAlert
+board applause,,CRWDApls
+inventory,,UI*
+inventory craft,,UIMisc
+inventory drag,,UIMvmt
+inventory equip,,UIMisc
+inventory drop,,UIMvmt
+inventory hover,,UIMvmt
+inventory delete,,UIMisc
+inventory disarm,,UIMisc
+inventory produce,,UIMisc
+damage take,,VOXEfrt
+damage take hurt impact,,FGHTImpt
+player hit,,FGHTImpt
+death body smash,,FGHTBf
+magic,,MAG*
+magic whoosh,,DSGNWhsh
+magic swooshe,,DSGNWhsh
+magic swoosh,,DSGNWhsh
+magic electric,,ELECZap
+magic lightning,,ELECZap
+magic fire,,MAGElem
+magic fire burn,,FIREBurn
+magic fire burst,,FIREBrst
+magic fire whoosh,,FIREWhsh
+magic fireball,,FIREBrst
+magic fireblast,,FIREBrst
+magic posion,,MAGEvil
+magic posion zap,,ELECZap
+magic water,,MAGElem
+magic water impact,,WATRImpt
+magic wind,,MAGElem
+magic spit fire,,FIREWhsh
+magic impact,,MAGSpel
+magic hit,,MAGSpel
+magic aura,,MAGShim
+magic charge,,MAGSpel
+spell,,MAGSpel
+spell dark,,MAGEvil
+spell holy,,MAGAngl
+holy,,MAGAngl
+holy whoosh,,MAGAngl
+holy heal,,MAGAngl
+heal,,MAGAngl
+healing,,MAGAngl
+healing breath,,MAGAngl
+priest,,MAGAngl
+priest curse,,MAGEvil
+paladin,,MAGAngl
+paladin curse,,MAGEvil
+dark,,MAGEvil
+dark whoosh,,DSGNWhsh
+dark magic,,MAGEvil
+dark magic whoosh,,DSGNWhsh
+dark power,,MAGEvil
+dark wild buff,,MAGElem
+dark debuff,,MAGEvil
+shadow,,MAGEvil
+warlock,,MAGEvil
+curse,,MAGEvil
+debuff,,MAGEvil
+buff,,MAGShim
+power up,,MAGShim
+poison,,MAGEvil
+posion,,MAGEvil
+posion whoosh,,DSGNWhsh
+posion zap,,ELECZap
+poison cast,,MAGEvil
+druid,,MAGElem
+druid heal,,MAGAngl
+druid shapeshift,,CREAMisc
+druid entangling,,VEGEMisc
+druid ironfur,,MAGElem
+wild buff,,MAGElem
+nature,,MAGElem
+nature whoosh,,DSGNWhsh
+nature zap,,ELECZap
+nature impact,,MAGElem
+slime,,CREABlob
+slime movement,,LIQMvmt
+slime impact,,LIQImpt
+slime spell,,MAGSpel
+slime breath,,CREABlob
+meteor,,EXPLDsgn
+teleport,,MAGPoof
+teleport portal,,MAGPoof
+teleport portal whoosh,,DSGNWhsh
+teleport space,,MAGPoof
+tonal,,DSGNTonl
+tonal whoosh,,DSGNWhsh
+tonal impact,,DSGNTonl
+tonal movement,,DSGNTonl
+whoosh,,WHSH
+swoosh,,SWSH
+swhoosh air,,SWSH
+swoosh transient,,SWSH
+swoosh air,,SWSH
+combat whoosh,,WHSH
+combat weapon swing,,WHSH
+whoosh weapon,,WHSH
+whoosh tool,,WHSH
+whoosh air,,WHSH
+fire whoosh,,FIREWhsh
+ice whoosh,,DSGNWhsh
+ice magic whoosh,,DSGNWhsh
+ice magic attack whoosh,,DSGNWhsh
+icebolt whoosh,,DSGNWhsh
+water whoosh,,DSGNWhsh
+earth whoosh,,DSGNWhsh
+wind whoosh,,WINDGust
+lightning skill whoosh,,DSGNWhsh
+lightning whoosh,,DSGNWhsh
+lightning skill,,ELECZap
+lightning shield,,ELECZap
+lightning armor,,ELECZap
+lightning explosion,,EXPLDsgn
+lightning impact,,ELECZap
+lightning zap,,ELECZap
+electric lightning,,ELECZap
+electric lightning whoosh,,DSGNWhsh
+electric lightning riser,,DSGNRise
+thunder,,THUN
+rain,,RAIN*
+hail,,HAIL
+combat punch,,FGHTImpt
+combat fire punch,,FGHTImpt
+combat ice punch,,FGHTImpt
+combat punch poison,,FGHTImpt
+combat body,,FGHTImpt
+punch,,FGHTImpt
+punch kick,,FGHTImpt
+fire punch,,FGHTImpt
+fire combat punch,,FGHTImpt
+body fall,,FGHTBf
+body bed,,FGHTBf
+body jump,,FGHTBf
+body impact,,FGHTImpt
+body jump land,,FGHTBf
+wood drop body,,FGHTBf
+organ body,,GORESplt
+gore,,GORE*
+blood,,GOREBlood
+bloody,,GOREBlood
+bone,,GOREBone
+hit blood,,GOREBlood
+hit bone,,GOREBone
+weapon hit blood,,GOREBlood
+weapon hit bone,,GOREBone
+dagger,,WEAPKnif
+knife,,WEAPKnif
+blade,,WEAPKnif
+machete,,WEAPKnif
+machete draw,,WEAPSwrd
+sword,,WEAPSwrd
+sword blade knife,,WEAPKnif
+axe,,WEAPAxe
+axe hit,,WEAPAxe
+axe tree,,WEAPAxe
+axe impact,,WEAPAxe
+weapon,,WEAP*
+weapon hammer,,WEAPBlnt
+weapon mace,,WEAPBlnt
+weapon morningstar,,WEAPBlnt
+weapon staff,,WEAPBlnt
+weapon spear,,WEAPPole
+weapon shield,,WEAPArmr
+weapon two handed,,WEAPBlnt
+weapon sword,,WEAPSwrd
+weapon axe,,WEAPAxe
+weapon bow,,WEAPBow
+weapon cannon,,GUNCano
+weapon gun,,GUNRif
+weapon metal hit,,METLImpt
+weapon hit,,FGHTImpt
+hammer adze,,TOOLHand
+hammer,,TOOLHand
+bow,,WEAPBow
+bow impact,,WEAPArro
+bow pull,,WEAPBow
+bow loading,,WEAPBow
+bow release,,WEAPBow
+bow shot,,WEAPBow
+crossbow,,WEAPBow
+leather bow,,WEAPBow
+arrow,,WEAPArro
+pistol,,GUNPis
+handgun,,GUNPis
+handgun shot,,GUNPis
+handgun click,,GUNHndl
+handgun magazine,,GUNMech
+handgun trigger,,GUNMech
+rifle,,GUNRif
+shotgun,,GUNShotg
+shotgun rifle,,GUNMech
+magazine,,GUNMech
+trigger,,GUNMech
+reload,,GUNMech
+cocking,,GUNMech
+retro gunshot,,SCIRetro
+ammo,,BLLTShel
+cannon,,GUNCano
+headshot,,BLLTImpt
+indie headshot,,FGHTImpt
+flares,,FIREBrst
+flares whistle,,TOONWhis
+rocket,,EXPLDsgn
+explosion,,EXPLDsgn
+explosion glass,,GLASBrk
+explosion metal,,METLCrsh
+explosion stone,,ROCKCrsh
+explosion water,,WATRImpt
+explosion sci,,SCIImpt
+explosion scfi,,SCIImpt
+explosion scifi,,SCIImpt
+scfi impact,,SCIImpt
+lightning explosion hit,,EXPLDsgn
+earth explosion,,EXPLDsgn
+cinematic,,DSGN*
+cinematic boom,,DSGNBoom
+cinematic hit,,DSGNImpt
+cinematic impact,,DSGNImpt
+cinematic riser,,DSGNRise
+cinematic transition,,DSGNRise
+impact sweetener,,DSGNImpt
+impact riser,,DSGNRise
+impact drop,,DSGNImpt
+sub impact,,DSGNImpt
+glitch,,UIGlitch
+glitch impact,,UIGlitch
+layer,,DSGN*
+layer chime,,MUSCChim
+layer pad,,DSGNEthr
+layer pad echo,,DSGNEthr
+layer magic pad,,MAGShim
+layer shimmer,,MAGShim
+layer dark drone,,DSGNDron
+layer slayer drone,,DSGNDron
+layer texture,,DSGNEthr
+layer horn,,HORNTrad
+layer sparkle,,DSGNStngr
+layer dark pad,,DSGNEthr
+robot,,ROBT*
+robot heartbeat,,ROBTMisc
+robot impact,,ROBTMvmt
+mini robot,,ROBTMvmt
+explosion sci fi robot,,SCIImpt
+fire,,FIRE*
+fire crackle,,FIRECrkl
+fire sizzle,,FIRESizz
+fire fuse,,FIREIgn
+fire match,,FIREIgn
+fire magic ignite,,FIREIgn
+fire magic impact,,FIREBrst
+fire buff,,MAGElem
+fire spell,,MAGElem
+fire magic,,FIREWhsh
+fireball,,FIREWhsh
+fireplace,,FIRECrkl
+fireburning,,FIRECrkl
+firework,,FIRECrkl
+frostfire,,FIREBrst
+flame,,FIREBrst
+flame magic impact,,FIREBrst
+campfire,,FIREBurn
+campfire fire,,FIREIgn
+campfire match,,FIREIgn
+furnace,,FIREBurn
+furnace fire blow,,AIRBlow
+torch,,FIRETrch
+torch fire,,FIRETrch
+torch fire ignite,,FIREIgn
+gas stove,,FIREGas
+grill sizzle,,FIRESizz
+cookin pan,,FIRESizz
+welding,,ELECArc
+bug zapper,,ELECZap
+ice,,ICE*
+ice barrier,,ICEMisc
+ice wall,,ICEMisc
+ice gate,,ICEMisc
+ice magic,,MAGElem
+ice magic impact,,ICEImpt
+ice magic teleport,,MAGPoof
+ice magic zap,,ELECZap
+ice magic armor,,MAGElem
+ice magic gate,,ICEMisc
+ice spell,,MAGSpel
+ice frozen,,ICEMisc
+frozen,,ICEMisc
+frozen ice spell,,MAGSpel
+frozen meat,,FOODIngr
+water,,WATR*
+water cast,,MAGElem
+water spell,,MAGSpel
+water skill,,MAGElem
+water dragon,,MAGElem
+water drop,,WATRDrip
+water hit,,WATRImpt
+water impact,,WATRImpt
+water bubble,,WATRBubl
+water splash,,WATRSplsh
+water jump,,WATRSplsh
+water movement,,WATRMvmt
+water pouring,,WATRPour
+water filling,,WATRPour
+water cup,,WATRDrip
+bucket water,,WATRSplsh
+bucket metal,,METLImpt
+bucket plastic,,PLASImpt
+building water well,,UIMisc
+kettle,,FOODKware
+kettle water,,WATRPour
+kettle water boil,,WATRBubl
+kettle loop,,MACHAppl
+kettle plug,,MACHAppl
+kettle start,,MACHAppl
+kettle lid,,FOODKware
+kettle lif,,FOODKware
+spray,,WATRSpray
+sprinkler,,WATRSpray
+earth,,DIRT*
+earth hit,,DIRTImpt
+earth impact,,DIRTImpt
+earth magic,,MAGElem
+shovel,,TOOLGrdn
+shovel dirt,,DIRTHndl
+shovel sand,,DIRTHndl
+shovel ice,,ICEHndl
+shovel soil,,DIRTHndl
+soil dig,,DIRTHndl
+clay dig,,DIRTHndl
+pickaxe,,TOOLHand
+pickaxe hit stone,,ROCKImpt
+stone,,ROCK*
+stone drop,,ROCKImpt
+stone gate,,DOORSton
+stone slide,,ROCKFric
+stone rock,,ROCKImpt
+stonemason,,ROCKImpt
+road stone,,UIMisc
+road soil,,UIMisc
+rock,,ROCKImpt
+fallen boulder,,ROCKCrsh
+domino,,GAMEBoard
+dig,,DIRTHndl
+tree,,VEGETree
+tree chop,,WOODImpt
+tree crack,,WOODBrk
+tree fall,,VEGETree
+axe tree chop,,WEAPAxe
+fallen branch,,VEGEMisc
+grass,,VEGEGras
+leaf,,VEGELeaf
+leaf blower,,MACHGrdn
+leafblower,,MACHGrdn
+leaf break,,VEGELeaf
+lawn mower,,MACHGrdn
+plant,,VEGEMisc
+plant grow,,VEGEMisc
+pick up plant,,VEGEMisc
+mine harvest,,ROCKImpt
+mineral harvest,,ROCKImpt
+ore harvest,,ROCKImpt
+farm,,AMBFarm
+farm grinding,,MACHInd
+farm filed,,AMBFarm
+tractor,,VEHFarm
+tractor inside,,VEHInt
+tractor truckhandbrake,,VEHBrake
+wood,,WOOD*
+wood creak,,WOODMvmt
+wood drop,,WOODImpt
+wood creak break,,WOODBrk
+wooden,,WOOD*
+wooden door,,DOORWood
+wooden door knock,,DOORKnck
+wooden door squeak,,DOORCreak
+wooden house door,,DOORWood
+wooden house door handle,,WOODHndl
+wooden house door key,,DOORHdwr
+wooden stair,,FEETHmn
+lumber,,WOODImpt
+lumber pull,,WOODMvmt
+sticks,,WOODImpt
+chip slide,,GAMECas
+chip hit,,GAMEBoard
+poker chip,,GAMECas
+dice,,GAMECas
+dice slide,,GAMEBoard
+dice table,,GAMEBoard
+backgammon,,GAMEBoard
+backmoon,,GAMEBoard
+chess,,GAMEBoard
+board game,,GAMEBoard
+cube,,GAMEBoard
+card,,GAMECas
+card single,,GAMECas
+card pre draw,,GAMECas
+trading card,,GAMECas
+cash register,,OBJCoin
+coin,,OBJCoin
+collect coin,,OBJCoin
+gold bank,,UIMisc
+metal,,METL*
+metal impact,,METLImpt
+metal drop,,METLImpt
+metal heavy,,METLMvmt
+metal stress,,METLMvmt
+metallic switch,,MECHSwtch
+metal door,,DOORMetl
+metal door squeak,,DOORCreak
+metal drop impact,,METLImpt
+steel,,METLImpt
+triangle steel,,MUSCPerc
+chain,,CHAIN*
+chain drop,,CHAINImpt
+craft,,UIMisc
+craft metal,,METLMvmt
+craft stone,,ROCKMvmt
+craft wood,,WOODMvmt
+craft food,,FOODIngr
+crafting,,TOOLHand
+crafting movement,,TOOLHand
+tool,,TOOL*
+tool drop,,TOOLHand
+tool ratcher,,TOOLHand
+tools screwing,,TOOLHand
+toolbox,,TOOLHand
+wrench,,TOOLHand
+wrench rachet,,MECHRtch
+sim pliers,,TOOLHand
+sim scissors,,TOOLHand
+sim crafting,,TOOLHand
+survival hammering,,TOOLHand
+handsaw,,TOOLHand
+carpenter handsaw,,TOOLHand
+indie handsaw,,TOOLHand
+nail,,TOOLHand
+nail drop,,METLImpt
+duck tape,,OBJTape
+door,,DOOR*
+door close,,DOORWood
+door knock,,DOORKnck
+door lock,,MECHLock
+door lockpicking,,MECHLock
+door squeak,,DOORCreak
+door squeaky,,DOORCreak
+car door,,VEHDoor
+car van door,,VEHDoor
+meta door,,DOORMetl
+old metallic door,,DOORMetl
+old metallic door handle,,METLHndl
+old metallic door key,,DOORHdwr
+iron gate,,DOORGate
+iron gate garden lock,,MECHLock
+chest,,OBJCont
+chest open,,OBJCont
+chest closed,,OBJCont
+storage open,,OBJCont
+drawer,,DRWR*
+drawer drag,,DRWRWood
+drawer squeaking,,DRWRWood
+cabinet,,DOORCab
+take pill,,OBJMed
+key,,OBJKey
+key drop,,OBJKey
+keyboard,,CMPTKey
+bag,,OBJBag
+bag drop,,OBJBag
+zipper,,OBJZipr
+zip backpack,,OBJZipr
+camera,,COMCam
+phone,,COMTelph
+radio,,COMRadio
+radio tower,,UIMisc
+phone ring,,COMCell
+phone telephone,,COMTelph
+bicycle,,VEHBike
+bicycle bell,,BELLHand
+car,,VEHCar
+car horn,,VEHHorn
+car honk,,VEHHorn
+car engine,,VEHCar
+car luxury,,VEHCar
+car rain,,VEHInt
+engine,,MOTR*
+engine start fail,,VEHJalop
+engine front,,MOTRComb
+engine stop,,MOTRComb
+motor,,MOTRComb
+motor engine,,MOTRComb
+industry machine,,MACHInd
+industrial factory,,AMBInd
+recycling,,MACHInd
+gear grind,,MECHGear
+elevator,,MACHElev
+helicopter,,AEROHeli
+hot air balloon,,AEROMisc
+mill wheel,,MACHInd
+sewing machine,,MACHAntq
+microwave,,MACHAppl
+mixer,,MACHAppl
+mixer on off,,MECHSwtch
+mixer start on,,MECHSwtch
+food processor,,MACHAppl
+airfryer,,MACHAppl
+switch,,MECHSwtch
+switch on off,,MECHSwtch
+gas stove click,,MECHClik
+gas stove start,,FIREGas
+timer out,,BEEPTimer
+flash light,,MECHSwtch
+laser,,LASR*
+laser shot,,LASRBeam
+computer science,,SCICmpt
+sensor array,,SCICmpt
+futuristic,,SCI*
+futuristic room,,AMBSci
+alarm,,ALRM*
+scifi warning,,SCIAlrm
+clock,,CLOCK*
+old clock,,ALRMClok
+clock ring,,ALRMClok
+tick tock,,CLOCKTick
+kitchen tick,,CLOCKTick
+kitchen meal,,BELLDoor
+bell,,BELL*
+ring bell,,BELLHand
+indie sleeping,,HMNSnor
+sleep in bed,,OBJFurn
+horn,,HORN*
+giant horn,,HORNTrad
+car horn short,,VEHHorn
+food,,FOOD*
+food bite,,FOODEat
+food chomp,,FOODEat
+food eat,,FOODEat
+eating,,FOODEat
+bite,,FOODEat
+indie bite,,FOODEat
+indie eating,,FOODEat
+indie drinking,,FOODDrnk
+indie fishing,,FOODIngr
+indie jelly,,GOREOoze
+indie seeding,,VEGEMisc
+indie slime,,CREABlob
+indie headshot,,FGHTImpt
+dog wolf,,FOODEat
+drinking,,FOODDrnk
+soda,,FOODDrnk
+bottle,,GLASMvmt
+bottle open,,GLASMvmt
+bottle glass,,GLASMvmt
+bottle glass break,,GLASBrk
+glass bottle break,,GLASBrk
+glass,,GLAS*
+glass liquid,,GLASMvmt
+jar glass,,GLASMvmt
+milk bottle,,GLASMvmt
+milk bottle break,,GLASBrk
+pour,,WATRPour
+pour liquid,,WATRPour
+cutlery,,FOODTware
+plate,,FOODTware
+plate fork,,FOODTware
+chopstick,,FOODTware
+cutting,,FOODKware
+chop,,FOODKware
+chop veggie,,FOODKware
+veggie,,FOODIngr
+veggie cutting,,FOODKware
+veggie peel,,FOODKware
+veggie wet gore,,FOODIngr
+apple cutting,,FOODKware
+tomato cutting,,FOODKware
+potato cutting,,FOODKware
+leafy greens,,FOODKware
+frozen meat cutting,,FOODKware
+grater,,FOODKware
+sauce squeezing,,FOODIngr
+egg whisking,,FOODCook
+salt,,FOODIngr
+salt spice,,FOODIngr
+salt spicy grinder,,FOODKware
+cooking,,FOODCook
+cooking boil,,FOODCook
+cooking pan,,FOODCook
+cooking ui building,,UIMisc
+cookingbook,,PAPRHndl
+cooking book,,PAPRHndl
+pan,,FOODKware
+pan movement,,FOODKware
+pan oven,,FOODKware
+wok,,FOODKware
+oven,,FOODKware
+ceramic,,CERM*
+ceramic plate,,CERMImpt
+ceramic plate slide,,CERMFric
+pottery,,CERMBrk
+jug pot,,CERMBrk
+barrel break,,WOODBrk
+crate box break,,WOODBrk
+crate,,WOODBrk
+box,,WOODMvmt
+backgammon box,,WOODMvmt
+cloth,,CLOTH*
+cloth movement,,CLOTHMvmt
+cloth drop,,CLOTHImpt
+wear cloth,,CLOTHMvmt
+cut single,,CLOTHRip
+paper,,PAPR*
+paper smash,,PAPRImpt
+newspaper,,PAPRHndl
+book,,OBJBook
+encyclopedia,,OBJBook
+map,,PAPRHndl
+map open,,PAPRHndl
+map closed,,PAPRHndl
+leather,,LETH*
+leatherworker,,UIMisc
+skin peel,,HMNSkin
+healing breath,,HMNBrth
+whistle,,TOONWhis
+flares whistle,,TOONWhis
+ambience wind whistle,,WIND
+rocket whistle,,EXPLDsgn
+wind,,WIND*
+wind cast,,MAGElem
+wind impact,,MAGElem
+wind magic,,MAGElem
+wind whoosh,,WINDGust
+windy,,WIND
+snow,,SNOW*
+snowboard,,SNOWMvmt
+punch anime,,FGHTImpt
+impact,,DSGNImpt
+meal wet drop,,GOREOoze
+meal,,FOODIngr
+jump,,MOVE*
+jump move,,MOVEHmn
+jump riser,,DSGNRise
+ninja,,MOVEHmn
+ninja spin,,WHSH
+ninja move,,WHSH
+ninja jump,,MOVEHmn
+goblin jump,,MOVEHmn
+retro dash,,SCIRetro
+dash,,WHSH
+mountain,,AMB*
+bee hive,,ANMLInsc
+insect,,ANMLInsc
+spider,,CREAInsc
+sea lion,,ANMLAqua
+bat,,ANMLBat
+bald eagle,,BIRDPrey
+frog,,ANMLAmph
+monkey,,ANMLPrim
+mouse rat,,ANMLRdnt
+cat,,ANMLCat
+dog,,ANMLDog
+dog barking,,ANMLDog
+cow,,ANMLFarm
+pig,,ANMLFarm
+sheep,,ANMLFarm
+swine,,UIMisc
+sport,,SPRT*
+sport hall,,UIMisc
+bicycle drop,,VEHBike
+snow shovel,,TOOLGrdn
+bird,,BIRD*
+sprinkler slow,,WATRSpray
+steam,,WATRStm
+sizzle,,FIRESizz
+bubble,,WATRBubl
+blood buuble,,GOREBlood
+organ,,GORESplt
+intestine,,GORESplt
+gore intestine,,GORESplt
+car door close,,VEHDoor
+fireball whoosh,,FIREWhsh
+board game wood,,GAMEBoard
+zombie damage take,,CREAHmn
+harpy damage take,,CREAAvian
+sea lion damage take,,ANMLAqua
+imp attack impact,,CREAMnstr
+sleep bed,,OBJFurn
+stone rock drop,,ROCKImpt
+wooden door squeaky,,DOORCreak
+retro power up,,SCIRetro
+wave drum,,MUSCPerc
+pour liquid glass,,FOODPour

@@ -57,6 +57,16 @@ python tools/soundlab.py compose arrow_shot --as arrow_shoot --out <game audio f
 later composes respect that feedback. Missing a layer in your packs? `capacity` says which sound is missing instead of using an unrelated one,
 and `gaps` lists the layers your packs serve poorly. New recipes are plain JSON, see `docs/SOUND_DESIGN.md`.
 
+## UCS file names (Universal Category System)
+Packs named in the industry standard `CatID_FXName_CreatorID_SourceID.wav` (UCS 8.2.1, for example `WEAPSwrd_Sword Hit 01_LegroSFX_Combat.wav`) are
+read natively: search also matches the category and subcategory words (`weapons`, `sword`) and the CatID. For a pack with plain names:
+```
+python tools/ucs.py rename "<pack folder>" --out "<new folder>" --creator LegroSFX     # copies, never touches the originals; writes a mapping CSV
+python tools/ucs.py find "wooden door open"                                              # which CatID fits these words
+```
+The match is made from file names and `recipes/knowledge/ucs_rules.csv` (not by listening): check `needs_review` in the mapping CSV.
+The category list is in `recipes/knowledge/ucs-8.2.1.csv` (public domain, source in `UCS_SOURCE.md`).
+
 ## Sound design knowledge
 Claude does not only follow the 45 templates: `docs/SOUND_DESIGN_FUNDAMENTALS.md` teaches it the craft (layer roles, frequency bands, timing,
 materials, size, magic elements, reward/punish language, game-audio rules), and `recipes/knowledge/sound_map.json` describes how 136 common
