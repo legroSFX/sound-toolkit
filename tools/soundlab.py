@@ -386,7 +386,71 @@ def layer_pool(lib, layer, k, fb=None):
             rescored.append((fam, (sc + features.kind_bonus(kind, ft) + (0.8 if nk == kind else 0.0), ids)))
         features.save_cache()
         ranked = sorted(rescored, key=lambda kv: (-kv[1][0], -len(kv[1][1]), kv[0])) + ranked[30:]
-    return [(fam, ids) for fam, (sc, ids) in ranked[:k]]
+    top = ranked[:k]
+    hi = max([sc for _, (sc, _) in top] or [1.0])
+    lo = min([sc for _, (sc, _) in top] or [0.0])
+    out = []
+    for fam, (sc, ids) in top:
+        out.append(Cand(fam, ids, candidate_parts(lib, layer, fam, ids, (sc - lo) / (hi - lo) if hi > lo else 1.0)))
+    return out
+
+
+# ---------------------------------------------------------------- candidate scoring (starting weights, to calibrate with feedback)
+WEIGHTS = {"role": 30, "timbre": 25, "envelope": 15, "frequency": 15, "source": 10, "style": 5}
+
+
+class Cand(tuple):
+    """(family, ids) that also carries the measured score parts (0..1) of the family for its layer."""
+    def __new__(cls, fam, ids, parts):
+        o = super().__new__(cls, (fam, ids))
+        o.parts = parts
+        return o
+
+
+def candidate_parts(lib, layer, fam, ids, timbre):
+    """Static criteria for one family in one layer: role fit, timbre/texture (search match), envelope fit, source/material words."""
+    import features
+    ft = features.features_of(lib.abs(ids[len(ids) // 2]), ROOT)
+    kind = layer.get("kind")
+    role = 0.5 if not kind or not ft else min(1.0, max(0.0, (features.kind_bonus(kind, ft) + 1.5) / 4.5))
+    env = 0.5
+    if ft:
+        dmin, dmax = layer.get("dur", [0.0, 99.0])
+        env = 1.0 if dmin <= ft["dur"] <= dmax else 0.3
+        if layer.get("role") in ("transient", "impact"):
+            env = 0.5 * env + 0.5 * (1.0 if ft["attack_ms"] <= 30 else 0.2)
+        elif layer.get("role") in ("tail", "debris"):
+            env = 0.5 * env + 0.5 * (1.0 if ft["decay30_s"] >= 0.3 else 0.3)
+    q = layer["query"] if isinstance(layer["query"], list) else [layer["query"]]
+    want = {t for x in q for t in tokens(x)}
+    have = set(lib.sounds[ids[0]]["name_tokens"])
+    source = len(want & have) / float(len(want)) if want else 0.5
+    return {"role": role, "timbre": timbre, "envelope": env, "source": min(1.0, source * 2.0), "ft": ft,
+            "pack": lib.sounds[ids[0]]["pack"]}
+
+
+def freq_complement(ft, others):
+    """0..1: how different this layer's energy is (centroid in octaves, low/mid/high shares) from the layers already chosen."""
+    if not ft or not others:
+        return 0.5
+    best = 1.0
+    for o in others:
+        if not o:
+            continue
+        octs = abs(np.log2(max(ft["centroid"], 50.0) / max(o["centroid"], 50.0)))
+        a = np.array([ft["low"], 1 - ft["low"] - ft["high"], ft["high"]])
+        b = np.array([o["low"], 1 - o["low"] - o["high"], o["high"]])
+        best = min(best, 0.5 * min(octs / 1.5, 1.0) + 0.5 * float(np.abs(a - b).sum()) / 2.0)
+    return best
+
+
+def score_candidate(c, chosen):
+    """Weighted 0..100 score of one candidate given the layers already chosen in this variation. -> (score, parts)."""
+    p = c.parts
+    parts = {"role": p["role"], "timbre": p["timbre"], "envelope": p["envelope"], "source": p["source"],
+             "frequency": freq_complement(p["ft"], [x["ft"] for x in chosen]),
+             "style": 0.5 if not chosen else (1.0 if p["pack"] == chosen[0]["pack"] else 0.0)}
+    return sum(WEIGHTS[k] * parts[k] for k in WEIGHTS) / float(sum(WEIGHTS.values())) * 100.0, parts
 
 
 def prune_optional(tpl, lib, k):
@@ -406,7 +470,7 @@ def template_pools(lib, tpl, k):
 DEFAULT_TAIL = {"time": 0.5}
 
 
-def expand_template(tpl, lib, event, count, k, seed, tail=None):
+def expand_template(tpl, lib, event, count, k, seed, tail=None, select="score"):
     """Template -> recipe dict: every variation uses different takes (and, when possible, different families)."""
     tpl = prune_optional(tpl, lib, k)
     pools = template_pools(lib, tpl, k)
@@ -416,15 +480,27 @@ def expand_template(tpl, lib, event, count, k, seed, tail=None):
                      "Add a pack that has it, or edit the template." % (tpl.get("event"), L.get("role"), L["query"]))
     rnd = random.Random(seed)
     used = [set() for _ in pools]
+    used_fam = [set() for _ in pools]
     variations = []
     for v in range(count):
         layers = []
+        chosen = []
         for li, (L, pool) in enumerate(zip(tpl["layers"], pools)):
-            fam, ids = pool[(v + li) % len(pool)]
+            why = None
+            if select == "score":                     # best weighted score; a family is reused only when the pool has no other
+                fresh_c = [c for c in pool if c[0] not in used_fam[li]] or list(pool)
+                scored = [(score_candidate(c, chosen), c) for c in fresh_c]
+                (sc, why), cand = max(scored, key=lambda t: t[0][0])
+                fam, ids = cand
+                why = dict({k_: round(x, 2) for k_, x in why.items()}, score=round(sc, 1))
+                chosen.append(cand.parts)
+                used_fam[li].add(fam)
+            else:
+                fam, ids = pool[(v + li) % len(pool)]
             fresh = [i for i in ids if i not in used[li]] or ids
             sid = fresh[rnd.randrange(len(fresh))]
             used[li].add(sid)
-            lay = {"file": lib.abs(sid), "_from": sid}
+            lay = {"file": lib.abs(sid), "_from": sid, "_why": why}
             for key in ("max", "fade", "rms", "db", "full", "sync"):
                 if key in L:
                     lay[key] = L[key]
@@ -1028,14 +1104,22 @@ def cmd_compose(a):
             tail["wet"] = a.wet
     elif a.wet is not None:
         tail = dict(tpl.get("tail", DEFAULT_TAIL), wet=a.wet)
-    recipe = expand_template(tpl, lib, event, a.count, a.k, a.seed, tail)
+    recipe = expand_template(tpl, lib, event, a.count, a.k, a.seed, tail, a.select)
     for i, var in enumerate(recipe["variations"], 1):
         print("variation %d: %s" % (i, "  +  ".join("%s(%s)" % (L["role"], lay["_from"].split("__", 1)[-1])
                                                    for L, lay in zip(tpl["layers"], var["layers"]))))
     recipe_sources = [[lay["_from"] for lay in var["layers"]] for var in recipe["variations"]]
+    recipe_why = [[lay.get("_why") for lay in var["layers"]] for var in recipe["variations"]]
+    if a.explain:
+        for i, var in enumerate(recipe_why, 1):
+            for L, w in zip(tpl["layers"], var):
+                if w:
+                    print("   v%d %-11s score %5.1f  role %.2f timbre %.2f envelope %.2f frequency %.2f source %.2f style %.2f" % (
+                        i, L["role"], w["score"], w["role"], w["timbre"], w["envelope"], w["frequency"], w["source"], w["style"]))
     for var in recipe["variations"]:
         for lay in var["layers"]:
             lay.pop("_from", None)
+            lay.pop("_why", None)
     if a.save_recipe:
         with open(a.save_recipe, "w", encoding="utf8") as f:
             json.dump(recipe, f, indent=1)
@@ -1050,6 +1134,9 @@ def cmd_compose(a):
         print(p)
     if final:
         man = qa_report(final, run_build.last_items, tpl, lib, recipe_sources, event)
+        for v, wl in zip(man["variations"], recipe_why):
+            for ly, w in zip(v["layers"], wl):
+                ly["score"] = w
         if a.manifest:
             mp = os.path.join(os.path.dirname(final[0]), event + "_manifest.json")
             with open(mp, "w", encoding="utf8") as f:
@@ -1120,6 +1207,8 @@ def main():
     s.add_argument("--tail", type=float, help="tail length in seconds (0 = none); default comes from the template")
     s.add_argument("--wet", type=float, help="optional: also add reverb at this level in dB (off by default)")
     s.add_argument("--preview", action="store_true", help="also write each layer as a WAV and an index.html to listen and give feedback")
+    s.add_argument("--select", choices=["score", "rotate"], default="score", help="score = weighted candidate scoring (default); rotate = old order")
+    s.add_argument("--explain", action="store_true", help="print the score parts of every chosen layer")
     s.add_argument("--manifest", action="store_true", help="write <event>_manifest.json: layers, sources, delays, measured QA (traceability)")
     s.add_argument("--save-recipe"); s.set_defaults(fn=cmd_compose)
     s = sub.add_parser("gallery"); s.add_argument("folder"); s.set_defaults(fn=cmd_gallery)

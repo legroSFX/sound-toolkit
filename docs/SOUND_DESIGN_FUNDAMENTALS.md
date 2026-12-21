@@ -264,9 +264,9 @@ check the seam and do not pin one-shot details at a fixed point of the loop; bos
 
 **Keep a layer only if muting it removes something you can name.** If you cannot say which aspect disappears, drop it.
 
-**Choosing between candidates (heuristic weights, calibrate with the user's feedback):** role compatibility 30 %, timbre and texture 25 %,
+**Choosing between candidates (implemented in `compose`: `--explain` prints the parts, `--select rotate` restores the old order; weights are `WEIGHTS` in `tools/soundlab.py`):** role compatibility 30 %, timbre and texture 25 %,
 envelope and timing 15 %, frequency complementarity 15 %, source/material relevance 10 %, style 5 %. A good file that repeats the first layer's
-transient and band scores lower than an average file that fills a missing body or tail. Hard gates before scores: it is in the user's pack and the format is usable.
+transient and band scores lower than an average file that fills a missing body or tail. Hard gates before scores: it is in the user's pack and the format is usable. Measured parts: role = how its features fit the layer `kind`; timbre = search match; envelope = duration and attack/decay fit; frequency = centroid and low/mid/high distance from the layers already chosen; source = query words in its name; style = same pack as layer 1. A family is reused for the same layer in another variation only when the pool has no other.
 
 **Tags.** Keep what the file *is* (semantic: metal, door, impact) apart from what it can *do* (design role: transient, body, tail, texture, accent) and
 how it sounds (sharp, dull, bright, dark, noisy, tonal, metallic, airy, gritty). Treat synonyms as one canonical tag (metallic = metal, steel-like, ringing metal;

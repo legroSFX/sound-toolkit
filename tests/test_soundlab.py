@@ -99,6 +99,15 @@ class ToolkitTest(unittest.TestCase):
         self.assertFalse(v["verified_by_ear"])
         self.assertNotIn("clipping", v["warnings"])
 
+    def test_compose_explain_scores_and_select_modes(self):
+        txt = self.run_cli("compose", "arrow_shot", "--dry", "--explain", "--seed", "7")
+        line = [l for l in txt.splitlines() if l.startswith("   v1 ")][0]
+        for word in ("score", "role", "timbre", "envelope", "frequency", "source", "style"):
+            self.assertIn(word, line)
+        old = self.run_cli("compose", "arrow_shot", "--dry", "--select", "rotate", "--seed", "7")
+        self.assertIn("variation 3:", old)
+        self.assertNotIn("   v1 ", old)
+
     def test_compose_is_reproducible_with_seed(self):
         digests = []
         for n in (1, 2):
